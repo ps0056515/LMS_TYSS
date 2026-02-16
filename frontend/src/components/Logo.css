@@ -1,0 +1,32 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.logo-icon {
+  font-size: inherit;
+  line-height: 1;
+}
+
+.logo-text {
+  font-size: inherit;
+  letter-spacing: -0.02em;
+}
+
+.logo-small .logo-icon,
+.logo-small .logo-text {
+  font-size: 1rem;
+}
+
+.logo-medium .logo-icon,
+.logo-medium .logo-text {
+  font-size: 1.35rem;
+}
+
+.logo-large .logo-icon,
+.logo-large .logo-text {
+  font-size: 1.75rem;
+}

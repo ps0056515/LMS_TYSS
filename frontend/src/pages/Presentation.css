@@ -1,0 +1,237 @@
+.presentation {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 100px;
+  position: relative;
+}
+
+.presentation-slide {
+  max-width: 900px;
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.slide-title .logo {
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.slide-title h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+  background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.slide-subtitle {
+  font-size: 1.35rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.slide-tagline {
+  font-size: 1rem;
+  color: #64748b;
+  margin: 8px 0 0 0;
+}
+
+.slide-value h2,
+.slide-tech h2,
+.slide-scale h2,
+.slide-cta h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 32px 0;
+  color: #f1f5f9;
+}
+
+.value-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  max-width: 560px;
+}
+
+.value-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1.05rem;
+  color: #e2e8f0;
+}
+
+.value-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.tech-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.tech-icon {
+  font-size: 1.5rem;
+}
+
+.scale-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+}
+
+.scale-card {
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.scale-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 10px 0;
+  color: #f1f5f9;
+}
+
+.scale-card p {
+  margin: 0;
+  font-size: 1rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.cta-list {
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto 32px;
+  padding-left: 24px;
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #e2e8f0;
+}
+
+.presentation-demo-link {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.presentation-demo-link:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+}
+
+.presentation-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.presentation-controls button {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.presentation-controls button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.presentation-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.slide-indicator {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.presentation-progress {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s;
+}
+
+.progress-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.progress-dot.active {
+  background: white;
+  transform: scale(1.2);
+}

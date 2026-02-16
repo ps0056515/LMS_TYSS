@@ -1,0 +1,11 @@
+.code-block {
+  margin: 12px 0;
+}
+
+.code-block pre {
+  overflow-x: auto !important;
+}
+
+.code-block code {
+  font-size: 13px !important;
+}

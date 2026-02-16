@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "Java Full Stack": {
+      "targetLevel": "intermediate",
+      "prerequisites": ["Basic programming", "OOP concepts"]
+    },
+    "Python Full Stack": {
+      "targetLevel": "intermediate",
+      "prerequisites": ["Basic programming", "Python syntax"]
+    },
+    "Frontend Technologies": {
+      "targetLevel": "beginner",
+      "prerequisites": ["Basic HTML/CSS helpful but not required"]
+    },
+    "DevOps": {
+      "targetLevel": "intermediate",
+      "prerequisites": ["Command line basics", "Basic Linux"]
+    },
+    "Cloud": {
+      "targetLevel": "intermediate",
+      "prerequisites": ["Networking basics", "One cloud provider helpful"]
+    },
+    "AI - Data": {
+      "targetLevel": "intermediate",
+      "prerequisites": ["Programming experience", "Basic statistics"]
+    },
+    "UX Design": {
+      "targetLevel": "beginner",
+      "prerequisites": ["None required"]
+    },
+    "Core Curriculum": {
+      "targetLevel": "beginner",
+      "prerequisites": []
+    }
+  },
+  "Java Full Stack": "Java Full Stack",
+  "Java-Full-Stack": "Java Full Stack",
+  "Python Full Stack": "Python Full Stack",
+  "Python-Full-Stack": "Python Full Stack",
+  "Frontend Technologies": "Frontend Technologies",
+  "Frontend-Technologies": "Frontend Technologies",
+  "DevOps": "DevOps",
+  "Cloud": "Cloud",
+  "AI-Data": "AI - Data",
+  "AI - Data": "AI - Data",
+  "UX Design": "UX Design",
+  "UX-Design": "UX Design",
+  "Java": "Java Full Stack",
+  "Python": "Python Full Stack",
+  "React": "Frontend Technologies",
+  "Angular": "Frontend Technologies",
+  "Vue": "Frontend Technologies",
+  "Docker": "DevOps",
+  "Kubernetes": "DevOps",
+  "AWS": "Cloud",
+  "Azure": "Cloud",
+  "GCP": "Cloud",
+  "Spring Boot": "Java Full Stack",
+  "MySQL": "Java Full Stack"
+}

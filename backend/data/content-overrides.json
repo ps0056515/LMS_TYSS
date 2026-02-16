@@ -1,0 +1,171 @@
+{
+  "3-1": {
+    "content": {
+      "title": "Inheritance and Polymorphism",
+      "duration": "30 min",
+      "difficulty": "intermediate",
+      "description": "Extending classes and method overriding",
+      "descriptionLong": "Inheritance lets a subclass reuse and extend a parent class. Use extends, call super() in constructors, and override methods with @Override. Polymorphism means a parent reference can hold child objects—the actual type determines which method runs at runtime.",
+      "keyPoints": [
+        "Extend a parent class using the extends keyword",
+        "Call super() to initialize parent state in constructors",
+        "Override methods and use the @Override annotation",
+        "Apply polymorphism when working with parent and child types"
+      ],
+      "summary": "You can extend classes, use super(), override methods, and leverage polymorphism. This enables code reuse and flexible designs.",
+      "pitfalls": [
+        "super() must be the first statement in a subclass constructor.",
+        "Java supports single inheritance only—a class extends one parent.",
+        "Forgetting @Override won't break compilation but hides typos in method names."
+      ],
+      "exercise": "Create a Vehicle class and Car subclass that overrides a start() method",
+      "whiteboardDiagram": "INHERITANCE HIERARCHY\n─────────────────────────────────────────────\n\n        ┌──────────────┐\n        │   Person     │\n        │ - name       │\n        │ + walk()     │\n        └──────┬───────┘\n               │ extends\n        ┌──────▼───────┐\n        │   Employee   │\n        │ - salary     │\n        │ + work()     │  ← inherits name, walk()\n        └──────────────┘",
+      "videoUrl": "",
+      "quiz": [
+        {
+          "q": "extends creates?",
+          "options": [
+            "Subclass/child",
+            "Parent",
+            "Interface",
+            "Object"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "super() calls?",
+          "options": [
+            "Parent constructor",
+            "Child method",
+            "Same class",
+            "Static"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "@Override ensures?",
+          "options": [
+            "We override parent method",
+            "We inherit",
+            "We hide",
+            "We extend"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Polymorphism: parent ref can hold?",
+          "options": [
+            "Child object",
+            "Only parent",
+            "Nothing",
+            "Both refs"
+          ],
+          "correct": 0
+        }
+      ],
+      "resources": [
+        {
+          "title": "Inheritance",
+          "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html"
+        }
+      ]
+    },
+    "status": "approved",
+    "updatedAt": "2026-02-15T03:08:26.740Z",
+    "updatedBy": 1,
+    "approvedAt": "2026-02-15T03:08:28.970Z",
+    "approvedBy": 1
+  },
+  "101-0": {
+    "content": {
+      "title": "Integrating AI into Applications",
+      "duration": "50 min",
+      "difficulty": "intermediate",
+      "description": "Integrate AI APIs: REST calls, streaming, rate limits, retries, and fallbacks.",
+      "descriptionLong": "Integrate AI APIs: REST calls, streaming, rate limits, retries, and fallbacks.",
+      "keyPoints": [
+        "Make REST calls to chat/completion APIs",
+        "Use streaming (SSE) for better UX",
+        "Handle rate limits with exponential backoff",
+        "Implement fallbacks for degraded service",
+        "Set timeouts and retries"
+      ],
+      "summary": "AI integration needs robustness: streaming, retries, fallbacks. Don't block the UI.",
+      "pitfalls": [
+        "No timeout—hangs on slow API",
+        "Blocking UI during streaming",
+        "No retry logic"
+      ],
+      "exercise": "Build a chat UI with streaming AI responses. Add error handling and a loading state.",
+      "whiteboardDiagram": "AI API FLOW\n─────────────────────────────────────────────\n  App → REST/SSE → AI API\n  Retry, backoff, fallback, timeout",
+      "videoUrl": "",
+      "quiz": [
+        {
+          "q": "What does RAG stand for?",
+          "options": [
+            "Retrieval Augmented Generation",
+            "Random Answer Generator",
+            "Response Aggregation Gateway",
+            "Real-time AI Gateway"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "LLM stands for?",
+          "options": [
+            "Large Language Model",
+            "Low Latency Module",
+            "Local Logic Manager",
+            "Linear Learning Method"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "What improves prompt quality?",
+          "options": [
+            "Few-shot examples",
+            "Longer prompts only",
+            "Fewer instructions",
+            "Random text"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Vector databases are used for?",
+          "options": [
+            "Semantic search",
+            "Transactions",
+            "Caching",
+            "File storage"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Temperature in LLMs controls?",
+          "options": [
+            "Output randomness",
+            "Speed",
+            "Memory",
+            "Cost"
+          ],
+          "correct": 0
+        }
+      ],
+      "resources": [
+        {
+          "title": "https://platform.openai.com/docs/api-reference",
+          "url": "https://platform.openai.com/docs/api-reference"
+        },
+        {
+          "title": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API"
+        }
+      ]
+    },
+    "status": "approved",
+    "updatedAt": "2026-02-16T00:38:33.488Z",
+    "updatedBy": 1,
+    "approvedAt": "2026-02-16T00:38:34.573Z",
+    "approvedBy": 1
+  }
+}

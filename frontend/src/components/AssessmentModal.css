@@ -1,0 +1,22 @@
+.assessment-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.assessment-modal { background: white; border-radius: 20px; padding: 36px; max-width: 500px; width: 90%; box-shadow: 0 25px 60px rgba(0,0,0,0.2); }
+.assessment-hero { text-align: center; margin-bottom: 24px; }
+.assessment-emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
+.assessment-modal h2 { margin-bottom: 8px; font-size: 1.35rem; color: #1f2937; }
+.assessment-modal .assessment-hero p { color: #6b7280; font-size: 0.95rem; line-height: 1.5; }
+.assessment-result { text-align: center; }
+.assessment-result .assessment-emoji { margin: 0 auto 16px; }
+.assessment-recommendation { margin-bottom: 24px; color: #4b5563; }
+.assessment-questions { margin: 24px 0; text-align: left; }
+.assessment-q { margin-bottom: 20px; }
+.assessment-q p { font-weight: 500; margin-bottom: 8px; }
+.assessment-options label { display: block; padding: 8px 0; cursor: pointer; }
+.assessment-options input { margin-right: 8px; }
+.assessment-actions { display: flex; gap: 12px; margin-top: 24px; }
+.assessment-btn { padding: 12px 24px; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+.assessment-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.assessment-skip { padding: 12px 24px; background: transparent; color: #6b7280; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer; }
+.assessment-skip:hover { background: #f9fafb; }
+.assessment-progress-dots { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
+.assessment-progress-dots span { width: 8px; height: 8px; border-radius: 50%; background: #e5e7eb; transition: background 0.2s; }
+.assessment-progress-dots span.filled { background: #667eea; }

@@ -1,0 +1,55 @@
+.skeleton-line,
+.skeleton-box {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-line {
+  height: 14px;
+}
+
+.skeleton-box {
+  height: 64px;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-dashboard {
+  padding: 24px;
+}
+
+.skeleton-strip {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.skeleton-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.skeleton-card {
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.skeleton-lesson {
+  padding: 24px;
+}
+
+[data-theme="dark"] .skeleton-line,
+[data-theme="dark"] .skeleton-box {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+[data-theme="dark"] .skeleton-card {
+  background: #1f2937;
+}

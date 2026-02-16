@@ -1,0 +1,167 @@
+.dashboard-strip {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.continue-card {
+  flex: 1;
+  min-width: 240px;
+  cursor: pointer;
+}
+
+.continue-card:hover {
+  transform: translateY(-2px);
+}
+
+.continue-icon {
+  font-size: 1.75rem;
+}
+
+.continue-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.continue-text strong {
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.continue-text span {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.continue-arrow {
+  color: #667eea;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.streak-card {
+  min-width: 120px;
+}
+
+.streak-icon {
+  font-size: 2rem;
+}
+
+.streak-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.streak-info strong {
+  font-size: 1.25rem;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.streak-info span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.progress-card {
+  min-width: 140px;
+}
+
+.progress-ring {
+  width: 48px;
+  height: 48px;
+  position: relative;
+}
+
+.progress-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.progress-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.progress-info strong {
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.progress-info span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.recommendations-card {
+  flex: 1;
+  min-width: 200px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+
+.rec-icon {
+  font-size: 1.1rem;
+}
+
+.rec-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rec-projects-btn {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #667eea;
+  background: transparent;
+  color: #667eea;
+  cursor: pointer;
+}
+
+.rec-projects-btn:hover {
+  background: #667eea;
+  color: white;
+}

@@ -1,0 +1,85 @@
+.overview-strip {
+  margin-bottom: 20px;
+}
+
+.overview-details {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.overview-summary {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  list-style: none;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.overview-summary::-webkit-details-marker {
+  display: none;
+}
+
+.overview-compact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.overview-continue-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.overview-continue-btn:hover {
+  text-decoration: underline;
+}
+
+.overview-all-done {
+  color: #059669;
+  font-weight: 600;
+}
+
+.overview-meta {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.overview-tech-summary {
+  color: #9ca3af;
+  font-size: 0.8rem;
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-toggle-label {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.overview-details[open] .overview-toggle-label {
+  color: #667eea;
+}
+
+.overview-expanded {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.overview-expanded .student-roadmap {
+  margin-bottom: 0;
+}
