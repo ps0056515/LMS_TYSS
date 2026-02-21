@@ -1,0 +1,119 @@
+.external-resources-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.external-resources-block.compact {
+  padding-top: 8px;
+}
+
+.external-resources-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #94a3b8);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.external-resources-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.external-resources-link {
+  font-size: 0.8rem;
+  color: var(--accent, #3b82f6);
+  text-decoration: none;
+}
+
+.external-resources-link:hover {
+  text-decoration: underline;
+}
+
+/* Resource Library (full section) */
+.resource-library {
+  margin-bottom: 2.5rem;
+}
+
+.resource-library-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--text, #f8fafc);
+}
+
+.resource-library-intro {
+  font-size: 0.95rem;
+  color: var(--text-muted, #94a3b8);
+  margin: 0 0 1.25rem;
+  max-width: 560px;
+}
+
+.resource-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.resource-library-card {
+  padding: 1.25rem;
+  background: var(--surface, #1e293b);
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  transition: all var(--transition-fast, 0.2s ease);
+}
+
+.resource-library-card:hover {
+  border-color: var(--accent, #3b82f6);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.resource-library-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--text, #f8fafc);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resource-library-card-icon {
+  font-size: 1.2rem;
+}
+
+.resource-library-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-library-links li {
+  margin-bottom: 8px;
+}
+
+.resource-library-links li:last-child {
+  margin-bottom: 0;
+}
+
+.resource-library-link {
+  font-size: 0.9rem;
+  color: var(--accent, #3b82f6);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resource-library-link:hover {
+  text-decoration: underline;
+}
+
+.resource-library-type {
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  font-weight: normal;
+}

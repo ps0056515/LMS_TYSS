@@ -17,10 +17,12 @@ const SLIDES = [
     type: 'value',
     title: 'What It Delivers',
     items: [
-      { icon: '📚', text: 'Structured curricula across 8 technology tracks' },
+      { icon: '📚', text: 'Structured curricula across 8 technology tracks (Module-based progress)' },
+      { icon: '🎬', text: 'In-platform courses — Scrimba-style catalog, all content hosted here' },
+      { icon: '🎤', text: 'AI Mock Interviews — role + experience selection, voice, camera, transcript, AI rating' },
       { icon: '✅', text: 'Curriculum Quality Assurance — review, edit, approve before rollout' },
-      { icon: '🎯', text: 'Guided projects, quizzes, and hands-on exercises' },
-      { icon: '🤖', text: 'AI-powered learning assistant' },
+      { icon: '🎯', text: 'Guided projects, quizzes, hands-on exercises, practice, flashcards' },
+      { icon: '🤖', text: 'AI-powered learning assistant and tutoring' },
       { icon: '📊', text: 'Progress tracking, streaks, and analytics' }
     ]
   },
@@ -33,6 +35,19 @@ const SLIDES = [
       icon: config.icon,
       color: config.color
     }))
+  },
+  {
+    id: 'interviews',
+    type: 'feature',
+    title: 'AI Mock Interviews',
+    subtitle: 'Practice like a real interview',
+    items: [
+      { icon: '📋', label: 'Role selection', desc: 'Backend, Frontend, Full Stack, Data, Cloud, Security, DSA, AI/ML' },
+      { icon: '📈', label: 'Experience level', desc: 'Fresher → Junior → Mid → Senior — shapes question type & expectations' },
+      { icon: '🔊', label: 'Voice & camera', desc: 'AI speaks questions (TTS), you respond by voice (STT) or typing, webcam on' },
+      { icon: '📝', label: 'Live transcript', desc: 'Full conversation captured for review' },
+      { icon: '⭐', label: 'AI rating', desc: 'Score, strengths, improvements based on Q&A — tailored to experience level' }
+    ]
   },
   {
     id: 'scale',
@@ -103,6 +118,22 @@ function Presentation() {
                 <div key={i} className="tech-card" style={{ borderColor: item.color }}>
                   <span className="tech-icon">{item.icon}</span>
                   <span className="tech-name">{item.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {current?.type === 'feature' && (
+          <div className="slide-feature">
+            <h2>{current.title}</h2>
+            {current.subtitle && <p className="slide-feature-subtitle">{current.subtitle}</p>}
+            <div className="feature-grid">
+              {current.items.map((item, i) => (
+                <div key={i} className="feature-card">
+                  <span className="feature-icon">{item.icon}</span>
+                  <h3>{item.label}</h3>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>

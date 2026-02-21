@@ -1,0 +1,84 @@
+.listen-mode-view {
+  padding: 1.5rem;
+}
+
+.listen-mode-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.listen-mode-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.listen-play-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.listen-play-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.listen-play-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.listen-play-btn.playing {
+  background: var(--error, #ef4444);
+}
+
+.listen-mode-video {
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.listen-mode-video-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+.listen-mode-content {
+  line-height: 1.6;
+}
+
+.listen-mode-content section {
+  margin-bottom: 1.5rem;
+}
+
+.listen-mode-content h3 {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.listen-mode-content ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.listen-mode-content li {
+  margin-bottom: 0.5rem;
+}
+
+.listen-mode-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}

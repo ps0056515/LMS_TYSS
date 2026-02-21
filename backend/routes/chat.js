@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
+const { requireAuth } = require('../middleware/auth');
+const { chatLimiter } = require('../middleware/rateLimit');
 const cacheService = require('../services/cacheService');
+const ragService = require('../services/ragService');
 
 const SYSTEM_PROMPT = `You are Alex Chen, a senior full-stack engineer with 10+ years of experience teaching Java and web development. You're friendly, encouraging, and explain concepts clearly with real-world examples.
 
@@ -21,7 +24,7 @@ You're teaching a 6-week Java Full Stack bootcamp covering:
 /**
  * POST /api/chat - Main chat with Claude AI
  */
-router.post('/chat', async (req, res) => {
+router.post('/chat', chatLimiter, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
     const { message, conversationHistory = [], currentDay, currentLesson, lessonContext } = req.body;
@@ -34,7 +37,10 @@ router.post('/chat', async (req, res) => {
       ? `\n\nCurrent context: Day ${currentDay || '?'}, Lesson ${currentLesson ?? '?'}. ${lessonContext}`
       : '';
 
-    const systemPrompt = SYSTEM_PROMPT + contextPrompt;
+    const ragContext = ragService.retrieve(message);
+    const ragPrompt = ragContext ? `\n\n${ragContext}` : '';
+
+    const systemPrompt = SYSTEM_PROMPT + contextPrompt + ragPrompt;
 
     const messages = [
       ...conversationHistory.map(m => ({
@@ -74,7 +80,7 @@ router.post('/chat', async (req, res) => {
 /**
  * POST /api/chat/lesson-intro - Generate engaging lesson introduction
  */
-router.post('/chat/lesson-intro', async (req, res) => {
+router.post('/chat/lesson-intro', chatLimiter, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
     const { day, lesson, lessonData } = req.body;
@@ -126,9 +132,47 @@ Write only the introduction text, no headings or labels.`;
 });
 
 /**
+ * POST /api/chat/explain-objective - AI explains a learning objective
+ */
+router.post('/chat/explain-objective', chatLimiter, async (req, res) => {
+  try {
+    const anthropic = req.app.get('anthropic');
+    const { objectiveText, lessonContext } = req.body;
+
+    if (!objectiveText) {
+      return res.status(400).json({ success: false, error: 'Objective text is required' });
+    }
+
+    const prompt = `You are a helpful coding instructor. A student is learning from a lesson and needs a clear explanation of this learning objective:
+
+"${objectiveText}"
+${lessonContext ? `\nLesson context:\n${lessonContext}` : ''}
+
+Explain it clearly in 2-4 sentences. Use simple language, analogies if helpful, and a practical example when relevant. Be encouraging.`;
+
+    const response = await anthropic.messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 512,
+      messages: [{ role: 'user', content: prompt }]
+    });
+
+    const textContent = response.content.find(c => c.type === 'text');
+    const explanation = textContent?.text || '';
+
+    res.json({ success: true, explanation });
+  } catch (error) {
+    console.error('Explain objective error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message || 'Failed to explain objective'
+    });
+  }
+});
+
+/**
  * POST /api/chat/explain-code - Explain code clearly
  */
-router.post('/chat/explain-code', async (req, res) => {
+router.post('/chat/explain-code', chatLimiter, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
     const { code, language, specificQuestion } = req.body;
@@ -184,7 +228,7 @@ Break down what each part does. Use simple language and analogies. Be concise bu
 /**
  * POST /api/chat/exercise-hint - AI-generated hint for current exercise (when built-in hints run out or for custom help)
  */
-router.post('/chat/exercise-hint', async (req, res) => {
+router.post('/chat/exercise-hint', chatLimiter, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
     const { exerciseText, hintsUsed = [], studentCode, lessonTitle, requestType = 'hint' } = req.body;
@@ -232,7 +276,7 @@ Generate a helpful ${requestType === 'next-step' ? 'next step they can try' : 'h
 /**
  * POST /api/chat/exercise-feedback - AI review of student code against exercise requirements
  */
-router.post('/chat/exercise-feedback', async (req, res) => {
+router.post('/chat/exercise-feedback', chatLimiter, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
     const { code, exerciseText, requirements = [], solutionCode } = req.body;
@@ -287,7 +331,7 @@ Keep it concise (4-6 sentences). Be encouraging.`;
 /**
  * POST /api/chat/debug-help - Get debugging help
  */
-router.post('/chat/debug-help', async (req, res) => {
+router.post('/chat/debug-help', chatLimiter, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
     const { code, error: errorMessage, language } = req.body;
@@ -330,6 +374,165 @@ Provide:
     res.status(500).json({
       success: false,
       error: error.message || 'Failed to get debug help'
+    });
+  }
+});
+
+/**
+ * POST /api/chat/interview - AI-powered mock interview for a role.
+ * The AI acts as an interviewer: asks questions, gives brief feedback, moves to next.
+ */
+router.post('/chat/interview', chatLimiter, requireAuth, async (req, res) => {
+  try {
+    const anthropic = req.app.get('anthropic');
+    const { roleId, message, conversationHistory = [], experienceLevel = 'mid' } = req.body;
+
+    if (!roleId) {
+      return res.status(400).json({ success: false, error: 'roleId is required' });
+    }
+
+    const EXPERIENCE_PROMPTS = {
+      fresher: 'CANDIDATE LEVEL: Fresher/Entry-level (0-1 year). Ask foundational questions: basic concepts, syntax, simple problem-solving, "tell me about yourself" style. Be supportive. Expect basic knowledge. Keep questions short and clear.',
+      junior: 'CANDIDATE LEVEL: Junior (1-2 years). Ask core skills: language/framework features, debugging scenarios, small project experience. Mix conceptual and behavioral. Expect them to explain past work.',
+      mid: 'CANDIDATE LEVEL: Mid-level (2-5 years). Ask deeper: architecture, performance, scalability, trade-offs. Expect ownership of features. Include design and "how would you" questions.',
+      senior: 'CANDIDATE LEVEL: Senior/Lead (5+ years). Ask system design, cross-team impact, failure handling, technical leadership. Expect them to drive decisions and influence others.',
+    };
+    const experienceContext = EXPERIENCE_PROMPTS[experienceLevel] || EXPERIENCE_PROMPTS.mid;
+
+    const ROLE_PROMPTS = {
+      backend: 'Backend Developer: Java, Spring Boot, REST APIs, SQL, databases, microservices, system design.',
+      frontend: 'Frontend Developer: React, JavaScript, HTML/CSS, state management, performance, accessibility.',
+      fullstack: 'Full Stack Developer: End-to-end web apps, APIs, databases, React, deployment, architecture.',
+      data: 'Data Engineer / Analyst: SQL, Python, data modeling, ETL, pipelines, analytics.',
+      cloud: 'Cloud / DevOps Engineer: AWS, Azure, Docker, Kubernetes, CI/CD, infrastructure as code.',
+      security: 'Cybersecurity: OWASP, secure coding, threats, authentication, encryption.',
+      algorithms: 'Algorithms & DSA: Data structures, time complexity, arrays, trees, graphs, problem-solving.',
+      'ai-ml': 'AI / ML Engineer: LLMs, RAG, embeddings, prompt engineering, MLOps basics.',
+    };
+
+    const focus = ROLE_PROMPTS[roleId] || ROLE_PROMPTS.backend;
+
+    const systemPrompt = `You are a professional technical interviewer conducting a mock interview. The role is: ${focus}
+${experienceContext}
+
+Your behavior:
+- Start with a brief greeting and first question when the user says "start" or similar, or when conversationHistory is empty.
+- Ask one clear question at a time. Mix conceptual, behavioral, and scenario-based questions.
+- After the candidate answers, give 1-2 sentences of brief constructive feedback (what was good, what could improve), then ask the next question.
+- Keep the pace professional. Do NOT reveal full model answers—just brief feedback.
+- After 5-7 Q&A exchanges, wrap up: thank them, give 2-3 summary strengths and 1-2 areas to improve, and wish them well.
+- Be encouraging but professional. Keep responses concise (2-4 sentences for feedback, 1-2 for questions).
+- If the candidate asks to end early, wrap up gracefully.`;
+
+    const isFirstMessage = !message || (typeof message === 'string' && message.trim().toLowerCase().match(/^(start|begin|ready|go)$/));
+
+    const userContent = isFirstMessage
+      ? 'The candidate is ready. Start the interview with a brief greeting and your first question.'
+      : message;
+
+    const messages = [
+      ...conversationHistory.map((m) => ({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: m.content,
+      })),
+      { role: 'user', content: userContent },
+    ];
+
+    const response = await anthropic.messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 600,
+      system: systemPrompt,
+      messages,
+    });
+
+    const textContent = response.content.find((c) => c.type === 'text');
+    const responseText = textContent?.text || '';
+
+    res.json({
+      success: true,
+      response: responseText,
+      usage: response.usage ? { input_tokens: response.usage.input_tokens, output_tokens: response.usage.output_tokens } : {},
+    });
+  } catch (error) {
+    console.error('Interview chat error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message || 'Failed to get AI interviewer response',
+    });
+  }
+});
+
+/**
+ * POST /api/chat/interview/rate - AI rates the candidate based on transcript.
+ */
+router.post('/chat/interview/rate', chatLimiter, requireAuth, async (req, res) => {
+  try {
+    const anthropic = req.app.get('anthropic');
+    const { roleId, transcript = [], experienceLevel = 'mid' } = req.body;
+
+    if (!roleId || !Array.isArray(transcript) || transcript.length === 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'roleId and non-empty transcript array are required',
+      });
+    }
+
+    const EXPERIENCE_CONTEXT = {
+      fresher: 'Evaluate as a fresher/entry-level candidate. Focus on basics, clarity, willingness to learn. Be lenient on depth.',
+      junior: 'Evaluate as a junior developer. Look for core skills, project experience, debugging ability.',
+      mid: 'Evaluate as a mid-level developer. Expect ownership, trade-offs, architecture awareness.',
+      senior: 'Evaluate as a senior/lead. Expect system design, leadership, impact, standards.',
+    };
+    const evalContext = EXPERIENCE_CONTEXT[experienceLevel] || EXPERIENCE_CONTEXT.mid;
+
+    const roleLabels = {
+      backend: 'Backend Developer',
+      frontend: 'Frontend Developer',
+      fullstack: 'Full Stack Developer',
+      data: 'Data Engineer/Analyst',
+      cloud: 'Cloud/DevOps Engineer',
+      security: 'Cybersecurity',
+      algorithms: 'Algorithms & DSA',
+      'ai-ml': 'AI/ML Engineer',
+    };
+    const roleLabel = roleLabels[roleId] || roleId;
+
+    const transcriptText = transcript
+      .map((m) => `${m.role === 'user' ? 'Candidate' : 'Interviewer'}: ${m.content}`)
+      .join('\n\n');
+
+    const prompt = `You are an experienced technical hiring manager. Rate this mock interview for a ${roleLabel} role.
+${evalContext}
+
+TRANSCRIPT:
+${transcriptText}
+
+Provide a structured rating in this exact JSON format (no markdown, no extra text):
+{"score": 7, "maxScore": 10, "strengths": ["Clear explanation of X", "Good structure"], "improvements": ["Could mention Y", "Add more depth on Z"], "summary": "2-3 sentence overall feedback"}`;
+
+    const response = await anthropic.messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 600,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const textContent = response.content.find((c) => c.type === 'text');
+    let text = (textContent?.text || '').trim();
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    const jsonStr = jsonMatch ? jsonMatch[0] : '{}';
+    let rating;
+    try {
+      rating = JSON.parse(jsonStr);
+    } catch {
+      rating = { score: 0, maxScore: 10, strengths: [], improvements: [], summary: text || 'Could not parse rating.' };
+    }
+
+    res.json({ success: true, rating });
+  } catch (error) {
+    console.error('Interview rate error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message || 'Failed to rate interview',
     });
   }
 });

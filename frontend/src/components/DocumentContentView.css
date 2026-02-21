@@ -1,0 +1,252 @@
+.document-content-view {
+  max-width: 800px;
+  line-height: 1.7;
+}
+
+.document-content-view .doc-block-heading {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.1rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.document-content-view .doc-block-heading:first-child {
+  margin-top: 0;
+}
+.document-content-view h2.doc-block-heading {
+  font-size: 1.25rem;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--primary-light, #ccfbf1);
+  margin-top: 2em;
+}
+.document-content-view h3.doc-block-heading {
+  font-size: 1rem;
+  color: var(--primary-dark, #0f766e);
+  margin-top: 1.25em;
+}
+
+.document-content-view .doc-block-paragraph {
+  margin: 0 0 1em;
+  color: #4b5563;
+}
+
+.document-content-view .doc-block-list {
+  margin: 0 0 1em;
+  padding-left: 1.5em;
+  color: #4b5563;
+}
+
+.document-content-view .doc-block-list li {
+  margin-bottom: 0.35em;
+}
+
+/* Single term-definition (from **Term:** Description) */
+.document-content-view .doc-block-term-def {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 0.75em 1em;
+  margin: 0.5em 0;
+  padding: 10px 14px;
+  background: var(--surface, #f1f5f9);
+  border-radius: 8px;
+  border-left: 3px solid var(--primary, #0d9488);
+}
+.document-content-view .doc-term {
+  font-weight: 600;
+  color: var(--text, #1e293b);
+}
+.document-content-view .doc-definition {
+  color: var(--text-secondary, #475569);
+}
+
+/* Learning objectives: clickable, with Explain */
+.document-content-view .doc-block-objectives {
+  margin: 0 0 1em;
+  padding-left: 1.5em;
+  list-style: none;
+  padding-left: 0;
+}
+.document-content-view .doc-objective-item {
+  margin-bottom: 0.75em;
+  padding: 8px 12px;
+  background: var(--surface, #f1f5f9);
+  border-radius: 8px;
+  border-left: 3px solid var(--primary, #0d9488);
+}
+.document-content-view .doc-objective-text {
+  display: block;
+  color: var(--text, #1e293b);
+  margin-bottom: 6px;
+}
+.document-content-view .doc-objective-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.document-content-view .doc-objective-jump,
+.document-content-view .doc-objective-explain {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--bg-card, #fff);
+  cursor: pointer;
+  color: var(--primary, #0d9488);
+}
+.document-content-view .doc-objective-jump:hover,
+.document-content-view .doc-objective-explain:hover {
+  background: var(--primary-light, #ccfbf1);
+}
+.document-content-view .doc-objective-explanation {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--bg-card, #fff);
+  border-radius: 6px;
+  border: 1px solid var(--border, #e2e8f0);
+  font-size: 0.9rem;
+  color: var(--text-secondary, #475569);
+}
+.document-content-view .doc-objective-loading {
+  font-style: italic;
+  color: var(--text-muted, #64748b);
+}
+
+/* Recall / Check understanding */
+.document-content-view .doc-block-recall {
+  margin: 1em 0;
+  padding: 16px;
+  background: #fef3c7;
+  border-radius: 8px;
+  border: 1px solid #fcd34d;
+}
+[data-theme="dark"] .document-content-view .doc-block-recall {
+  background: #451a03;
+  border-color: #92400e;
+}
+.document-content-view .doc-recall-prompt {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: #92400e;
+}
+[data-theme="dark"] .document-content-view .doc-recall-prompt {
+  color: #fbbf24;
+}
+.document-content-view .doc-recall-list {
+  margin: 0;
+  padding-left: 1.5em;
+  color: var(--text-secondary, #475569);
+}
+
+.document-content-view .doc-block-table {
+  margin: 1.25em 0;
+}
+
+/* Term-definition tables: two-column layout like Word doc */
+.document-content-view .doc-term-def-table .lesson-table-wrapper table {
+  border-collapse: collapse;
+}
+.document-content-view .doc-term-def-table .lesson-content-table th:first-child,
+.document-content-view .doc-term-def-table .lesson-content-table td:first-child {
+  font-weight: 600;
+  color: var(--text, #1e293b);
+  width: 28%;
+  min-width: 120px;
+  vertical-align: top;
+  padding-right: 1em;
+}
+.document-content-view .doc-term-def-table .lesson-content-table td:last-child {
+  color: var(--text-secondary, #475569);
+}
+
+/* Whiteboard sections: orange header, code-style content (like Word doc) */
+.document-content-view .doc-block-whiteboard {
+  margin: 1.5em 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+}
+[data-theme="dark"] .document-content-view .doc-block-whiteboard {
+  border-color: #9a3412;
+  background: #431407;
+}
+.document-content-view .doc-whiteboard-title {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+}
+[data-theme="dark"] .document-content-view .doc-whiteboard-title {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+.document-content-view .doc-whiteboard-content {
+  margin: 0;
+  padding: 16px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text, #1e293b);
+  background: transparent;
+  border: none;
+}
+[data-theme="dark"] .document-content-view .doc-whiteboard-content {
+  color: var(--text-secondary, #cbd5e1);
+}
+
+.document-content-view .doc-block-diagram {
+  margin: 1.25em 0;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.document-content-view .doc-block-code {
+  margin: 1.25em 0;
+}
+
+.document-content-view .doc-code-title {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  color: #374151;
+}
+
+.document-content-view .doc-copy-btn {
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.document-content-view .doc-copy-btn:hover {
+  background: #dbeafe;
+}
+
+.document-content-view .doc-empty {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.document-content-view .doc-block-video {
+  margin: 1em 0;
+}
+
+.document-content-view .doc-video-embed {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+}
+
+.document-content-view .doc-video-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #2563eb;
+}

@@ -1,0 +1,48 @@
+.lab-playground {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lab-playground-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lab-back {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lab-back:hover {
+  color: var(--accent);
+}
+
+.lab-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lab-tech {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.lab-tech-logo {
+  font-size: 1.5rem;
+}
+
+.lab-editor-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

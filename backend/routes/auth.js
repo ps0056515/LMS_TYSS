@@ -24,13 +24,13 @@ router.post('/register', async (req, res) => {
     const hash = await bcrypt.hash(password, SALT_ROUNDS);
     const name = (displayName || emailLower.split('@')[0] || 'Student').trim().slice(0, 100);
     db.prepare('INSERT INTO users (email, password_hash, display_name) VALUES (?, ?, ?)').run(emailLower, hash, name);
-    const row = db.prepare('SELECT id, email, display_name, is_admin FROM users WHERE email = ?').get(emailLower);
+    const row = db.prepare('SELECT id, email, display_name, is_admin, is_trainer FROM users WHERE email = ?').get(emailLower);
     const token = jwt.sign({ userId: row.id, email: row.email }, JWT_SECRET, { expiresIn: TOKEN_EXPIRY });
     db.prepare('UPDATE users SET last_login_at = datetime(\'now\') WHERE id = ?').run(row.id);
     res.json({
       success: true,
       token,
-      user: { id: row.id, email: row.email, displayName: row.display_name, isAdmin: !!row.is_admin }
+      user: { id: row.id, email: row.email, displayName: row.display_name, isAdmin: !!row.is_admin, isTrainer: !!(row.is_trainer || row.is_admin) }
     });
   } catch (e) {
     console.error('Register error:', e);
@@ -53,12 +53,12 @@ router.post('/login', async (req, res) => {
     if (!ok) return res.status(401).json({ success: false, error: 'Invalid email or password' });
 
     db.prepare('UPDATE users SET last_login_at = datetime(\'now\') WHERE id = ?').run(row.id);
-    const rowFull = db.prepare('SELECT id, email, display_name, is_admin FROM users WHERE id = ?').get(row.id);
+    const rowFull = db.prepare('SELECT id, email, display_name, is_admin, is_trainer FROM users WHERE id = ?').get(row.id);
     const token = jwt.sign({ userId: row.id, email: row.email }, JWT_SECRET, { expiresIn: TOKEN_EXPIRY });
     res.json({
       success: true,
       token,
-      user: { id: rowFull.id, email: rowFull.email, displayName: rowFull.display_name, isAdmin: !!rowFull.is_admin }
+      user: { id: rowFull.id, email: rowFull.email, displayName: rowFull.display_name, isAdmin: !!rowFull.is_admin, isTrainer: !!(rowFull.is_trainer || rowFull.is_admin) }
     });
   } catch (e) {
     console.error('Login error:', e);
@@ -67,7 +67,7 @@ router.post('/login', async (req, res) => {
 });
 
 router.get('/me', requireAuth, (req, res) => {
-  const row = db.prepare('SELECT id, email, display_name, is_admin FROM users WHERE id = ?').get(req.userId);
+  const row = db.prepare('SELECT id, email, display_name, is_admin, is_trainer FROM users WHERE id = ?').get(req.userId);
   if (!row) return res.status(404).json({ success: false, error: 'User not found' });
   res.json({
     success: true,
@@ -75,7 +75,8 @@ router.get('/me', requireAuth, (req, res) => {
       id: row.id,
       email: row.email,
       displayName: row.display_name,
-      isAdmin: !!row.is_admin
+      isAdmin: !!row.is_admin,
+      isTrainer: !!(row.is_trainer || row.is_admin)
     }
   });
 });
@@ -91,8 +92,8 @@ router.patch('/me', requireAuth, async (req, res) => {
       const hash = await bcrypt.hash(password, SALT_ROUNDS);
       db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, req.userId);
     }
-    const row = db.prepare('SELECT id, email, display_name, is_admin FROM users WHERE id = ?').get(req.userId);
-    res.json({ success: true, user: { id: row.id, email: row.email, displayName: row.display_name, isAdmin: !!row.is_admin } });
+    const row = db.prepare('SELECT id, email, display_name, is_admin, is_trainer FROM users WHERE id = ?').get(req.userId);
+    res.json({ success: true, user: { id: row.id, email: row.email, displayName: row.display_name, isAdmin: !!row.is_admin, isTrainer: !!(row.is_trainer || row.is_admin) } });
   } catch (e) {
     res.status(500).json({ success: false, error: e.message });
   }

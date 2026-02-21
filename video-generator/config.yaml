@@ -1,0 +1,28 @@
+# Video Generator Configuration
+# Java Full Stack Training Videos
+
+video:
+  resolution: "1920x1080"
+  fps: 30
+  background_color: "#1e1e1e"
+
+voice:
+  default: "free"  # or "elevenlabs"
+  speed: 1.0
+
+code:
+  typing_speed: 5  # seconds for typing animation
+  highlight_style: "monokai"
+  font: "Fira Code"
+  font_size: 24
+
+slides:
+  duration: 3  # seconds
+  font_size: 48
+  title_font_size: 64
+
+output:
+  format: "mp4"
+  codec: "libx264"
+  quality: "high"
+  crf: 23  # lower = higher quality (18-28 typical)

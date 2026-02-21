@@ -1,11 +1,15 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const Anthropic = require('@anthropic-ai/sdk');
 
 require('./db/database');
 require('./db/migrate-auth').run();
 require('./db/migrate-admin').run();
+require('./db/migrate-feedback').run();
+require('./db/migrate-trainer').run();
+require('./db/migrate-practice').run();
 
 const chatRoutes = require('./routes/chat');
 const videoRoutes = require('./routes/video');
@@ -18,6 +22,13 @@ const interviewRoutes = require('./routes/interview');
 const assessmentRoutes = require('./routes/assessment');
 const projectsRoutes = require('./routes/projects');
 const recommendationsRoutes = require('./routes/recommendations');
+const feedbackRoutes = require('./routes/feedback');
+const trainerRoutes = require('./routes/trainer');
+const leaderboardRoutes = require('./routes/leaderboard');
+const practiceRoutes = require('./routes/practice');
+const flashcardsRoutes = require('./routes/flashcards');
+const resourcesRoutes = require('./routes/resources');
+const externalCoursesRoutes = require('./routes/externalCourses');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -47,20 +58,39 @@ app.get('/health', (req, res) => {
 const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const { requireAuth } = require('./middleware/auth');
+const { authLimiter, chatLimiter, codeExecLimiter } = require('./middleware/rateLimit');
 
-app.use('/api/auth', authRoutes);
+// Mount high-traffic routes first (avoid chat rate limiter - 60/min)
+app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api', chatRoutes);
-app.use('/api', videoRoutes);
-app.use('/api', codeExecutionRoutes);
-app.use('/api', lessonsRoutes);
 app.use('/api/progress', progressRoutes);
+app.use('/api/recommendations', recommendationsRoutes);
 app.use('/api/review', reviewRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/interview', interviewRoutes);
 app.use('/api/assessment', assessmentRoutes);
 app.use('/api/projects', projectsRoutes);
-app.use('/api/recommendations', recommendationsRoutes);
+app.use('/api/trainer', trainerRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/lessons', lessonsRoutes);
+app.use('/api', chatRoutes);
+app.use('/api', videoRoutes);
+app.use('/api', codeExecutionRoutes);
+app.use('/api', feedbackRoutes);
+app.use('/api', practiceRoutes);
+app.use('/api', flashcardsRoutes);
+app.use('/api', resourcesRoutes);
+app.use('/api', externalCoursesRoutes);
+
+// Serve frontend build for public sharing (single URL)
+const frontendBuild = path.join(__dirname, '..', 'frontend', 'build');
+if (require('fs').existsSync(frontendBuild)) {
+  app.use(express.static(frontendBuild));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/health')) return next();
+    res.sendFile(path.join(frontendBuild, 'index.html'));
+  });
+}
 
 // Error handling middleware
 app.use((err, req, res, next) => {

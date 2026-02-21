@@ -1,0 +1,78 @@
+/**
+ * AI Mock Interview roles — HackerRank-style.
+ * Each role has a tailored interview focus and typical question areas.
+ */
+export const INTERVIEW_ROLES = [
+  {
+    id: 'backend',
+    label: 'Backend Developer',
+    icon: '⚙️',
+    description: 'APIs, databases, server-side logic, microservices',
+    focus: 'Java, Spring Boot, REST, SQL, system design',
+    duration: '~20 min',
+    color: '#6366f1',
+  },
+  {
+    id: 'frontend',
+    label: 'Frontend Developer',
+    icon: '🌐',
+    description: 'React, HTML/CSS, UI, performance, accessibility',
+    focus: 'React, JavaScript, CSS, state management',
+    duration: '~20 min',
+    color: '#06b6d4',
+  },
+  {
+    id: 'fullstack',
+    label: 'Full Stack Developer',
+    icon: '🔄',
+    description: 'End-to-end web development, APIs + UI',
+    focus: 'Full stack architecture, APIs, databases, React',
+    duration: '~25 min',
+    color: '#8b5cf6',
+  },
+  {
+    id: 'data',
+    label: 'Data Engineer / Analyst',
+    icon: '📊',
+    description: 'Data pipelines, analytics, SQL, ML basics',
+    focus: 'SQL, Python, data modeling, ETL',
+    duration: '~20 min',
+    color: '#10b981',
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud / DevOps Engineer',
+    icon: '☁️',
+    description: 'AWS, containers, CI/CD, infrastructure',
+    focus: 'AWS, Docker, Kubernetes, CI/CD',
+    duration: '~20 min',
+    color: '#f59e0b',
+  },
+  {
+    id: 'security',
+    label: 'Cybersecurity',
+    icon: '🔐',
+    description: 'Threats, OWASP, secure coding',
+    focus: 'Security fundamentals, OWASP, secure design',
+    duration: '~15 min',
+    color: '#ef4444',
+  },
+  {
+    id: 'algorithms',
+    label: 'Algorithms & DSA',
+    icon: '🧩',
+    description: 'Data structures, problem-solving',
+    focus: 'Arrays, trees, graphs, time complexity',
+    duration: '~25 min',
+    color: '#ec4899',
+  },
+  {
+    id: 'ai-ml',
+    label: 'AI / ML Engineer',
+    icon: '🤖',
+    description: 'Gen AI, LLMs, RAG, prompt engineering',
+    focus: 'LLMs, RAG, embeddings, MLOps basics',
+    duration: '~20 min',
+    color: '#14b8a6',
+  },
+];

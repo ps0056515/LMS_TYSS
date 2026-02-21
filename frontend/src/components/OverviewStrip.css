@@ -1,12 +1,19 @@
 .overview-strip {
   margin-bottom: 20px;
+  animation: cardStaggerIn 0.35s ease-out;
 }
 
 .overview-details {
-  background: white;
+  background: var(--surface, white);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.06));
   overflow: hidden;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s ease;
+}
+
+.overview-details:hover {
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
 }
 
 .overview-summary {
@@ -34,15 +41,17 @@
 .overview-continue-btn {
   background: none;
   border: none;
-  color: #667eea;
+  color: var(--accent);
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
   padding: 0;
+  transition: opacity 0.2s;
 }
 
 .overview-continue-btn:hover {
   text-decoration: underline;
+  opacity: 0.9;
 }
 
 .overview-all-done {
@@ -82,4 +91,15 @@
 
 .overview-expanded .student-roadmap {
   margin-bottom: 0;
+}
+
+.overview-external-resources {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.overview-external-resources .external-resources-block {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
 }

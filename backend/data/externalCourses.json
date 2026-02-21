@@ -1,0 +1,27 @@
+{
+  "description": "In-platform course catalog. All content hosted here—browse and learn without leaving the platform.",
+  "topics": [
+    { "id": "react", "label": "React", "icon": "⚛️", "description": "Components, hooks, routing, performance" },
+    { "id": "javascript", "label": "JavaScript", "icon": "🟨", "description": "ES6+, async, interview prep" },
+    { "id": "css", "label": "CSS & Design", "icon": "🎨", "description": "Tailwind, Flexbox, Grid, animations" },
+    { "id": "backend", "label": "Backend & Databases", "icon": "⚙️", "description": "Node.js, Express, SQL" },
+    { "id": "ai", "label": "AI & Machine Learning", "icon": "🤖", "description": "Agents, LangChain, OpenAI" }
+  ],
+  "courses": [
+    { "id": "learn-react", "title": "Learn React", "topic": "react", "duration": "15.1 hrs", "level": "Intermediate", "lessons": 157, "modules": 6, "tier": "Free", "instructor": "Bob Ziroll", "description": "Components, state, hooks, side effects. All lessons available right here.", "trackId": "Frontend Technologies" },
+    { "id": "advanced-react", "title": "Advanced React", "topic": "react", "duration": "13.2 hrs", "level": "Advanced", "lessons": 174, "tier": "Free", "instructor": "Bob Ziroll", "description": "Become a hireable React developer.", "trackId": "Frontend Technologies" },
+    { "id": "react-router", "title": "Learn React Router", "topic": "react", "duration": "9.7 hrs", "level": "Intermediate", "modules": 6, "tier": "Free", "description": "React Router v6, the most popular routing library.", "trackId": "Frontend Technologies" },
+    { "id": "react-19", "title": "What's New in React 19", "topic": "react", "duration": "17 lessons", "level": "Advanced", "lessons": 17, "tier": "Free", "description": "Actions, optimistic updates, use() API.", "trackId": "Frontend Technologies" },
+    { "id": "learn-javascript", "title": "Learn JavaScript", "topic": "javascript", "duration": "9.4 hrs", "level": "Intermediate", "tier": "Free", "description": "From zero to job-ready JavaScript.", "trackId": "Frontend Technologies" },
+    { "id": "learn-html-css", "title": "Learn HTML and CSS", "topic": "css", "duration": "5.7 hrs", "level": "Beginner", "tier": "Free", "description": "Build your first websites.", "trackId": "Frontend Technologies" },
+    { "id": "tailwind", "title": "Learn Tailwind CSS", "topic": "css", "duration": "2 hrs", "level": "Intermediate", "tier": "Free", "description": "Utility-first CSS framework.", "trackId": "Frontend Technologies" },
+    { "id": "node-express", "title": "Learn Node.js", "topic": "backend", "duration": "6 hrs", "level": "Intermediate", "tier": "Free", "description": "Backend JavaScript with Node and Express.", "trackId": "Deep Dive into Modern Web Development" },
+    { "id": "intro-ai", "title": "Intro to AI Engineering", "topic": "ai", "duration": "2.4 hrs", "level": "Beginner", "tier": "Free", "description": "Get started with AI and LLMs.", "trackId": "AI - Data" }
+  ],
+  "paths": [
+    { "id": "frontend", "label": "Frontend Developer Path", "duration": "81.6 hrs", "route": "/app/learn/Frontend%20Technologies" },
+    { "id": "fullstack", "label": "Fullstack Developer Path", "duration": "108.4 hrs", "route": "/app/learn/Deep%20Dive%20into%20Modern%20Web%20Development" },
+    { "id": "backend", "label": "Backend Developer Path", "duration": "30.1 hrs", "route": "/app/learn/Java%20Full%20Stack" },
+    { "id": "ai", "label": "AI Engineer Path", "duration": "11.4 hrs", "route": "/app/learn/AI%20-%20Data" }
+  ]
+}

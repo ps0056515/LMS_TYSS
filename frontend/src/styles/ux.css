@@ -1,0 +1,85 @@
+/**
+ * SkillForge — UX Design System
+ * Smooth flow, micro-interactions, engaging transitions.
+ */
+
+/* === Smooth transitions === */
+:root {
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-hover: 0 8px 24px rgba(13, 148, 136, 0.15);
+}
+
+/* === Page entrance === */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardStaggerIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* === Interactive card hover === */
+.ux-card-hover {
+  transition: transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-fast);
+}
+
+.ux-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* === Button press feedback === */
+.ux-btn-press:active {
+  transform: scale(0.97);
+}
+
+/* === Focus ring for accessibility === */
+.ux-focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* === Stagger children (add .ux-stagger to parent, delay on children) === */
+.ux-stagger > * {
+  animation: cardStaggerIn var(--transition-smooth) backwards;
+}
+
+.ux-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.ux-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.ux-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.ux-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.ux-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.ux-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.ux-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.ux-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+.ux-stagger > *:nth-child(9) { animation-delay: 0.45s; }
+.ux-stagger > *:nth-child(10) { animation-delay: 0.5s; }
+
+/* === Typography scale === */
+.ux-text-hero { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; }
+.ux-text-title { font-size: 1.35rem; font-weight: 700; }
+.ux-text-subtitle { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* === Spacing tokens === */
+.ux-space-section { margin-bottom: 2.5rem; }
+.ux-space-card { padding: 1.5rem; }

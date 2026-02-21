@@ -53,6 +53,16 @@ function DashboardStrip({
         </div>
       </div>
 
+      {recommendations?.readinessScore != null && (
+        <div className="dashboard-card readiness-card" title="Project-readiness: 35% completion + 35% quiz + 30% projects">
+          <span className="readiness-icon">🎯</span>
+          <div className="readiness-info">
+            <strong>{recommendations.readinessScore}</strong>
+            <span>Readiness {recommendations.readinessLevel ? `(${recommendations.readinessLevel})` : ''}</span>
+          </div>
+        </div>
+      )}
+
       {(recommendedPath || suggestedProjects.length > 0) && (
         <div className="dashboard-card recommendations-card">
           {recommendedPath && (

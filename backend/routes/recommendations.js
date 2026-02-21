@@ -3,6 +3,7 @@ const router = express.Router();
 const db = require('../db/database');
 const { requireAuth } = require('../middleware/auth');
 const { getMergedCurriculum } = require('../services/curriculumService');
+const { computeReadinessScore, getReadinessLevel } = require('../services/readinessService');
 const { PROJECTS } = require('../data/projects');
 
 /**
@@ -57,6 +58,18 @@ router.get('/', requireAuth, (req, res) => {
     pathProgress[path] = (pathProgress[path] || 0) + 1;
   }
 
+  const totalLessons = curriculum.reduce((acc, d) => acc + (d.lessons?.length || 0), 0);
+  const completionPct = totalLessons > 0 ? (completed.size / totalLessons) * 100 : 0;
+  const quizRows = db.prepare('SELECT quiz_score FROM progress WHERE user_id = ? AND quiz_score IS NOT NULL').all(userId);
+  const avgQuiz = quizRows.length > 0
+    ? quizRows.reduce((a, r) => a + r.quiz_score, 0) / quizRows.length
+    : null;
+  const projectCount = db.prepare(
+    "SELECT COUNT(*) as c FROM project_submissions WHERE user_id = ? AND status = 'submitted'"
+  ).get(userId)?.c ?? 0;
+  const readinessScore = computeReadinessScore(completionPct, avgQuiz, projectCount);
+  const readinessLevel = getReadinessLevel(readinessScore);
+
   res.json({
     success: true,
     nextLesson,
@@ -65,7 +78,10 @@ router.get('/', requireAuth, (req, res) => {
     suggestedProjects,
     pathProgress: Object.entries(pathProgress).map(([path, count]) => ({ path, count })),
     completedCount: completed.size,
-    totalLessons: curriculum.reduce((acc, d) => acc + (d.lessons?.length || 0), 0)
+    totalLessons,
+    readinessScore,
+    readinessLevel: readinessLevel.label,
+    projectCount
   });
 });
 

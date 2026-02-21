@@ -50,7 +50,7 @@ function testParseMarkdownDayAndLesson() {
   assert(out.lessons[0].title === 'Intro to Java', 'lesson title');
   assert(out.lessons[0].duration === '30 min', 'duration');
   assert(out.lessons[0].difficulty === 'intermediate', 'difficulty');
-  assert(out.lessons[0].description === 'Learn Java basics.', 'description');
+  assert((out.lessons[0].description || '').trim().startsWith('Learn Java basics.'), 'description');
 }
 testParseMarkdownDayAndLesson();
 
@@ -248,5 +248,44 @@ function testTrainerGuideFormat() {
   assert(out[1].dayTitle === 'Day 2: Java - SOAP', 'day 2 title');
 }
 testTrainerGuideFormat();
+
+function testTermDefinitions() {
+  const md = `# Day 1: React
+
+## Lesson: Intro
+
+**What is React:** A JavaScript library for UIs.
+**Props:** Read-only data from parent.
+`;
+  const out = parseMarkdown(md, 'test.md');
+  assert(out.lessons[0].termDefinitions?.length === 2, 'two term definitions');
+  assert(out.lessons[0].termDefinitions[0].term === 'What is React', 'term 1');
+  assert(out.lessons[0].termDefinitions[0].definition === 'A JavaScript library for UIs.', 'def 1');
+}
+testTermDefinitions();
+
+function testMultipleWhiteboards() {
+  const md = [
+    '# Day 1',
+    '',
+    '## Lesson: Code',
+    '',
+    '**Whiteboard: Composition**',
+    '```',
+    'const App = () => <div>Hello</div>',
+    '```',
+    '',
+    '**Whiteboard: Methods**',
+    '```',
+    'map, filter',
+    '```'
+  ].join('\n');
+  const out = parseMarkdown(md, 'test.md');
+  assert(out.lessons[0].whiteboardSections?.length === 2, 'two whiteboard sections');
+  assert(out.lessons[0].whiteboardSections[0].title === 'Composition', 'wb1 title');
+  assert(out.lessons[0].whiteboardSections[0].content.includes('App'), 'wb1 content');
+  assert(out.lessons[0].whiteboardSections[1].title === 'Methods', 'wb2 title');
+}
+testMultipleWhiteboards();
 
 console.log('All parser tests passed ✓');

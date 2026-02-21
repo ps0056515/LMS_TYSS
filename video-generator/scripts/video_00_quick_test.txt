@@ -1,0 +1,11 @@
+[TITLE]
+Quick Test Video
+
+[NARRATION]
+This is a short test to verify your video generator is working correctly. If you see and hear this, setup is complete.
+
+[CODE]
+System.out.println("Hello, Spring Boot!");
+
+[NARRATION]
+Congratulations. You're ready to generate full training videos.

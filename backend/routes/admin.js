@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const fs = require('fs');
+const path = require('path');
 const db = require('../db/database');
 const { requireAdmin } = require('../middleware/auth');
 const { getMergedCurriculum } = require('../services/curriculumService');
@@ -10,6 +12,8 @@ const {
   getOverride,
   getAllOverrides
 } = require('../services/contentOverridesService');
+const { computeReadinessScore, getReadinessLevel } = require('../services/readinessService');
+const { PROJECTS } = require('../data/projects');
 
 router.use(requireAdmin);
 
@@ -40,9 +44,17 @@ function getStreak(userId) {
 const ELIGIBILITY_COMPLETION_PCT = 80;
 const ELIGIBILITY_AVG_QUIZ = 70;
 
+function getSubmittedProjectCount(userId) {
+  const row = db.prepare(
+    "SELECT COUNT(*) as c FROM project_submissions WHERE user_id = ? AND status = 'submitted'"
+  ).get(userId);
+  return row?.c ?? 0;
+}
+
 /** GET /api/admin/eligible - Learners eligible for deployment */
 router.get('/eligible', (req, res) => {
   const totalLessons = getTotalLessons();
+  const totalProjects = PROJECTS.length;
   const users = db.prepare('SELECT id, email, display_name, created_at, last_login_at FROM users').all();
   const progressRows = db.prepare(
     'SELECT user_id, day, lesson_index, quiz_score, completed_at FROM progress'
@@ -75,6 +87,9 @@ router.get('/eligible', (req, res) => {
     const assessment = assessmentByUser[u.id];
     const placementScore = assessment?.score != null ? Math.round(assessment.score) : null;
     const streak = getStreak(u.id);
+    const projectCount = getSubmittedProjectCount(u.id);
+    const readinessScore = computeReadinessScore(completionPct, avgQuiz, projectCount);
+    const readinessLevel = getReadinessLevel(readinessScore);
 
     const eligible = completionPct >= ELIGIBILITY_COMPLETION_PCT &&
       (avgQuiz === null || avgQuiz >= ELIGIBILITY_AVG_QUIZ);
@@ -87,12 +102,15 @@ router.get('/eligible', (req, res) => {
       placementScore,
       avgQuizScore: avgQuiz,
       streak,
+      projectCount,
+      readinessScore,
+      readinessLevel: readinessLevel.label,
       lastActive: prog.lastActive,
       eligible
     };
   });
 
-  res.json({ success: true, eligible: results, totalLessons });
+  res.json({ success: true, eligible: results, totalLessons, totalProjects });
 });
 
 /** GET /api/admin/analytics - KPIs and analytics */
@@ -194,6 +212,9 @@ router.get('/learners', (req, res) => {
     const assessment = latestAssessment[u.id];
     const placementScore = assessment?.score != null ? Math.round(assessment.score) : null;
     const streak = getStreak(u.id);
+    const projectCount = getSubmittedProjectCount(u.id);
+    const readinessScore = computeReadinessScore(completionPct, avgQuiz, projectCount);
+    const readinessLevel = getReadinessLevel(readinessScore);
     const eligible = completionPct >= ELIGIBILITY_COMPLETION_PCT &&
       (avgQuiz === null || avgQuiz >= ELIGIBILITY_AVG_QUIZ);
 
@@ -206,6 +227,9 @@ router.get('/learners', (req, res) => {
       placementScore,
       avgQuizScore: avgQuiz,
       streak,
+      projectCount,
+      readinessScore,
+      readinessLevel: readinessLevel.label,
       lastActive: prog.lastActive,
       completedCount: prog.completed,
       totalLessons,
@@ -273,6 +297,114 @@ router.post('/content/:day/:lessonIndex/approve', (req, res) => {
   }
 });
 
+/** GET /api/admin/feedback-summary - Lesson ratings and engagement events */
+router.get('/feedback-summary', (req, res) => {
+  try {
+    const ratings = db.prepare(`
+      SELECT day, lesson_index, AVG(rating) as avg_rating, COUNT(*) as count
+      FROM lesson_ratings GROUP BY day, lesson_index
+    `).all();
+    const events = db.prepare(`
+      SELECT day, lesson_index, event_type, COUNT(*) as count
+      FROM lesson_events GROUP BY day, lesson_index, event_type
+    `).all();
+    res.json({ success: true, ratings, events });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/** GET /api/admin/job-alignment - Job roles mapped to lessons */
+router.get('/job-alignment', (req, res) => {
+  try {
+    const mappingPath = path.join(__dirname, '..', 'data', 'jobSkillsMapping.json');
+    let mapping = {};
+    if (fs.existsSync(mappingPath)) {
+      mapping = JSON.parse(fs.readFileSync(mappingPath, 'utf8'));
+    }
+    const curriculum = getMergedCurriculum();
+    const lessonById = {};
+    curriculum.forEach((d) => {
+      (d.lessons || []).forEach((l, i) => {
+        const id = l.id || `${d.day}-${i}`;
+        lessonById[id] = { title: l.title, day: d.day, dayTitle: d.title };
+      });
+    });
+    const result = Object.entries(mapping).map(([role, ids]) => ({
+      role,
+      lessons: (ids || []).map((id) => ({ id, ...lessonById[id] })).filter((l) => l.title)
+    }));
+    res.json({ success: true, jobAlignment: result });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/** GET /api/admin/content-owners - Content review ownership (from contentOwners.json) */
+router.get('/content-owners', (req, res) => {
+  try {
+    const ownersPath = path.join(__dirname, '..', 'data', 'contentOwners.json');
+    const owners = fs.existsSync(ownersPath)
+      ? JSON.parse(fs.readFileSync(ownersPath, 'utf8'))
+      : {};
+    res.json({ success: true, owners });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+const SCHEDULE_PATH = path.join(__dirname, '..', 'data', 'lessonSchedule.json');
+
+function loadSchedule() {
+  try {
+    if (fs.existsSync(SCHEDULE_PATH)) {
+      const raw = fs.readFileSync(SCHEDULE_PATH, 'utf8');
+      const data = JSON.parse(raw);
+      delete data._comment;
+      return data;
+    }
+  } catch (e) {
+    console.warn('Could not load schedule:', e.message);
+  }
+  return {};
+}
+
+function saveSchedule(data) {
+  const dir = path.dirname(SCHEDULE_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const toSave = { _comment: 'Date (YYYY-MM-DD) -> lessons. Admins edit via Admin > Schedule.' };
+  Object.keys(data).filter((k) => !k.startsWith('_')).forEach((k) => { toSave[k] = data[k]; });
+  fs.writeFileSync(SCHEDULE_PATH, JSON.stringify(toSave, null, 2), 'utf8');
+}
+
+/** GET /api/admin/schedule - Full schedule */
+router.get('/schedule', (req, res) => {
+  try {
+    const schedule = loadSchedule();
+    res.json({ success: true, schedule });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/** PUT /api/admin/schedule - Update schedule for a date */
+router.put('/schedule', (req, res) => {
+  try {
+    const { date, lessons } = req.body;
+    if (!date || typeof date !== 'string') {
+      return res.status(400).json({ success: false, error: 'date (YYYY-MM-DD) required' });
+    }
+    const schedule = loadSchedule();
+    if (Array.isArray(lessons)) {
+      schedule[date] = lessons.filter((l) => l?.skillPath && l?.day != null && l?.lessonIndex != null);
+    }
+    saveSchedule(schedule);
+    res.json({ success: true, schedule: loadSchedule() });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 /** GET /api/admin/learners/:id - Single learner detail */
 router.get('/learners/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
@@ -294,6 +426,9 @@ router.get('/learners/:id', (req, res) => {
     ? Math.round(quizScores.reduce((a, b) => a + b, 0) / quizScores.length)
     : null;
   const completionPct = totalLessons > 0 ? Math.round((progressRows.length / totalLessons) * 100) : 0;
+  const projectCount = getSubmittedProjectCount(userId);
+  const readinessScore = computeReadinessScore(completionPct, avgQuiz, projectCount);
+  const readinessLevel = getReadinessLevel(readinessScore);
 
   res.json({
     success: true,
@@ -308,6 +443,9 @@ router.get('/learners/:id', (req, res) => {
       totalLessons,
       avgQuizScore: avgQuiz,
       streak: getStreak(userId),
+      projectCount,
+      readinessScore,
+      readinessLevel: readinessLevel.label,
       placementAssessments: assessmentRows.map((a) => ({
         score: a.assessment_score,
         recommendedDay: a.recommended_start_day,

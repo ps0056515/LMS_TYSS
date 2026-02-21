@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { authHeaders } from '../services/authService';
 import './ProjectsPanel.css';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = process.env.REACT_APP_API_URL || '/api';
 
 function ProjectsPanel({ onClose }) {
   const { user } = useAuth();
@@ -110,7 +110,14 @@ function ProjectsPanel({ onClose }) {
             <button key={p.id} type="button" className={`project-item ${selected?.id === p.id ? 'selected' : ''}`} onClick={() => setSelected(p)}>
               <strong>{p.title}</strong>
               <span>{p.desc}</span>
-              {p.difficulty && <span className="project-difficulty">{p.difficulty}</span>}
+              <span className="project-badges">
+                {p.tier && (
+                  <span className={`project-tier tier-${p.tier}`} title={p.tier === 1 ? 'Tier 1: Guided' : p.tier === 2 ? 'Tier 2: Semi-Guided' : 'Tier 3: Open-Ended'}>
+                    T{p.tier}
+                  </span>
+                )}
+                {p.difficulty && <span className="project-difficulty">{p.difficulty}</span>}
+              </span>
             </button>
           ))}
         </div>

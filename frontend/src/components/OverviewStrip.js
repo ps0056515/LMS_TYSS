@@ -1,6 +1,7 @@
 import React from 'react';
 import StudentRoadmap from './StudentRoadmap';
 import DashboardStrip from './DashboardStrip';
+import { ExternalResourcesBlock } from './ExternalResourcesBlock';
 import './OverviewStrip.css';
 
 /**
@@ -94,6 +95,11 @@ function OverviewStrip({
             onContinue={onContinue}
             onOpenProjects={onOpenProjects}
           />
+          {selectedSkillPath && (
+            <div className="overview-external-resources">
+              <ExternalResourcesBlock skillPath={selectedSkillPath} compact={false} />
+            </div>
+          )}
         </div>
       </details>
     </div>

@@ -1,0 +1,60 @@
+.employer-dashboard {
+  min-height: 100vh;
+  background: var(--bg, #0f172a);
+  color: var(--text, #f8fafc);
+}
+
+.employer-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border, #334155);
+  background: var(--surface, #1e293b);
+}
+
+.employer-back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.employer-back:hover {
+  text-decoration: underline;
+}
+
+.employer-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.employer-main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.employer-placeholder {
+  padding: 2rem;
+  background: var(--surface, #1e293b);
+  border-radius: 12px;
+  border: 1px dashed var(--border, #475569);
+}
+
+.employer-placeholder h2 {
+  margin: 0 0 1rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.employer-placeholder ul {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.employer-placeholder li {
+  margin-bottom: 0.5rem;
+}
+
+.employer-contact {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted, #64748b);
+}

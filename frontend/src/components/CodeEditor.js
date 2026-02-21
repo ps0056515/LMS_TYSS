@@ -4,13 +4,14 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-java';
 import 'prismjs/components/prism-sql';
 import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-python';
 import 'prismjs/themes/prism-tomorrow.css';
 import codeExecutionService from '../services/codeExecutionService';
 import { useEditor } from '../context/EditorContext';
 import './CodeEditor.css';
 
 function highlightCode(code, lang) {
-  const grammars = { java: Prism.languages.java, sql: Prism.languages.sql, javascript: Prism.languages.javascript };
+  const grammars = { java: Prism.languages.java, sql: Prism.languages.sql, javascript: Prism.languages.javascript, python: Prism.languages.python };
   const grammar = grammars[lang] || Prism.languages.java;
   return Prism.highlight(code || '', grammar, lang);
 }
@@ -69,6 +70,8 @@ function CodeEditor({ lessonData, currentDay, currentLesson, curriculum }) {
         result = await codeExecutionService.executeJava(code);
       } else if (language === 'sql') {
         result = await codeExecutionService.executeSQL(code);
+      } else if (language === 'python') {
+        result = await codeExecutionService.executePython(code);
       } else {
         result = await codeExecutionService.executeJavaScript(code);
       }
@@ -190,6 +193,7 @@ function CodeEditor({ lessonData, currentDay, currentLesson, curriculum }) {
             <option value="java">Java</option>
             <option value="sql">SQL</option>
             <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
           </select>
         </div>
       </div>

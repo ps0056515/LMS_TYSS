@@ -1,5 +1,20 @@
 import React, { useEffect, useState } from 'react';
 
+const FIELD_PRIORITY = {
+  codeExample: 'P1',
+  keyPoints: 'P1',
+  summary: 'P1',
+  exercise: 'P1',
+  quiz: 'P1',
+  'exerciseDetail.starterCode': 'P2',
+  'exerciseDetail.solutionCode': 'P2',
+  exerciseDetail: 'P2',
+  resources: 'P3',
+  noResources: 'P4',
+  noQuiz: 'P3',
+  noExercise: 'P1'
+};
+
 function groupByTech(items) {
   const byTech = {};
   (items || []).forEach((it) => {
@@ -8,6 +23,13 @@ function groupByTech(items) {
     byTech[t].push(it);
   });
   return byTech;
+}
+
+function PriorityBadge({ field }) {
+  const p = FIELD_PRIORITY[field];
+  if (!p) return null;
+  const color = p === 'P1' ? '#dc2626' : p === 'P2' ? '#ea580c' : p === 'P3' ? '#ca8a04' : '#2563eb';
+  return <span className="audit-priority-badge" style={{ background: color }}>{p}</span>;
 }
 
 function ContentAuditTab({ auditReport, onLoad, loading }) {
@@ -94,7 +116,7 @@ function ContentAuditTab({ auditReport, onLoad, loading }) {
             return (
               <details key={field} className="audit-missing-details">
                 <summary>
-                  <strong>{field}</strong>: {count} lessons
+                  <strong>{field}</strong>: {count} lessons <PriorityBadge field={field} />
                 </summary>
                 <div className="audit-missing-by-tech">
                   {Object.entries(byTech).map(([tech, techItems]) => (
@@ -125,7 +147,7 @@ function ContentAuditTab({ auditReport, onLoad, loading }) {
             return (
               <details key={field} className="audit-missing-details">
                 <summary>
-                  <strong>{field}</strong>: {count} lessons
+                  <strong>{field}</strong>: {count} lessons <PriorityBadge field={field} />
                 </summary>
                 <div className="audit-missing-by-tech">
                   {Object.entries(byTech).map(([tech, techItems]) => (
@@ -147,9 +169,9 @@ function ContentAuditTab({ auditReport, onLoad, loading }) {
 
       <h3 style={{ fontSize: '1rem', marginTop: '24px', marginBottom: '12px' }}>Content Gaps</h3>
       <ul className="admin-hint" style={{ listStyle: 'disc', paddingLeft: '24px' }}>
-        <li>Lessons without quiz: <strong>{auditReport.noQuiz?.length ?? 0}</strong></li>
-        <li>Lessons without exercise: <strong>{auditReport.noExercise?.length ?? 0}</strong></li>
-        <li>Lessons without resources: <strong>{auditReport.noResources?.length ?? 0}</strong></li>
+        <li>Lessons without quiz: <strong>{auditReport.noQuiz?.length ?? 0}</strong> <PriorityBadge field="noQuiz" /></li>
+        <li>Lessons without exercise: <strong>{auditReport.noExercise?.length ?? 0}</strong> <PriorityBadge field="noExercise" /></li>
+        <li>Lessons without resources: <strong>{auditReport.noResources?.length ?? 0}</strong> <PriorityBadge field="noResources" /></li>
       </ul>
 
       <button onClick={onLoad} className="admin-export-btn" style={{ marginTop: '16px' }}>Refresh</button>

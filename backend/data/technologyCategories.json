@@ -1,0 +1,53 @@
+{
+  "_description": "Technology categories for grouping learning tracks on the Hub. Order defines display order.",
+  "categories": [
+    {
+      "id": "java",
+      "label": "Java",
+      "icon": "☕",
+      "skillPaths": ["Java Full Stack", "Java Fundamentals - Amigoscode"]
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "icon": "🐍",
+      "skillPaths": ["Python Full Stack"]
+    },
+    {
+      "id": "frontend",
+      "label": "Frontend & Web",
+      "icon": "🌐",
+      "skillPaths": ["Frontend Technologies", "Deep Dive into Modern Web Development"]
+    },
+    {
+      "id": "devops-cloud",
+      "label": "DevOps & Cloud",
+      "icon": "☁️",
+      "skillPaths": ["DevOps", "Cloud", "AWS Cloud Practitioner"]
+    },
+    {
+      "id": "ai-data",
+      "label": "AI & Data",
+      "icon": "🤖",
+      "skillPaths": ["AI - Data"]
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "icon": "🎨",
+      "skillPaths": ["UX Design"]
+    },
+    {
+      "id": "foundations",
+      "label": "Foundations",
+      "icon": "📚",
+      "skillPaths": ["DSA - Data Structures & Algorithms", "Core Curriculum"]
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "icon": "🔐",
+      "skillPaths": ["Cybersecurity Fundamentals"]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { authHeaders } from './authService';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = process.env.REACT_APP_API_URL || '/api';
 
 export async function getRecommendations() {
   try {

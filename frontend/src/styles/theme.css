@@ -1,34 +1,57 @@
+/**
+ * SkillForge — refined, professional color palette.
+ * Teal accent, neutral backgrounds, clear hierarchy.
+ */
+
 /* Light theme (default) */
 :root,
 [data-theme="light"] {
-  --bg: #f9fafb;
+  --bg: #f8fafc;
   --bg-card: #ffffff;
-  --text: #1f2937;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --primary: #667eea;
-  --primary-dark: #5a67d8;
-  --border: #e5e7eb;
-  --header-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --footer-bg: #f3f4f6;
-  --landing-bg: #f9fafb;
+  --surface: #f1f5f9;
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #ccfbf1;
+  --accent: #0d9488;
+  --accent-dim: #e2e8f0;
+  --border: #e2e8f0;
+  --header-bg: #0f766e;
+  --header-bg-alt: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --footer-bg: #f1f5f9;
+  --landing-bg: #f8fafc;
   --landing-header-bg: #ffffff;
+  --success: #059669;
+  --success-bg: #d1fae5;
+  --warning: #d97706;
+  --error: #dc2626;
 }
 
 /* Dark theme */
 [data-theme="dark"] {
-  --bg: #111827;
-  --bg-card: #1f2937;
-  --text: #f9fafb;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
-  --primary: #818cf8;
-  --primary-dark: #6366f1;
-  --border: #374151;
-  --header-bg: linear-gradient(135deg, #4338ca 0%, #5b21b6 100%);
-  --footer-bg: #111827;
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --primary: #2dd4bf;
+  --primary-dark: #14b8a6;
+  --primary-light: #134e4a;
+  --accent: #2dd4bf;
+  --accent-dim: #334155;
+  --border: #334155;
+  --header-bg: #134e4a;
+  --header-bg-alt: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+  --footer-bg: #0f172a;
   --landing-bg: #0f172a;
   --landing-header-bg: #1e293b;
+  --success: #22c55e;
+  --success-bg: rgba(34, 197, 94, 0.15);
+  --warning: #f59e0b;
+  --error: #ef4444;
 }
 
 [data-theme="dark"] body {

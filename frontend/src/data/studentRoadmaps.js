@@ -77,6 +77,25 @@ export const STUDENT_ROADMAPS = {
       { title: 'Production', topics: ['Model Deployment', 'MLOps', 'Feature Stores'] }
     ]
   },
+  'AWS Cloud Practitioner': {
+    icon: '☁️',
+    color: '#ff9900',
+    stages: [
+      { title: 'Cloud Concepts', topics: ['What is Cloud', 'Deployment Models'] },
+      { title: 'Infrastructure', topics: ['Regions & AZs', 'Edge Locations'] },
+      { title: 'Core Services', topics: ['EC2', 'S3', 'RDS', 'Lambda'] },
+      { title: 'Security & Billing', topics: ['IAM', 'Shared Responsibility', 'Cost Tools'] }
+    ]
+  },
+  'Cybersecurity Fundamentals': {
+    icon: '🔐',
+    color: '#dc2626',
+    stages: [
+      { title: 'Basics', topics: ['CIA Triad', 'Threats & Attacks'] },
+      { title: 'Cryptography', topics: ['Encryption', 'Hashing', 'TLS'] },
+      { title: 'Secure Coding', topics: ['OWASP Top 10', 'Input Validation'] }
+    ]
+  },
   'UX Design': {
     icon: '🎨',
     color: '#7c4dff',

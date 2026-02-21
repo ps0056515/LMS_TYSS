@@ -1,0 +1,40 @@
+[TITLE]
+Creating Your First REST API
+
+[NARRATION]
+In this lesson, we'll build a simple REST API using Spring Boot. You'll create a controller, define endpoints, and return JSON responses. Let's start with the controller.
+
+[CODE]
+@RestController
+@RequestMapping("/api")
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello, World!";
+    }
+}
+
+[NARRATION]
+The @RestController annotation combines @Controller and @ResponseBody. Every method returns data directly instead of a view name. The @GetMapping maps HTTP GET requests to the hello method.
+
+[SLIDE]
+REST API Basics
+
+[NARRATION]
+REST APIs use HTTP methods: GET for reading, POST for creating, PUT for updating, and DELETE for removing resources. We'll use JSON for request and response payloads.
+
+[CODE]
+@GetMapping("/users/{id}")
+public User getUser(@PathVariable Long id) {
+    return userService.findById(id);
+}
+
+[NARRATION]
+Path variables extract values from the URL. The id parameter comes from the path segment. Spring automatically converts it to a Long.
+
+[SLIDE]
+Summary
+
+[NARRATION]
+You've created a REST controller with GET endpoints, path variables, and JSON responses. Next, we'll connect to a database with JPA.

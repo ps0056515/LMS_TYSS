@@ -1,4 +1,4 @@
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = process.env.REACT_APP_API_URL || '/api';
 const TOKEN_KEY = 'skillforge-token';
 
 export function getToken() {

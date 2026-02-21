@@ -1,11 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { searchCurriculum } from '../services/searchService';
 import './SearchBar.css';
 
-function SearchBar({ onNavigate, onClose }) {
+function encodeTrackId(name) {
+  return encodeURIComponent(name || '');
+}
+
+function SearchBar({ onNavigate, onClose, global }) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const doSearch = useCallback(async () => {
     if (!query.trim() || query.length < 2) {
@@ -29,8 +35,13 @@ function SearchBar({ onNavigate, onClose }) {
   }, [doSearch]);
 
   const handleSelect = (r) => {
-    onNavigate?.(r.day, r.lessonIndex);
-    onClose?.();
+    if (r.skillPath && (global || !onNavigate)) {
+      navigate(`/app/learn/${encodeTrackId(r.skillPath)}?day=${r.day}&lesson=${r.lessonIndex}`);
+      onClose?.();
+    } else if (onNavigate) {
+      onNavigate(r.day, r.lessonIndex);
+      onClose?.();
+    }
   };
 
   return (
@@ -39,7 +50,7 @@ function SearchBar({ onNavigate, onClose }) {
         <div className="search-bar-input-wrap">
           <input
             type="search"
-            placeholder="Search lessons..."
+            placeholder="Search lessons (e.g. REST, Spring, JDBC)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -52,13 +63,16 @@ function SearchBar({ onNavigate, onClose }) {
           {!loading && query.length >= 2 && results.length === 0 && <p className="search-empty">No results</p>}
           {!loading && results.map((r) => (
             <button
-              key={`${r.day}-${r.lessonIndex}`}
+              key={`${r.skillPath || ''}-${r.day}-${r.lessonIndex}`}
               type="button"
               className="search-result-item"
               onClick={() => handleSelect(r)}
             >
               <span className="search-result-title">{r.title}</span>
-              <span className="search-result-day">Day {r.day}</span>
+              <span className="search-result-meta">
+                {r.skillPath && <span className="search-result-track">{r.skillPath}</span>}
+                <span className="search-result-day">{r.chapter || r.dayTitle} · Lesson {r.lessonIndex + 1}</span>
+              </span>
             </button>
           ))}
         </div>

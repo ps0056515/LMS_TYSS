@@ -82,6 +82,31 @@
   color: #6b7280;
 }
 
+.readiness-card {
+  min-width: 120px;
+}
+
+.readiness-icon {
+  font-size: 2rem;
+}
+
+.readiness-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.readiness-info strong {
+  font-size: 1.25rem;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.readiness-info span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
 .progress-card {
   min-width: 140px;
 }

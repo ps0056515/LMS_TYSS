@@ -1,0 +1,198 @@
+/* Trainer Create/Edit Lesson — polished content creation form */
+
+.trainer-form-main {
+  max-width: 780px;
+}
+
+.trainer-form-main h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.trainer-subtitle {
+  margin: 0 0 2rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.trainer-form {
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+}
+
+.trainer-form-section {
+  margin-bottom: 2.5rem;
+}
+
+.trainer-form-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.trainer-form-section h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.trainer-form-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: -0.5rem 0 1rem 0;
+  line-height: 1.4;
+}
+
+.trainer-form-row {
+  margin-bottom: 1.25rem;
+}
+
+.trainer-form-row label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.trainer-form-row input,
+.trainer-form-row select,
+.trainer-form-row textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--bg-card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.trainer-form-row input:focus,
+.trainer-form-row select:focus,
+.trainer-form-row textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.trainer-form-row input::placeholder,
+.trainer-form-row textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.trainer-form-row textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.trainer-form-row.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.trainer-form-row.inline > div {
+  flex: 1;
+  min-width: 140px;
+}
+
+.trainer-form-array-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0.6rem;
+  align-items: center;
+}
+
+.trainer-form-array-row input {
+  flex: 1;
+}
+
+.trainer-array-rm {
+  padding: 8px 14px;
+  background: #fef2f2;
+  color: var(--error, #dc2626);
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+
+.trainer-array-rm:hover {
+  background: #fee2e2;
+}
+
+.trainer-array-add {
+  padding: 8px 16px;
+  background: var(--success-bg, #d1fae5);
+  color: var(--success, #059669);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.trainer-array-add:hover {
+  background: #dcfce7;
+}
+
+.trainer-form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.trainer-save-btn {
+  padding: 12px 24px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.trainer-save-btn:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.trainer-submit-btn {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.trainer-submit-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.trainer-save-btn:disabled,
+.trainer-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

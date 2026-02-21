@@ -1,7 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { getNotes, saveNote, addBookmark, removeBookmark, getBookmarks } from '../services/progressService';
-import Diagram from './Diagram';
+import { submitRating, logEvent } from '../services/feedbackService';
+import speechService from '../services/speechService';
+import { getCheatsheetsForLesson } from '../data/lessonCheatsheetMap';
 import CodeBlock from './CodeBlock';
+import EngagementLessonView from './EngagementLessonView';
+import ConfidenceRating from './ConfidenceRating';
 import './LessonContent.css';
 
 const QUIZ_MIN_POOL = 6;
@@ -31,20 +36,6 @@ function drawRandomQuiz(pool, count = QUIZ_DRAW_COUNT) {
   });
 }
 
-function getVideoEmbed(url) {
-  if (!url) return null;
-  const u = url.trim();
-  const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
-  if (ytMatch) {
-    return { type: 'youtube', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
-  }
-  const vimeoMatch = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeoMatch) {
-    return { type: 'vimeo', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
-  }
-  return { type: 'direct', src: u };
-}
-
 function Collapsible({ title, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
@@ -71,16 +62,21 @@ function LessonContent({
   progress,
   onNavigate,
   onMarkComplete,
-  onClearQuizScore
+  onClearQuizScore,
+  compact = false,
+  showReadAloud = false
 }) {
-  const [activeTab, setActiveTab] = useState('overview');
-  const [objectiveChecks, setObjectiveChecks] = useState({});
+  const [activeTab, setActiveTab] = useState('examples');
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [quizScoreLocal, setQuizScoreLocal] = useState(null);
   const [drawnQuizItems, setDrawnQuizItems] = useState(null);
   const [notes, setNotes] = useState('');
   const [bookmarks, setBookmarks] = useState([]);
+  const [rating, setRating] = useState(null);
+  const [feedbackText, setFeedbackText] = useState('');
+  const [ratingSubmitted, setRatingSubmitted] = useState(false);
   const key = `${currentDay}-${currentLesson}`;
   const isBookmarked = bookmarks.includes(key);
 
@@ -88,6 +84,17 @@ function LessonContent({
     getNotes().then((n) => setNotes(n[key] || ''));
     getBookmarks().then(setBookmarks);
   }, [key]);
+
+  useEffect(() => {
+    logEvent(currentDay, currentLesson, 'viewed', {}).catch(() => {});
+  }, [currentDay, currentLesson]);
+
+  const handleSubmitRating = () => {
+    if (!rating || rating < 1 || rating > 5) return;
+    submitRating(currentDay, currentLesson, rating, feedbackText).then(() => {
+      setRatingSubmitted(true);
+    });
+  };
 
   const handleSaveNote = (content) => {
     saveNote(currentDay, currentLesson, content).catch(() => {});
@@ -127,10 +134,36 @@ function LessonContent({
     }
   }, [hasQuiz, activeTab, quizSubmitted, drawnQuizItems, quizPool]);
 
-  if (!lessonData) return null;
+  const ex = lessonData?.exerciseDetail;
+  const hasExerciseDetail = ex && (ex.hints?.length || ex.starterCode || ex.solutionCode);
+  const codeExamplesForTab = (lessonData?.codeExamples || []).filter(
+    (exItem) => exItem.lang !== 'table' && !(exItem.title && exItem.title.toLowerCase().includes('table'))
+  );
+  const hasExamples = codeExamplesForTab.length > 0 || (lessonData?.codeExample && !lessonData?.codeExamples?.some((e) => e.lang === 'table'));
+  const hasExercise = lessonData?.exercise || ex?.starterCode || ex?.solutionCode || ex?.hints?.length;
+  const hasResources = (lessonData?.resources?.length ?? 0) > 0;
+
+  const tabs = [
+    ...(hasExamples ? [{ id: 'examples', label: 'Examples', icon: '💡' }] : []),
+    ...(hasExercise ? [{ id: 'exercise', label: 'Exercise', icon: '✏️' }] : []),
+    ...(hasQuiz ? [{ id: 'quiz', label: 'Quiz', icon: '📝' }] : []),
+    ...(hasResources ? [{ id: 'resources', label: 'Resources', icon: '📚' }] : [])
+  ];
+
+  useEffect(() => {
+    if (tabs.length > 0 && !tabs.some((t) => t.id === activeTab)) {
+      setActiveTab(tabs[0].id);
+    }
+  }, [currentDay, currentLesson]);
 
   const dayIndex = curriculum?.findIndex((d) => d.day === currentDay) ?? 0;
   const dayData = curriculum?.[dayIndex];
+  const relatedCheatsheet = useMemo(() => {
+    const sheets = getCheatsheetsForLesson(dayData?.technology, lessonData?.title);
+    return sheets[0] || null;
+  }, [dayData?.technology, lessonData?.title]);
+
+  if (!lessonData) return null;
   const isFirstLesson = dayIndex === 0 && currentLesson === 0;
   const isLastLesson =
     dayIndex === curriculum.length - 1 &&
@@ -156,6 +189,25 @@ function LessonContent({
 
   const markComplete = (options) => onMarkComplete(currentDay, currentLesson, options);
 
+  const textToRead = [
+    lessonData?.description || lessonData?.descriptionLong,
+    lessonData?.summary,
+    (lessonData?.keyPoints || []).map((p) => `• ${p}`).join('\n')
+  ].filter(Boolean).join('\n\n');
+
+  const toggleReadAloud = () => {
+    if (speechService.isSpeaking()) {
+      speechService.stop();
+      setIsSpeaking(false);
+    } else if (textToRead.trim()) {
+      setIsSpeaking(true);
+      speechService.speak(textToRead, {
+        onEnd: () => setIsSpeaking(false),
+        onError: () => setIsSpeaking(false)
+      });
+    }
+  };
+
   const reportQuizScore = (score) => {
     setQuizSubmitted(true);
     setQuizScoreLocal(score);
@@ -169,78 +221,91 @@ function LessonContent({
     }
   };
 
-  const toggleObjective = (i) => {
-    setObjectiveChecks((prev) => ({ ...prev, [i]: !prev[i] }));
-  };
-
   const quizItems = drawnQuizItems || [];
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: '📖' },
-    { id: 'examples', label: 'Examples', icon: '💡' },
-    { id: 'exercise', label: 'Exercise', icon: '✏️' },
-    ...(hasQuiz ? [{ id: 'quiz', label: 'Quiz', icon: '📝' }] : []),
-    { id: 'resources', label: 'Resources', icon: '📚' }
-  ];
-
-  const ex = lessonData.exerciseDetail;
-  const hasExerciseDetail = ex && (ex.hints?.length || ex.starterCode || ex.solutionCode);
-
-  const atAGlance = lessonData.atAGlance;
-  const fullDescription = lessonData.descriptionLong || lessonData.description;
-  const descriptionParagraphs = fullDescription
-    ? fullDescription.split(/\n\n+/).filter(Boolean)
-    : [];
-
-  const isDenseLesson =
-    (lessonData.whiteboardDiagram ? 1 : 0) +
-    (lessonData.keyPoints?.length > 0 ? 1 : 0) +
-    (lessonData.summary ? 1 : 0) +
-    (lessonData.pitfalls?.length > 0 ? 1 : 0) +
-    (lessonData.prerequisites?.length > 0 ? 1 : 0) >=
-    3;
-  const collapseSecondary = isDenseLesson;
 
   return (
-    <div className="lesson-content">
+    <div className={`lesson-content ${compact ? 'lesson-content-compact' : ''}`}>
       <div className="lesson-hero">
         <h1>{lessonData.title}</h1>
-        {atAGlance && atAGlance.length > 0 ? (
-          <div className="at-a-glance">
-            <h3 className="at-a-glance-title">At a glance</h3>
-            <ul className="at-a-glance-list">
-              {atAGlance.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        <div className="lesson-description">
-          {descriptionParagraphs.length > 0 ? (
-            descriptionParagraphs.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))
-          ) : (
-            <p>{fullDescription}</p>
-          )}
-        </div>
         <div className="lesson-meta">
-          <span>⏱️ {lessonData.duration}</span>
+          {showReadAloud && textToRead.trim() && (
+            <button
+              type="button"
+              className={`lesson-read-aloud-btn ${isSpeaking ? 'playing' : ''}`}
+              onClick={toggleReadAloud}
+              title="Optional: hear the lesson read aloud"
+            >
+              {isSpeaking ? '⏹ Stop' : '🔊 Read aloud'}
+            </button>
+          )}
+          <span>⏱️ {lessonData.estimatedMinutes ? `${lessonData.estimatedMinutes} min` : lessonData.duration}</span>
           <span>📊 {lessonData.type}</span>
           {lessonData.difficulty && (
             <span className={`difficulty-badge difficulty-${lessonData.difficulty}`}>
               {lessonData.difficulty}
             </span>
           )}
-          <span>Day {currentDay}</span>
-          {dayData?.week && <span>Week {dayData.week}</span>}
+          {curriculum?.length > 0 && (
+            <span title="Your position in this track">
+              Module {dayIndex + 1} of {curriculum.length}
+              {dayData?.lessons?.length > 0 && ` · Lesson ${currentLesson + 1} of ${dayData.lessons.length}`}
+            </span>
+          )}
           {dayData?.technology && <span>🔧 {dayData.technology}</span>}
+          {relatedCheatsheet && (
+            <Link to={`/cheatsheets/${relatedCheatsheet}`} className="lesson-cheatsheet-link" title="View cheat sheet">
+              📋 Cheat Sheet
+            </Link>
+          )}
           <button type="button" onClick={toggleBookmark} className={`bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`} title={isBookmarked ? 'Remove bookmark' : 'Bookmark'}>
             {isBookmarked ? '🔖' : '📑'}
           </button>
         </div>
       </div>
 
-      <Collapsible title="📝 My Notes" defaultOpen={true}>
+      <nav className="lesson-quick-links" aria-label="Quick navigation">
+        {dayData?.moduleOverview && currentLesson === 0 && (
+          <a
+            href="#module-overview"
+            onClick={(e) => { e.preventDefault(); document.getElementById('module-overview')?.scrollIntoView({ behavior: 'smooth' }); }}
+            className="lesson-quick-link"
+          >
+            📋 Module Overview
+          </a>
+        )}
+        {(hasExamples || hasExercise) && (
+          <Link to="/labs" className="lesson-quick-link">
+            💻 Code Editor
+          </Link>
+        )}
+        <a
+          href="#lesson-notes"
+          onClick={(e) => { e.preventDefault(); document.getElementById('lesson-notes')?.scrollIntoView({ behavior: 'smooth' }); }}
+          className="lesson-quick-link"
+        >
+          📝 Notes
+        </a>
+        <a
+          href="#practice-more"
+          onClick={(e) => { e.preventDefault(); document.getElementById('practice-more')?.scrollIntoView({ behavior: 'smooth' }); }}
+          className="lesson-quick-link"
+        >
+          📝 Practise more
+        </a>
+      </nav>
+
+      <section className="lesson-document-content">
+        <EngagementLessonView
+          lessonData={lessonData}
+          currentDay={currentDay}
+          currentLesson={currentLesson}
+          dayData={dayData}
+          copyToEditor={copyToEditor}
+        />
+      </section>
+
+      <div id="lesson-notes">
+        <Collapsible title="📝 My Notes" defaultOpen={true}>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
@@ -250,13 +315,18 @@ function LessonContent({
           rows={4}
         />
       </Collapsible>
+      </div>
 
-      {dayData?.moduleOverview && (
+      {dayData?.moduleOverview && currentLesson === 0 && (
+        <div id="module-overview">
         <Collapsible title="📋 Module Overview" defaultOpen={true}>
           <p className="module-overview-text">{dayData.moduleOverview}</p>
         </Collapsible>
+        </div>
       )}
 
+      {tabs.length > 0 && (
+      <>
       <div className="lesson-tabs">
         {tabs.map((t) => (
           <button
@@ -271,116 +341,11 @@ function LessonContent({
       </div>
 
       <div className="lesson-tab-content">
-        {activeTab === 'overview' && (
-          <>
-            {lessonData.whiteboardDiagram && (
-              <Collapsible title="📐 Whiteboard Diagram" defaultOpen={true}>
-                <p className="whiteboard-caption">Build intuition visually—trace through this diagram as you read:</p>
-                <Diagram
-                  diagram={
-                    typeof lessonData.whiteboardDiagram === 'object'
-                      ? lessonData.whiteboardDiagram
-                      : { ascii: lessonData.whiteboardDiagram }
-                  }
-                  caption={lessonData.whiteboardDiagram?.caption}
-                />
-              </Collapsible>
-            )}
-            <Collapsible title="🎬 Video" defaultOpen={!!lessonData.videoUrl && !collapseSecondary}>
-              {lessonData.videoUrl ? (() => {
-                const embed = getVideoEmbed(lessonData.videoUrl);
-                return (
-                  <div className="lesson-video-embed">
-                    {embed.type === 'direct' ? (
-                      <video
-                        src={embed.src}
-                        controls
-                        className="lesson-video-player"
-                      />
-                    ) : (
-                      <iframe
-                        src={embed.src}
-                        title="Lesson video"
-                        className="lesson-video-player lesson-video-iframe"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    )}
-                    <a
-                      href={lessonData.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="video-link-external"
-                    >
-                      Open video in new tab ↗
-                    </a>
-                  </div>
-                );
-              })() : (
-                <p className="video-placeholder">
-                  No video link for this lesson. Add one in the lesson content using:{' '}
-                  <code>**Video:** https://your-video-url</code>
-                </p>
-              )}
-            </Collapsible>
-            {lessonData.prerequisites?.length > 0 && (
-              <Collapsible title="📌 Prerequisites" defaultOpen={!collapseSecondary}>
-                <p>Complete these lessons first:</p>
-                <ul>
-                  {lessonData.prerequisites.map((pid) => (
-                    <li key={pid}>Lesson {pid}</li>
-                  ))}
-                </ul>
-              </Collapsible>
-            )}
-
-            {lessonData.keyPoints && lessonData.keyPoints.length > 0 && (
-              <div className="key-points sticky-objectives">
-                <h3>🎯 Learning Objectives</h3>
-                <p className="key-points-intro">
-                  By the end of this lesson, you will be able to:
-                </p>
-                <ul>
-                  {lessonData.keyPoints.map((point, i) => (
-                    <li key={i}>
-                      <button
-                        type="button"
-                        className="objective-check"
-                        onClick={() => toggleObjective(i)}
-                        aria-label={`Mark objective ${i + 1} complete`}
-                      >
-                        {objectiveChecks[i] ? '☑' : '☐'}
-                      </button>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {lessonData.summary && (
-              <Collapsible title="📝 Summary" defaultOpen={!collapseSecondary}>
-                <p>{lessonData.summary}</p>
-              </Collapsible>
-            )}
-
-            {lessonData.pitfalls?.length > 0 && (
-              <Collapsible title="⚠️ Common Pitfalls" defaultOpen={!collapseSecondary}>
-                <ul>
-                  {lessonData.pitfalls.map((p, i) => (
-                    <li key={i}>{p}</li>
-                  ))}
-                </ul>
-              </Collapsible>
-            )}
-          </>
-        )}
-
         {activeTab === 'examples' && (
           <div className="code-examples-section">
             <h3>💡 Code Examples</h3>
-            {lessonData.codeExamples?.length > 0
-              ? lessonData.codeExamples.map((exItem, i) => (
+            {codeExamplesForTab.length > 0
+              ? codeExamplesForTab.map((exItem, i) => (
                   <div key={i} className="code-example">
                     <h4 className="code-example-title">{exItem.title}</h4>
                     <CodeBlock code={exItem.code} />
@@ -400,7 +365,7 @@ function LessonContent({
                     </button>
                   </div>
                 ))
-              : lessonData.codeExample && (
+              : (lessonData.codeExample && !lessonData.codeExamples?.some((e) => e.lang === 'table')) && (
                   <div className="code-example">
                     <CodeBlock code={lessonData.codeExample} />
                     <button onClick={() => copyToEditor(lessonData.codeExample)}>
@@ -551,6 +516,83 @@ function LessonContent({
               <p className="no-resources">No additional resources for this lesson.</p>
             )}
           </div>
+        )}
+      </div>
+      </>
+      )}
+
+      <div id="practice-more" className="lesson-next-steps">
+          <h3 className="lesson-next-steps-title">Practice more</h3>
+          <div className="lesson-next-steps-grid">
+            {hasQuiz && (
+              <div className="lesson-next-step">
+                <span className="lesson-next-step-icon">📝</span>
+                <p>Test yourself with the lesson quiz.</p>
+                <button type="button" onClick={() => setActiveTab('quiz')} className="lesson-next-step-btn">
+                  Go to Quiz
+                </button>
+              </div>
+            )}
+            {relatedCheatsheet && (
+              <div className="lesson-next-step">
+                <span className="lesson-next-step-icon">📋</span>
+                <p>Need a quick reference? Check the cheat sheet.</p>
+                <Link to={`/cheatsheets/${relatedCheatsheet}`} className="lesson-next-step-btn">
+                  View Cheat Sheet
+                </Link>
+              </div>
+            )}
+            {(hasExamples || hasExercise) && (
+              <div className="lesson-next-step">
+                <span className="lesson-next-step-icon">💻</span>
+                <p>Try the code in the Labs playground.</p>
+                <Link to="/labs" className="lesson-next-step-btn">
+                  Open Labs
+                </Link>
+              </div>
+            )}
+            <div className="lesson-next-step">
+              <span className="lesson-next-step-icon">📝</span>
+              <p>More practice questions for this track.</p>
+              <Link to={dayData?.skillPath ? `/practice/${encodeURIComponent(dayData.skillPath)}` : '/practice'} className="lesson-next-step-btn">
+                Practice Exams
+              </Link>
+            </div>
+          </div>
+        </div>
+
+      <div className="lesson-confidence">
+        <ConfidenceRating day={currentDay} lesson={currentLesson} lessonTitle={lessonData?.title} />
+      </div>
+
+      <div className="lesson-feedback">
+        <p className="feedback-prompt">Was this lesson helpful?</p>
+        {!ratingSubmitted ? (
+          <div className="feedback-rating">
+            {[1, 2, 3, 4, 5].map((r) => (
+              <button
+                key={r}
+                type="button"
+                className={`rating-btn ${rating === r ? 'selected' : ''}`}
+                onClick={() => setRating(r)}
+                aria-label={`Rate ${r} stars`}
+              >
+                {r} ★
+              </button>
+            ))}
+            <input
+              type="text"
+              placeholder="Optional feedback..."
+              value={feedbackText}
+              onChange={(e) => setFeedbackText(e.target.value)}
+              className="feedback-text-input"
+            />
+            <button type="button" onClick={handleSubmitRating} disabled={!rating} className="feedback-submit">
+              Submit
+            </button>
+          </div>
+        ) : (
+          <p className="feedback-thanks">Thanks for your feedback!</p>
         )}
       </div>
 

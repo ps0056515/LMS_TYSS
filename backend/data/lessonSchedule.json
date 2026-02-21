@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional schedule: date (YYYY-MM-DD) -> list of { skillPath, day, lessonIndex }. Empty = no schedule. Admins can add entries for 'Today's Class'.",
+  "2026-02-17": []
+}

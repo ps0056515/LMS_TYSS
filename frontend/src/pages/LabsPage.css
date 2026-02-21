@@ -1,0 +1,176 @@
+.labs-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.labs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.labs-logo {
+  text-decoration: none;
+  color: inherit;
+}
+
+.labs-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.labs-nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.labs-nav-link:hover {
+  color: var(--accent);
+}
+
+.labs-nav-active {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.labs-nav-btn {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.labs-nav-btn:hover {
+  background: var(--primary-dark);
+}
+
+.labs-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.labs-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.labs-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+
+.labs-hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.labs-category {
+  margin-bottom: 2.5rem;
+}
+
+.labs-category-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.labs-category-icon {
+  font-size: 1.5rem;
+}
+
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.labs-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-fast);
+  min-height: 120px;
+}
+
+.labs-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.labs-card-external::after {
+  content: '';
+}
+
+.labs-card-logo {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.labs-card-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.labs-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex: 1;
+  margin-bottom: 0.5rem;
+}
+
+.labs-card-cta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.labs-cta {
+  text-align: center;
+  padding: 2.5rem;
+  margin-top: 2rem;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+}
+
+.labs-cta p {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+.labs-cta-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.labs-cta-btn:hover {
+  background: var(--primary-dark);
+}

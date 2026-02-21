@@ -10,6 +10,7 @@ import NotesBookmarksPanel from './components/NotesBookmarksPanel';
 import AssessmentModal from './components/AssessmentModal';
 import InterviewPrep from './components/InterviewPrep';
 import ProjectsPanel from './components/ProjectsPanel';
+import Leaderboard from './components/Leaderboard';
 import OverviewStrip from './components/OverviewStrip';
 import CelebrationModal from './components/CelebrationModal';
 import { EditorProvider } from './context/EditorContext';
@@ -40,6 +41,7 @@ function App() {
   const [showAssessment, setShowAssessment] = useState(true);
   const [showInterview, setShowInterview] = useState(false);
   const [showProjects, setShowProjects] = useState(false);
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showNotesBookmarks, setShowNotesBookmarks] = useState(false);
   const [streak, setStreak] = useState(0);
   const [celebration, setCelebration] = useState(null);
@@ -173,6 +175,7 @@ function App() {
         )}
         {showInterview && <InterviewPrep onClose={() => setShowInterview(false)} />}
         {showProjects && <ProjectsPanel onClose={() => setShowProjects(false)} />}
+        {showLeaderboard && <Leaderboard onClose={() => setShowLeaderboard(false)} />}
         {celebration && (
           <CelebrationModal
             title={celebration.title}
@@ -224,6 +227,7 @@ function App() {
             <button onClick={() => setShowNotesBookmarks(true)} className="header-btn" title="Notes & Bookmarks">📝</button>
             <button onClick={() => setShowInterview(true)} className="header-btn" title="Interview Prep">🎤</button>
             <button onClick={() => setShowProjects(true)} className="header-btn" title="Guided Projects">📂</button>
+            <button onClick={() => setShowLeaderboard(true)} className="header-btn" title="Leaderboard">🏆</button>
             <div className="progress-badge">
               {(() => {
                 const idx = courseCurriculum.findIndex((d) => d.day === currentDay);
@@ -231,6 +235,9 @@ function App() {
                 return <>Module {position} of {courseCurriculum.length}</>;
               })()}
             </div>
+            {(user?.isTrainer || user?.isAdmin) && (
+              <Link to="/trainer" className="header-btn" title="Trainer Portal">📚 Trainer</Link>
+            )}
             {user?.isAdmin && (
               <Link to="/admin" className="header-btn admin-link" title="Admin Dashboard">📊 Admin</Link>
             )}

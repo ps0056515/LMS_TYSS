@@ -13,4 +13,7 @@ if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
 
 const db = new Database(DB_PATH);
 
+// Enable WAL for better concurrent read/write under load
+db.pragma('journal_mode = WAL');
+
 module.exports = db;

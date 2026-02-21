@@ -7,6 +7,7 @@ export const courseCurriculum = [
     day: 1,
     week: 1,
     title: 'Java Fundamentals & Setup',
+    skillPath: 'Java Full Stack',
     moduleOverview: 'This module gets you ready for Java development. You\'ll install the JDK and IntelliJ IDEA, learn variables and data types, and write your first programs. By day end, you\'ll be comfortable with the basics of Java syntax and project structure.',
     lessons: [
       {
@@ -210,6 +211,7 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
     day: 2,
     week: 1,
     title: 'Control Flow & Methods',
+    skillPath: 'Java Full Stack',
     moduleOverview: 'Learn to control how your program executes with conditionals (if-else, switch) and loops (for, while). Then organize code into reusable methods with parameters and return values. These are core building blocks for all programs.',
     lessons: [
       {
@@ -427,6 +429,7 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
   },
   {
     day: 3,
+    skillPath: 'Java Full Stack',
     week: 1,
     title: 'Object-Oriented Programming',
     moduleOverview: 'Object-Oriented Programming (OOP) models real-world entities as objects with state (fields) and behavior (methods). You\'ll learn classes vs objects, constructors, encapsulation, inheritance, and polymorphism—the pillars of Java and most modern languages.',
@@ -639,6 +642,7 @@ public class Car extends Vehicle {
   },
   {
     day: 4,
+    skillPath: 'Java Full Stack',
     week: 1,
     title: 'Collections & Exception Handling',
     moduleOverview: 'Work with multiple values using arrays (fixed size) and ArrayList (dynamic). Then handle errors gracefully with try-catch, finally, throws, and custom exceptions. These skills are essential for robust applications.',
@@ -872,6 +876,7 @@ public void withdraw(double amount) throws InsufficientFundsException {
   },
   {
     day: 5,
+    skillPath: 'Java Full Stack',
     week: 1,
     title: 'MySQL & JDBC',
     moduleOverview: 'Connect Java to databases. Learn SQL basics—tables, CRUD, filtering—then use JDBC to execute queries from Java, process ResultSets, and manage connections. This is the foundation for data-driven applications.',

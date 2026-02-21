@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import * as adminService from '../services/adminService';
 import Logo from '../components/Logo';
 import ContentReview from '../components/ContentReview';
 import ContentAuditTab from '../components/ContentAuditTab';
+import AdminScheduleTab from '../components/AdminScheduleTab';
 import './Admin.css';
 
 function Admin() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('overview');
+  const [searchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || 'overview');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [analytics, setAnalytics] = useState(null);
@@ -20,6 +22,8 @@ function Admin() {
   const [learnerDetail, setLearnerDetail] = useState(null);
   const [auditReport, setAuditReport] = useState(null);
   const [auditLoading, setAuditLoading] = useState(false);
+  const [feedbackData, setFeedbackData] = useState(null);
+  const [jobAlignment, setJobAlignment] = useState(null);
 
   useEffect(() => {
     if (!user?.isAdmin) {
@@ -48,6 +52,34 @@ function Admin() {
     }
   };
 
+  const loadFeedback = async () => {
+    try {
+      const data = await adminService.getFeedbackSummary();
+      setFeedbackData(data);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const loadJobAlignment = async () => {
+    try {
+      const data = await adminService.getJobAlignment();
+      setJobAlignment(data);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  useEffect(() => {
+    const tab = searchParams.get('tab');
+    if (tab && tab !== activeTab) setActiveTab(tab);
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (activeTab === 'feedback' && !feedbackData) loadFeedback();
+    if (activeTab === 'job-alignment' && !jobAlignment) loadJobAlignment();
+  }, [activeTab]);
+
   const loadAudit = async () => {
     setAuditLoading(true);
     setError('');
@@ -75,14 +107,16 @@ function Admin() {
 
   const exportCsv = () => {
     if (!eligible?.eligible?.length) return;
-    const headers = ['Name', 'Email', 'Completion %', 'Placement', 'Avg Quiz', 'Streak', 'Last Active', 'Eligible'];
+    const headers = ['Name', 'Email', 'Completion %', 'Readiness', 'Placement', 'Avg Quiz', 'Streak', 'Projects', 'Last Active', 'Eligible'];
     const rows = eligible.eligible.map((r) => [
       r.name,
       r.email,
       r.completionPct,
+      `${r.readinessScore ?? '-'} (${r.readinessLevel || '-'})`,
       r.placementScore ?? '-',
       r.avgQuizScore ?? '-',
       r.streak,
+      r.projectCount ?? 0,
       r.lastActive ? new Date(r.lastActive).toLocaleDateString() : '-',
       r.eligible ? 'Yes' : 'No'
     ]);
@@ -100,7 +134,10 @@ function Admin() {
 
   const tabs = [
     { id: 'overview', label: 'Overview', icon: '📊' },
+    { id: 'schedule', label: 'Schedule', icon: '📅' },
     { id: 'audit', label: 'Content Audit', icon: '📋' },
+    { id: 'feedback', label: 'Learner Feedback', icon: '⭐' },
+    { id: 'job-alignment', label: 'Job Alignment', icon: '💼' },
     { id: 'eligible', label: 'Deployment Eligible', icon: '✅' },
     { id: 'assessments', label: 'Assessments', icon: '📋' },
     { id: 'learners', label: 'Learners', icon: '👥' },
@@ -109,32 +146,45 @@ function Admin() {
 
   return (
     <div className="admin-page">
-      <header className="admin-header">
-        <div className="admin-header-left">
+      <aside className="admin-sidebar">
+        <div className="admin-sidebar-brand">
           <Link to="/app" className="admin-logo">
             <Logo size="small" />
           </Link>
-          <nav className="admin-tabs">
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                className={`admin-tab ${activeTab === t.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(t.id)}
-              >
-                <span className="admin-tab-icon">{t.icon}</span>
-                {t.label}
-              </button>
-            ))}
-          </nav>
+          <span className="admin-sidebar-title">Admin</span>
         </div>
-        <div className="admin-header-right">
-          <span className="admin-user">{user?.displayName || user?.email}</span>
-          <Link to="/app" className="admin-back-btn">Back to App</Link>
-          <button onClick={logout} className="admin-logout-btn">Logout</button>
+        <nav className="admin-nav">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              className={`admin-nav-item ${activeTab === t.id ? 'active' : ''}`}
+              onClick={() => setActiveTab(t.id)}
+            >
+              <span className="admin-nav-icon">{t.icon}</span>
+              <span>{t.label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="admin-sidebar-footer">
+          <div className="admin-user-badge">
+            <span className="admin-user-avatar">{user?.displayName?.charAt(0) || user?.email?.charAt(0) || '?'}</span>
+            <div className="admin-user-info">
+              <span className="admin-user-name">{user?.displayName || 'Admin'}</span>
+              <span className="admin-user-email">{user?.email}</span>
+            </div>
+          </div>
+          <div className="admin-sidebar-actions">
+            <Link to="/app" className="admin-sidebar-link">← Back to App</Link>
+            <button onClick={logout} className="admin-sidebar-logout">Log out</button>
+          </div>
         </div>
-      </header>
+      </aside>
 
       <main className={`admin-main ${activeTab === 'content' ? 'admin-main-content-review' : ''}`}>
+        <header className="admin-main-header">
+          <h1 className="admin-page-title">{tabs.find((t) => t.id === activeTab)?.label || 'Admin'}</h1>
+        </header>
+        <div className="admin-main-content">
         {error && (
           <div className="admin-error">
             {error}
@@ -142,8 +192,55 @@ function Admin() {
           </div>
         )}
 
-        {activeTab === 'content' ? (
+        {activeTab === 'feedback' ? (
+          <section className="admin-section">
+            <h2>Learner Feedback</h2>
+            <button onClick={loadFeedback} className="admin-export-btn">Load Feedback</button>
+            {feedbackData && (
+              <>
+                <h3>Lesson Ratings</h3>
+                <p className="admin-hint">Average rating (1–5) per lesson. Use to find low-quality lessons.</p>
+                <div className="admin-table-wrap">
+                  <table className="admin-table">
+                    <thead>
+                      <tr><th>Day</th><th>Lesson</th><th>Avg Rating</th><th>Count</th></tr>
+                    </thead>
+                    <tbody>
+                      {(feedbackData.ratings || []).map((r, i) => (
+                        <tr key={i}>
+                          <td>{r.day}</td>
+                          <td>{r.lesson_index}</td>
+                          <td>{Number(r.avg_rating).toFixed(1)}</td>
+                          <td>{r.count}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {(feedbackData.ratings || []).length === 0 && <p className="admin-hint">No ratings yet.</p>}
+              </>
+            )}
+          </section>
+        ) : activeTab === 'job-alignment' ? (
+          <section className="admin-section">
+            <h2>Job-Market Alignment</h2>
+            <button onClick={loadJobAlignment} className="admin-export-btn">Load Job Alignment</button>
+            {jobAlignment?.jobAlignment && jobAlignment.jobAlignment.map((item, i) => (
+              <details key={i} className="audit-missing-details" style={{ marginTop: 16 }}>
+                <summary><strong>{item.role}</strong> ({item.lessons?.length || 0} lessons)</summary>
+                <ul className="audit-missing-lessons">
+                  {item.lessons?.map((l, j) => (
+                    <li key={j}>[{l.id}] {l.title} (Day {l.day})</li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+            {jobAlignment && !jobAlignment.jobAlignment?.length && <p className="admin-hint">Edit backend/data/jobSkillsMapping.json to map roles to lesson IDs.</p>}
+          </section>
+        ) : activeTab === 'content' ? (
           <ContentReview />
+        ) : activeTab === 'schedule' ? (
+          <AdminScheduleTab />
         ) : activeTab === 'audit' ? (
           <ContentAuditTab auditReport={auditReport} onLoad={loadAudit} loading={auditLoading} />
         ) : loading ? (
@@ -194,9 +291,11 @@ function Admin() {
                         <th>Name</th>
                         <th>Email</th>
                         <th>Completion</th>
+                        <th>Readiness</th>
                         <th>Placement</th>
                         <th>Avg Quiz</th>
                         <th>Streak</th>
+                        <th>Projects</th>
                         <th>Last Active</th>
                         <th>Eligible</th>
                       </tr>
@@ -207,9 +306,11 @@ function Admin() {
                           <td>{r.name}</td>
                           <td>{r.email}</td>
                           <td>{r.completionPct}%</td>
+                          <td title="Project-readiness (0-100)"><strong>{r.readinessScore ?? '-'}</strong> {r.readinessLevel && `(${r.readinessLevel})`}</td>
                           <td>{r.placementScore ?? '-'}</td>
                           <td>{r.avgQuizScore ?? '-'}</td>
                           <td>🔥 {r.streak}</td>
+                          <td>{r.projectCount ?? 0}</td>
                           <td>{r.lastActive ? new Date(r.lastActive).toLocaleDateString() : '-'}</td>
                           <td>{r.eligible ? '✓ Yes' : 'No'}</td>
                         </tr>
@@ -251,9 +352,11 @@ function Admin() {
                         <th>Name</th>
                         <th>Email</th>
                         <th>Completion</th>
+                        <th>Readiness</th>
                         <th>Placement</th>
                         <th>Avg Quiz</th>
                         <th>Streak</th>
+                        <th>Projects</th>
                         <th>Last Active</th>
                         <th></th>
                       </tr>
@@ -264,9 +367,11 @@ function Admin() {
                           <td>{r.name}</td>
                           <td>{r.email}</td>
                           <td>{r.completionPct}%</td>
+                          <td title="Project-readiness (0-100)"><strong>{r.readinessScore ?? '-'}</strong> {r.readinessLevel && `(${r.readinessLevel})`}</td>
                           <td>{r.placementScore ?? '-'}</td>
                           <td>{r.avgQuizScore ?? '-'}</td>
                           <td>🔥 {r.streak}</td>
+                          <td>{r.projectCount ?? 0}</td>
                           <td>{r.lastActive ? new Date(r.lastActive).toLocaleDateString() : '-'}</td>
                           <td>
                             <button onClick={() => openLearnerDetail(r.id)} className="admin-detail-btn">
@@ -282,6 +387,7 @@ function Admin() {
             )}
           </>
         )}
+        </div>
       </main>
 
       {selectedLearner && (
@@ -298,6 +404,8 @@ function Admin() {
                 <p><strong>Joined:</strong> {new Date(learnerDetail.createdAt).toLocaleDateString()}</p>
                 <p><strong>Last login:</strong> {learnerDetail.lastLoginAt ? new Date(learnerDetail.lastLoginAt).toLocaleString() : '-'}</p>
                 <p><strong>Completion:</strong> {learnerDetail.completionPct}% ({learnerDetail.completedCount}/{learnerDetail.totalLessons})</p>
+                <p><strong>Project-readiness Score:</strong> <strong>{learnerDetail.readinessScore ?? '-'}</strong>/100 {learnerDetail.readinessLevel && `(${learnerDetail.readinessLevel})`}</p>
+                <p><strong>Projects submitted:</strong> {learnerDetail.projectCount ?? 0}</p>
                 <p><strong>Avg Quiz Score:</strong> {learnerDetail.avgQuizScore ?? '-'}</p>
                 <p><strong>Streak:</strong> {learnerDetail.streak} days</p>
                 {learnerDetail.placementAssessments?.length > 0 && (

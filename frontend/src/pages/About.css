@@ -1,0 +1,160 @@
+.about-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.about-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.about-logo {
+  text-decoration: none;
+  color: inherit;
+}
+
+.about-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.about-nav-link:hover {
+  color: var(--accent);
+}
+
+.about-nav-btn {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.about-nav-btn:hover {
+  background: var(--primary-dark);
+}
+
+.about-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.about-hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.about-lead {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-section {
+  margin-bottom: 2.5rem;
+}
+
+.about-section h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+}
+
+.about-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-step {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.about-step-num {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+.about-step h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.about-step p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.about-audience {
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 2;
+}
+
+.about-audience li {
+  margin-bottom: 0.5rem;
+}
+
+.about-cta {
+  text-align: center;
+  padding: 2.5rem;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.about-cta p {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.about-cta-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.about-cta-btn:hover {
+  background: var(--primary-dark);
+}

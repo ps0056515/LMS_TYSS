@@ -1,0 +1,86 @@
+.badges-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.badges-modal {
+  background: var(--surface, #1e293b);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.badges-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.badges-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted, #94a3b8);
+}
+
+.badges-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.badge-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, #334155);
+}
+
+.badge-card.earned {
+  border-color: #22c55e;
+  background: #22c55e22;
+}
+
+.badge-card.locked {
+  opacity: 0.7;
+}
+
+.badge-icon {
+  font-size: 2rem;
+}
+
+.badge-role {
+  font-weight: 600;
+}
+
+.badge-track {
+  font-size: 0.85rem;
+  color: var(--text-muted, #94a3b8);
+  flex: 1;
+}
+
+.badge-status {
+  font-size: 0.8rem;
+}
+
+.badge-card.earned .badge-status {
+  color: #22c55e;
+}
+
+.badges-hint {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #94a3b8);
+}

@@ -1,0 +1,109 @@
+.syllabus-preview-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.syllabus-preview-modal {
+  background: var(--surface, #fff);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.syllabus-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.syllabus-preview-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.syllabus-preview-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  color: var(--text-secondary, #64748b);
+}
+
+.syllabus-preview-close:hover {
+  color: var(--text, #1e293b);
+}
+
+.syllabus-preview-body {
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.syllabus-preview-loading,
+.syllabus-preview-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary, #64748b);
+}
+
+.syllabus-preview-chapter {
+  margin-bottom: 1.25rem;
+}
+
+.syllabus-preview-chapter-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--text, #1e293b);
+}
+
+.syllabus-preview-lesson-count {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.syllabus-preview-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.syllabus-preview-lesson-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text, #1e293b);
+  transition: background 0.15s;
+}
+
+.syllabus-preview-lesson-link:hover {
+  background: var(--accent-dim, rgba(37, 99, 235, 0.08));
+  color: var(--accent, #2563eb);
+}
+
+.syllabus-preview-lesson-title {
+  font-size: 0.95rem;
+}
+
+.syllabus-preview-lesson-dur {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #64748b);
+}

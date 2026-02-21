@@ -8,18 +8,24 @@ function buildSearchIndex() {
   curriculum.forEach((day) => {
     const dayTitle = (day.title || '').toLowerCase();
     const tech = (day.technology || day.title || '').toLowerCase();
+    const skillPath = day.skillPath || day.technology || 'Core Curriculum';
+    const chapter = day.chapter || day.title;
     (day.lessons || []).forEach((les, idx) => {
       const title = (les.title || '').toLowerCase();
       const desc = (les.description || les.descriptionLong || '').toLowerCase();
       const keyPoints = (les.keyPoints || []).join(' ').toLowerCase();
       const summary = (les.summary || '').toLowerCase();
-      const text = [dayTitle, tech, title, desc, keyPoints, summary].join(' ');
+      const topic = (les.topic || '').toLowerCase();
+      const keywords = (les.keywords || []).join(' ').toLowerCase();
+      const text = [dayTitle, tech, title, desc, keyPoints, summary, topic, keywords].join(' ');
       index.push({
         day: day.day,
         lessonIndex: idx,
         lessonId: les.id,
         title: les.title,
         dayTitle: day.title,
+        skillPath,
+        chapter,
         text
       });
     });

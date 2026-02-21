@@ -58,6 +58,7 @@
 
 .slide-value h2,
 .slide-tech h2,
+.slide-feature h2,
 .slide-scale h2,
 .slide-cta h2 {
   font-size: 1.5rem;
@@ -114,6 +115,47 @@
 
 .tech-icon {
   font-size: 1.5rem;
+}
+
+.slide-feature-subtitle {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  margin: -16px 0 28px 0;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  text-align: left;
+  max-width: 860px;
+}
+
+.feature-card {
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.feature-card .feature-icon {
+  font-size: 1.75rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.feature-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #f1f5f9;
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.5;
 }
 
 .scale-cards {

@@ -1,0 +1,39 @@
+[TITLE]
+Connecting to Database with JPA
+
+[NARRATION]
+Spring Data JPA makes database access simple. You define entities, create repositories, and Spring generates the implementation. Let's look at an entity first.
+
+[CODE]
+@Entity
+@Table(name = "users")
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String email;
+}
+
+[NARRATION]
+The @Entity annotation marks this class as a JPA entity. @Table specifies the database table name. @Id and @GeneratedValue configure the primary key with auto-increment.
+
+[SLIDE]
+JPA and Spring Data
+
+[NARRATION]
+JPA is the Java Persistence API. Spring Data JPA adds repository support—you define an interface and Spring implements CRUD operations automatically.
+
+[CODE]
+public interface UserRepository extends JpaRepository<User, Long> {
+    List<User> findByName(String name);
+}
+
+[NARRATION]
+Extend JpaRepository with your entity and ID type. You get save, findById, findAll, and delete for free. Add custom methods following the naming convention—Spring implements them from the method name.
+
+[SLIDE]
+Summary
+
+[NARRATION]
+You've learned entities, repositories, and how Spring Data JPA eliminates boilerplate. In the next module, we'll add security and validation.

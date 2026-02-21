@@ -1,0 +1,37 @@
+[TITLE]
+Spring Boot Introduction
+
+[NARRATION]
+Welcome to Spring Boot. Today you'll learn what Spring Boot is, how it simplifies Java development, and why it's the go-to framework for building production applications. Let's get started.
+
+[CODE]
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+[NARRATION]
+This is all you need to start a Spring Boot application. Just add the @SpringBootApplication annotation and run the main method. No XML configuration, no complex setup.
+
+[SLIDE]
+Key Benefits of Spring Boot
+
+[NARRATION]
+Spring Boot provides auto-configuration, embedded servers like Tomcat, and starter dependencies that simplify your project setup. You focus on business logic, not infrastructure.
+
+[CODE]
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+
+[NARRATION]
+Add one dependency and you have a working web application. Spring Boot manages versions and transitive dependencies for you.
+
+[SLIDE]
+Summary
+
+[NARRATION]
+You've learned that Spring Boot simplifies Java development with minimal configuration, embedded servers, and curated dependencies. In the next video, we'll create your first REST API.

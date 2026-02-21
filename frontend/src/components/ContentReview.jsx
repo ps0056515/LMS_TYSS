@@ -189,14 +189,36 @@ function ContentReview() {
     setTimeout(() => setSaveFeedback(null), 2500);
   };
 
+  const validateObjectivesHaveContent = (data, baseLesson) => {
+    const n = (data?.keyPoints || baseLesson?.keyPoints || []).filter(Boolean).length;
+    if (n === 0) return null;
+    const merged = { ...baseLesson, ...data };
+    const hasTable = (merged?.tableContent || []).some((t) => t?.trim().length > 50);
+    const hasSummary = (merged?.summary || '').trim().length > 30;
+    const hasDesc = (merged?.descriptionLong || merged?.description || '')
+      .replace(/<[^>]*>/g, '')
+      .trim().length > 100;
+    const hasCode = (merged?.codeExamples || []).length > 0;
+    const hasWhiteboard = !!(merged?.whiteboardDiagram || '').trim();
+    const contentCount = [hasTable, hasSummary, hasDesc, hasCode, hasWhiteboard].filter(Boolean).length;
+    if (contentCount < 2) {
+      return `${n} learning objective(s) but little explanation content (tables, summary, description, code). Consider adding content for each objective.`;
+    }
+    return null;
+  };
+
   const handleSave = async () => {
     if (!selected || !editData) return;
+    const validationWarning = validateObjectivesHaveContent(editData, lesson);
+    if (validationWarning && !window.confirm(`${validationWarning}\n\nSave anyway?`)) {
+      return;
+    }
     setSaving(true);
     try {
       await adminService.updateLessonContent(selected.day, selected.lessonIndex, editData);
       const { overrides: o } = await adminService.getContent();
       setOverrides(o || {});
-      showFeedback('Changes saved.');
+      showFeedback(validationWarning ? 'Saved (please review objectives coverage)' : 'Changes saved.');
     } catch (err) {
       showFeedback(err.message || 'Failed to save', 'error');
     } finally {
@@ -473,7 +495,7 @@ function ContentReview() {
       <div className="content-review-main">
         {!lesson ? (
           <div className="content-review-empty">
-            <div className="content-review-empty-icon" aria-hidden="true" />
+            <div className="content-review-empty-icon" aria-hidden="true">📝</div>
             <h2>Select a lesson to review</h2>
             <p>Browse the curriculum by technology and day, then select a lesson to review and approve.</p>
             <div className="content-review-checklist">

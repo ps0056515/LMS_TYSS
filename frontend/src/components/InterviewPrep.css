@@ -7,3 +7,8 @@
 .interview-nav button { padding: 10px 20px; border-radius: 8px; cursor: pointer; }
 .interview-start-btn, .interview-close-btn { padding: 12px 24px; margin: 8px; border-radius: 8px; cursor: pointer; }
 .interview-start-btn { background: #3b82f6; color: white; border: none; }
+.interview-review-toggle { display: flex; align-items: center; gap: 8px; margin: 12px 0; cursor: pointer; }
+.interview-reveal-btn { padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.interview-answer-block { background: var(--surface); padding: 16px; border-radius: 10px; margin: 16px 0; border-left: 4px solid var(--accent); }
+.interview-answer, .interview-explanation { margin: 0 0 8px; line-height: 1.5; }
+.interview-answer:last-child, .interview-explanation:last-child { margin-bottom: 0; }

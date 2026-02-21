@@ -1,0 +1,135 @@
+{
+  "description": "External learning resources by topic. Maps curriculum tracks to recommended sites.",
+  "topics": {
+    "DSA": {
+      "label": "Data Structures & Algorithms",
+      "icon": "📂",
+      "resources": [
+        { "name": "VisuAlgo", "url": "https://visualgo.net/", "type": "interactive" },
+        { "name": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/", "type": "articles" }
+      ]
+    },
+    "Python": {
+      "label": "Python",
+      "icon": "🐍",
+      "resources": [
+        { "name": "LearnPython.org", "url": "https://www.learnpython.org/", "type": "interactive" }
+      ]
+    },
+    "Git": {
+      "label": "Git & GitHub",
+      "icon": "📂",
+      "resources": [
+        { "name": "Git Immersion", "url": "https://gitimmersion.com/", "type": "tutorial" },
+        { "name": "Git Documentation", "url": "https://git-scm.com/doc", "type": "reference" }
+      ]
+    },
+    "React": {
+      "label": "React",
+      "icon": "⚛️",
+      "resources": [
+        { "name": "Scrimba", "url": "https://scrimba.com/learn/react", "type": "interactive" }
+      ]
+    },
+    "Linux": {
+      "label": "Linux",
+      "icon": "🐧",
+      "resources": [
+        { "name": "The Linux Journey", "url": "https://linuxjourney.com/", "type": "tutorial" }
+      ]
+    },
+    "SQL": {
+      "label": "SQL",
+      "icon": "🗄️",
+      "resources": [
+        { "name": "SQLBolt", "url": "https://sqlbolt.com/", "type": "interactive" }
+      ]
+    },
+    "JavaScript": {
+      "label": "JavaScript",
+      "icon": "🟨",
+      "resources": [
+        { "name": "javascript.info", "url": "https://javascript.info/", "type": "reference" }
+      ]
+    },
+    "AWS": {
+      "label": "Cloud (AWS)",
+      "icon": "☁️",
+      "resources": [
+        { "name": "AWS Skill Builder", "url": "https://skillbuilder.aws/", "type": "courses" }
+      ]
+    },
+    "CSS": {
+      "label": "CSS",
+      "icon": "🎨",
+      "resources": [
+        { "name": "CSS-Tricks", "url": "https://css-tricks.com/", "type": "reference" }
+      ]
+    },
+    "SystemDesign": {
+      "label": "System Design",
+      "icon": "🏗️",
+      "resources": [
+        { "name": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer", "type": "reference" }
+      ]
+    },
+    "Cybersecurity": {
+      "label": "Cybersecurity",
+      "icon": "🔒",
+      "resources": [
+        { "name": "OWASP", "url": "https://owasp.org/", "type": "reference" },
+        { "name": "PortSwigger Academy", "url": "https://portswigger.net/web-security", "type": "interactive" }
+      ]
+    },
+    "Java": {
+      "label": "Java",
+      "icon": "☕",
+      "resources": [
+        { "name": "Codecademy - Java", "url": "https://www.codecademy.com/learn/learn-java", "type": "interactive" }
+      ]
+    },
+    "DevOps": {
+      "label": "DevOps",
+      "icon": "🔄",
+      "resources": [
+        { "name": "freeCodeCamp DevOps", "url": "https://www.freecodecamp.org/news/tag/devops/", "type": "articles" },
+        { "name": "TechWorld with Nana", "url": "https://www.youtube.com/c/TechWorldwithNana", "type": "video" }
+      ]
+    },
+    "APIs": {
+      "label": "APIs",
+      "icon": "🔌",
+      "resources": [
+        { "name": "Postman Learning Center", "url": "https://learning.postman.com/", "type": "tutorial" }
+      ]
+    },
+    "HTML": {
+      "label": "HTML",
+      "icon": "📄",
+      "resources": [
+        { "name": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML", "type": "reference" }
+      ]
+    },
+    "Blockchain": {
+      "label": "Blockchain",
+      "icon": "⛓️",
+      "resources": [
+        { "name": "LearnWeb3", "url": "https://learnweb3.io/", "type": "courses" }
+      ]
+    }
+  },
+  "skillPathToTopics": {
+    "DSA - Data Structures & Algorithms": ["DSA"],
+    "Java Fundamentals - Amigoscode": ["Java"],
+    "Java Full Stack": ["Java"],
+    "Java Full Stack Advanced": ["Java"],
+    "Python Full Stack": ["Python"],
+    "Python Full Stack Advanced": ["Python"],
+    "Frontend Technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "Deep Dive into Modern Web Development": ["JavaScript", "React"],
+    "AWS Cloud Practitioner": ["AWS"],
+    "Cybersecurity Fundamentals": ["Cybersecurity"],
+    "DevOps": ["DevOps"],
+    "Cloud": ["AWS"]
+  }
+}

@@ -1,0 +1,13 @@
+# Output
+output/*.mp4
+
+# Temp
+temp/
+
+# Logs
+logs/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.env

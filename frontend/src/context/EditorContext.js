@@ -5,10 +5,10 @@ const DRAFT_DEBOUNCE_MS = 800;
 
 const EditorContext = createContext(null);
 
-export function EditorProvider({ children, lessonData, currentDay, currentLesson }) {
+export function EditorProvider({ children, lessonData, currentDay, currentLesson, initialLanguage, labStarterCode }) {
   const codeExample = lessonData?.codeExample;
   const codeExamples = lessonData?.codeExamples;
-  const exampleCode = codeExamples?.[0]?.code || codeExample || '';
+  const exampleCode = labStarterCode ?? codeExamples?.[0]?.code ?? codeExample ?? '';
 
   const [code, setCode] = useState(() => {
     const draftKey = `${DRAFT_KEY}-${currentDay}-${currentLesson}`;
@@ -35,10 +35,14 @@ export function EditorProvider({ children, lessonData, currentDay, currentLesson
   }, [currentDay, currentLesson]);
 
   useEffect(() => {
-    const isSql =
-      codeExample?.includes('CREATE TABLE') ||
-      codeExamples?.[0]?.code?.includes('CREATE TABLE');
-    setLanguage(isSql ? 'sql' : 'java');
+    if (initialLanguage) {
+      setLanguage(initialLanguage);
+    } else {
+      const isSql =
+        codeExample?.includes('CREATE TABLE') ||
+        codeExamples?.[0]?.code?.includes('CREATE TABLE');
+      setLanguage(isSql ? 'sql' : 'java');
+    }
 
     const draftKey = `${DRAFT_KEY}-${currentDay}-${currentLesson}`;
     try {
@@ -53,7 +57,7 @@ export function EditorProvider({ children, lessonData, currentDay, currentLesson
     }
     setOutput('');
     setError(null);
-  }, [currentDay, currentLesson, exampleCode, codeExample, codeExamples]);
+  }, [currentDay, currentLesson, exampleCode, codeExample, codeExamples, initialLanguage]);
 
   const setCodeWithDraft = useCallback((valueOrFn) => {
     setCode((prev) => {

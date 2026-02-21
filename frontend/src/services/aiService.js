@@ -2,7 +2,7 @@ import axios from 'axios';
 
 class AIService {
   constructor() {
-    this.API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+    this.API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
   }
 
   async chat(message, conversationHistory, currentDay, currentLesson, lessonContext) {
@@ -76,6 +76,19 @@ class AIService {
     } catch (err) {
       console.error('Exercise hint error:', err);
       throw err;
+    }
+  }
+
+  async explainObjective(objectiveText, lessonContext = '') {
+    try {
+      const response = await axios.post(`${this.API_BASE_URL}/chat/explain-objective`, {
+        objectiveText,
+        lessonContext
+      });
+      return response.data.explanation;
+    } catch (error) {
+      console.error('Explain objective error:', error);
+      throw error;
     }
   }
 

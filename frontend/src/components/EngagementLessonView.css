@@ -1,0 +1,204 @@
+/* Engagement designs A, D, I, J */
+
+.engagement-lesson-view {
+  position: relative;
+}
+
+.engagement-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  z-index: 100;
+  transition: width 0.1s ease;
+}
+
+.engagement-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.engagement-read-time {
+  color: var(--text-muted, #64748b);
+  font-size: 0.9rem;
+}
+
+.engagement-journey-pill {
+  background: var(--surface, #f1f5f9);
+  color: var(--text, #334155);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.engagement-scenario-banner {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+}
+
+.engagement-scenario-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.engagement-scenario-banner strong {
+  display: block;
+  color: #92400e;
+  margin-bottom: 0.25rem;
+}
+
+.engagement-scenario-banner p {
+  margin: 0 0 0.5rem;
+  color: #78350f;
+}
+
+.engagement-scenario-hint {
+  font-size: 0.85rem;
+  color: #a16207;
+  font-style: italic;
+}
+
+.engagement-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.engagement-sidebar {
+  flex-shrink: 0;
+  width: 220px;
+  position: sticky;
+  top: 1rem;
+}
+
+.engagement-toc strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text, #334155);
+}
+
+.engagement-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.engagement-toc li {
+  margin-bottom: 0.25rem;
+}
+
+.engagement-toc button {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text, #475569);
+  transition: background 0.15s, color 0.15s;
+}
+
+.engagement-toc button:hover {
+  background: var(--surface, #f1f5f9);
+  color: var(--text, #334155);
+}
+
+.engagement-toc button.checked {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.engagement-toc .toc-num {
+  flex-shrink: 0;
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.8rem;
+}
+
+.engagement-toc button.checked .toc-num {
+  color: var(--accent);
+}
+
+.engagement-journey-bar {
+  margin-top: 1rem;
+  background: var(--surface, #e2e8f0);
+  border-radius: 6px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.engagement-journey-bar .journey-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.engagement-journey-bar .journey-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  margin-top: 0.25rem;
+}
+
+.engagement-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+.engagement-video-first {
+  margin-bottom: 1rem;
+}
+
+.engagement-watch-hint {
+  padding: 0.6rem 1rem;
+  background: #dbeafe;
+  color: #1e40af;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0;
+  border: 1px solid #93c5fd;
+}
+
+.doc-checkpoint {
+  margin: 1rem 0 1.5rem;
+}
+
+.doc-checkpoint .checkpoint-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.doc-checkpoint .checkpoint-btn {
+  background: var(--surface, #e2e8f0);
+  border: 1px solid #cbd5e1;
+  color: var(--text, #334155);
+}
+
+.doc-checkpoint .checkpoint-btn:hover {
+  background: #cbd5e1;
+}
+
+.doc-checkpoint .checkpoint-btn.checked {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}

@@ -6,8 +6,8 @@
 
 ## 3 steps
 
-1. **Write** your training content (Word or Markdown).
-2. **Name** it: `Technology-Topic` (e.g. `Java-Day1-Setup`, `Kubernetes-Basics`).
+1. **Write** your training content (Word or Markdown). *(PowerPoint .pptx support planned—see `PARSING_REDESIGN.md`.)*
+2. **Name** it: `Technology-Topic` (e.g. `Java-Day1-Setup.docx`, `Kubernetes-Basics.pptx`).
 3. **Drop** it in this folder (or the right technology subfolder).
 
 ---
@@ -116,11 +116,68 @@ Add **Quiz:** followed by multiple-choice questions. Each question uses the form
 |---------|--------|--------------|
 | **# Day X: Title** | Heading 1 | Starts a new day (use multiple for many days in one doc) |
 | **## Lesson: Title** | Heading 2 | Starts a new lesson within that day |
+| **### Subtopic** | Heading 3 | Subtopic within a lesson (shows in TOC, topic structure) |
 | **Video:** url | Bold label | Attaches video to current lesson |
-| **Whiteboard diagram:** (then code block) | Bold label + ``` block | ASCII diagram for whiteboard-style teaching |
+| **Whiteboard: Title** (then code block) | Bold label + ``` block | Whiteboard section with orange header. Use multiple per lesson. |
+| **Term:** Definition | Bold label (unknown) | Term-definition pair, shown as two-column card. E.g. **What is React:** A JavaScript library... |
 | **Quiz:** (then list items) | Section + bullets | Multiple-choice questions; `*` marks correct answer |
 | **Duration:**, **Difficulty:** | Bold labels | Lesson metadata |
 | **Key points:**, **Pitfalls to avoid:** | Bold + bullets | Learning points |
+
+---
+
+## Parsing-friendly content (topic by topic with full explanations)
+
+To get the best display — topic structure, term definitions, multiple whiteboards — use these patterns:
+
+### Term definitions
+
+Use **Term:** followed by the definition on the same line. The parser treats any unknown bold label as a term-definition pair. Examples:
+
+```
+**What is React:** A JavaScript library for building user interfaces via reusable components.
+**Props:** Read-only data passed from parent to child as function parameters.
+**useState:** Hook that adds local state to a functional component.
+```
+
+These appear as two-column cards (term | definition) in the portal.
+
+### Multiple whiteboard sections
+
+Each **Whiteboard: Title** starts a new whiteboard block. The next code block (```) provides the content. You can have several per lesson:
+
+```
+**Whiteboard: Component Composition**
+```
+const Hello = ({ name }) => <p>Hello {name}</p>
+const App = () => <div><Hello name="Alice" /></div>
+```
+
+**Whiteboard: Array methods used in React**
+```
+map: arr.map(x => <Item key={x.id} />)
+filter: arr.filter(x => x.active)
+```
+
+### Topic and subtopic structure
+
+Use `### Subtopic Name` for subtopics. They appear in "In this lesson" and create clear topic-by-topic flow:
+
+```
+## Lesson: Introduction to React
+
+**Duration:** 20 min
+**Key points:**
+- Understand components and JSX
+- Use props for data flow
+
+### What is React
+**What is React:** A JavaScript library for building UIs. Uses virtual DOM.
+
+### Components and Props
+**Component:** A function that returns JSX.
+**Props:** Data passed from parent to child.
+```
 
 ---
 

@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
+const { codeExecLimiter } = require('../middleware/rateLimit');
 const { exec } = require('child_process');
+
+router.use(codeExecLimiter);
 const { promisify } = require('util');
 const fs = require('fs').promises;
 const path = require('path');
@@ -243,6 +246,57 @@ router.post('/execute/javascript', async (req, res) => {
       output: truncate(error.message),
       executionTime: Date.now() - start
     });
+  }
+});
+
+/**
+ * POST /api/execute/python - Execute Python code
+ */
+router.post('/execute/python', async (req, res) => {
+  const sessionId = `py-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  const sessionDir = path.join(TEMP_DIR, sessionId);
+  const start = Date.now();
+
+  try {
+    const { code } = req.body;
+    if (!code) {
+      return res.status(400).json({ success: false, error: 'Code is required' });
+    }
+
+    await fs.mkdir(sessionDir, { recursive: true });
+    const pyFile = path.join(sessionDir, 'main.py');
+    await fs.writeFile(pyFile, code, 'utf8');
+
+    const pyCmd = process.platform === 'win32' ? 'python' : 'python3';
+    const { stdout, stderr } = await execAsync(`"${pyCmd}" "${pyFile}"`, {
+      cwd: sessionDir,
+      timeout: TIMEOUT_MS,
+      maxBuffer: MAX_OUTPUT_LENGTH
+    }).catch(err => ({
+      stdout: '',
+      stderr: err.stderr || (err.killed ? 'Execution timeout (5s)' : err.message)
+    }));
+
+    const output = (stdout || stderr || '').trim();
+
+    res.json({
+      success: !stderr || !String(stderr).includes('timeout'),
+      output: truncate(output),
+      executionTime: Date.now() - start
+    });
+  } catch (error) {
+    res.json({
+      success: false,
+      error: error.message || 'Python execution failed',
+      output: truncate(error.message),
+      executionTime: Date.now() - start
+    });
+  } finally {
+    try {
+      await fs.rm(sessionDir, { recursive: true, force: true });
+    } catch (e) {
+      console.warn('Cleanup failed:', e.message);
+    }
   }
 });
 

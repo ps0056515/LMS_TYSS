@@ -2,7 +2,7 @@ import axios from 'axios';
 
 class CodeExecutionService {
   constructor() {
-    this.API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+    this.API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
   }
 
   async executeJava(code) {
@@ -63,6 +63,21 @@ class CodeExecutionService {
       return {
         success: false,
         error: error.response?.data?.error || error.message
+      };
+    }
+  }
+
+  async executePython(code) {
+    try {
+      const response = await axios.post(`${this.API_BASE_URL}/execute/python`, {
+        code
+      });
+      return response.data;
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || error.message,
+        output: 'Failed to execute code'
       };
     }
   }

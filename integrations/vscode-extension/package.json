@@ -1,0 +1,25 @@
+{
+  "name": "skillforge",
+  "displayName": "SkillForge",
+  "description": "AI-powered coding learning in your editor",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Education", "Other"],
+  "activationEvents": ["onCommand:skillforge.explain", "onCommand:skillforge.quiz"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "skillforge.explain", "title": "SkillForge: Explain this code" },
+      { "command": "skillforge.quiz", "title": "SkillForge: Quick quiz" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -9,6 +9,27 @@
   color: #1f2937;
 }
 
+.course-navigator-search {
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1f2937;
+  background: #fff;
+}
+
+.course-navigator-search:focus {
+  outline: none;
+  border-color: var(--accent, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.course-navigator-search::placeholder {
+  color: #9ca3af;
+}
+
 .overall-progress {
   margin-bottom: 20px;
 }
@@ -34,11 +55,15 @@
   font-weight: 500;
 }
 
-.week-section {
-  margin-bottom: 12px;
+.course-navigator-modules {
+  margin-top: 8px;
 }
 
-.week-header {
+.course-navigator-module {
+  margin-bottom: 8px;
+}
+
+.course-navigator-module-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -47,49 +72,59 @@
   border-radius: 8px;
   cursor: pointer;
   font-weight: 500;
+  font-size: 13px;
   transition: background 0.2s;
 }
 
-.week-header:hover {
+.course-navigator-module-header:hover {
   background: #e5e7eb;
 }
 
-.day-section {
-  margin-top: 8px;
-  padding-left: 8px;
+.course-navigator-module-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 8px;
 }
 
-.day-header {
-  font-size: 13px;
-  font-weight: 600;
-  color: #4b5563;
-  margin-bottom: 6px;
-  padding: 4px 0;
+.course-navigator-module-pct {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.course-navigator-lessons {
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 2px solid #e5e7eb;
 }
 
 .lesson-item {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: all 0.2s ease;
   margin-bottom: 4px;
+  border-left: 3px solid transparent;
 }
 
 .lesson-item:hover {
-  background: #f3f4f6;
+  background: var(--accent-dim, #f3f4f6);
 }
 
 .lesson-item.current {
-  background: #eef2ff;
-  color: #4338ca;
-  font-weight: 500;
+  background: var(--primary-light, #eef2ff);
+  color: var(--accent, #4338ca);
+  font-weight: 600;
+  border-left-color: var(--accent);
 }
 
 .lesson-item.completed {
-  color: #059669;
+  color: var(--success, #059669);
 }
 
 .lesson-item.locked {

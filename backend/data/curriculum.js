@@ -16,6 +16,7 @@ const courseCurriculum = [
         duration: '15 min',
         type: 'tutorial',
         difficulty: 'beginner',
+        scenario: 'You\'re starting your journey as a Java developer. Before writing any code, you need a working environment: the JDK to compile and run Java, and an IDE to write and debug efficiently.',
         description: 'Install JDK 17 and IntelliJ IDEA',
         descriptionLong: 'Before writing Java code, you need two things: the Java Development Kit (JDK), which includes the compiler and runtime, and an IDE (Integrated Development Environment) to write and run code efficiently. This lesson walks you through installing JDK 17 and IntelliJ IDEA Community Edition, then creating and running your first Java project.',
         prerequisites: [],
@@ -57,6 +58,14 @@ public class HelloWorld {
 }` }
         ],
         summary: 'You now have a working Java environment: JDK 17 for compiling and running Java, and IntelliJ IDEA for editing and debugging. You can create a new project, write a main() method, and run it. This foundation supports all subsequent lessons.',
+        progressiveLevels: [
+          'Level 1: Install and verify JDK, run HelloWorld',
+          'Level 2: Create project in IntelliJ, understand structure',
+          'Level 3: Run from terminal with javac/java commands'
+        ],
+        recallPrompt: 'Before moving on, can you recall: What is the role of the JDK vs the IDE?',
+        reviewCheckpoint: 'Self-check: Can you create a new Java project and run it without looking at the steps?',
+        relatedLessons: ['1-2'],
         pitfalls: [
           'Using an older JDK (e.g., 8 or 11) may cause compatibility issues—stick to JDK 17.',
           'Class name must match the filename (HelloWorld.java → public class HelloWorld).',
@@ -106,6 +115,7 @@ public class HelloWorld {
         duration: '20 min',
         type: 'tutorial',
         difficulty: 'beginner',
+        scenario: 'You have your IDE set up. Now you need to understand how Java stores data—primitives live on the stack, references point to objects on the heap. This distinction matters for performance and correctness.',
         description: 'Learn primitive types and variables',
         descriptionLong: 'Variables hold data that your program uses. Java has primitive types (int, double, boolean, etc.) and reference types like String. You\'ll learn how to declare variables, assign values, follow naming conventions, convert between types, and use variables in expressions.',
         prerequisites: ['1-1'],
@@ -165,6 +175,14 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
 }` }
         ],
         summary: 'You can now declare variables of different types, use proper naming, cast when needed, and combine variables in expressions. These skills are used in every Java program.',
+        progressiveLevels: [
+          'Level 1: Declare int, double, String and use in expressions',
+          'Level 2: Understand primitive vs reference, casting',
+          'Level 3: Common gotchas: int division, String comparison with equals()'
+        ],
+        recallPrompt: 'Do you remember from the previous lesson: What does main(String[] args) mean?',
+        reviewCheckpoint: 'Can you explain the difference between a primitive and a reference type in one sentence?',
+        relatedLessons: ['1-1', '2-1'],
         pitfalls: [
           'int division truncates: 5/2 = 2, not 2.5. Use double: 5.0/2 = 2.5.',
           'Uninitialized local variables cause compile errors—always assign before use.',
@@ -244,6 +262,7 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
         duration: '25 min',
         type: 'tutorial',
         difficulty: 'beginner',
+        scenario: 'Programs need to make decisions and repeat actions. Imagine validating user input or printing a table—you\'ll use if/else for branches and for/while for loops.',
         description: 'if/else, switch, for, while',
         descriptionLong: 'Programs often need to branch (make decisions) and repeat actions. Java provides if-else and switch for conditionals, and for/while for loops. You\'ll also use break and continue to control loop flow. These constructs appear in virtually every application.',
         prerequisites: ['1-1', '1-2'],
@@ -311,6 +330,14 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
 }` }
         ],
         summary: 'You can branch with if-else and switch, iterate with for and while, and use break/continue. Combining these lets you solve complex logic problems.',
+        progressiveLevels: [
+          'Level 1: if-else, basic for loop',
+          'Level 2: switch, while, break/continue',
+          'Level 3: Nested conditionals and loops'
+        ],
+        recallPrompt: 'From Variables: What happens with int division 5/2?',
+        reviewCheckpoint: 'Can you draw the for-loop flow: init → condition → body → update?',
+        relatedLessons: ['1-2', '2-2'],
         pitfalls: [
           'In for loops, loop variable scope: for (int i=0;...) means i exists only inside the loop.',
           'Switch without break falls through to the next case—add break unless intentional.',
@@ -384,6 +411,7 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
         duration: '25 min',
         type: 'tutorial',
         difficulty: 'beginner',
+        scenario: 'Instead of repeating the same logic everywhere, you organize code into reusable methods. This keeps programs maintainable—change once, use everywhere.',
         description: 'Creating reusable methods',
         descriptionLong: 'Methods encapsulate logic into reusable blocks. You define methods with parameters and return types, call them from elsewhere, and use overloading when the same operation works on different types. Good methods are single-purpose and well-named.',
         prerequisites: ['2-1'],
@@ -446,6 +474,14 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
 }` }
         ],
         summary: 'You can define and call methods, pass parameters, use return values, and overload methods. This structure keeps code maintainable and testable.',
+        progressiveLevels: [
+          'Level 1: Define method with params and return',
+          'Level 2: Call methods, use return values',
+          'Level 3: Method overloading (same name, different params)'
+        ],
+        recallPrompt: 'What does break do vs continue in a loop?',
+        reviewCheckpoint: 'Can you explain pass-by-value for primitives in one sentence?',
+        relatedLessons: ['2-1', '3-1'],
         pitfalls: [
           'Void methods return nothing—don\'t use them in expressions.',
           'Parameters are passed by value; modifying a primitive doesn\'t affect the caller.',
@@ -501,6 +537,7 @@ int y = x;  // ERROR: possible lossy conversion - need (int) x` },
         duration: '30 min',
         type: 'tutorial',
         difficulty: 'intermediate',
+        scenario: 'You\'re modeling real-world entities—a User, a Product, a BankAccount. A class is the blueprint; each object is a distinct instance with its own state.',
         description: 'Introduction to OOP in Java',
         descriptionLong: 'A class is a blueprint; an object is an instance of that blueprint. You define classes with fields (data) and methods (behavior), use constructors to initialize state, and encapsulate data with private fields and public accessors. The this keyword refers to the current object.',
         prerequisites: ['2-1', '2-2'],
@@ -563,6 +600,14 @@ public class Person {
 }` }
         ],
         summary: 'You understand classes vs objects, constructors, instance variables, and encapsulation. You can model real-world entities as Java classes.',
+        progressiveLevels: [
+          'Level 1: Class with fields and constructor',
+          'Level 2: Encapsulation (private fields, public getters)',
+          'Level 3: Multiple objects, this keyword'
+        ],
+        recallPrompt: 'What is the difference between a method parameter and an instance variable?',
+        reviewCheckpoint: 'Can you explain class vs object using a blueprint analogy?',
+        relatedLessons: ['2-2', '3-2'],
         pitfalls: [
           'Default constructor disappears when you add a custom one—add no-arg constructor if needed.',
           'this is required when parameter name shadows a field.',
@@ -622,6 +667,7 @@ public class Person {
         duration: '30 min',
         type: 'tutorial',
         difficulty: 'intermediate',
+        scenario: 'You have a Person class. Now you need Employee and Customer—they share common behavior but add their own. Inheritance lets you reuse and extend without duplicating code.',
         description: 'Extending classes and method overriding',
         descriptionLong: 'Inheritance lets a subclass reuse and extend a parent class. Use extends, call super() in constructors, and override methods with @Override. Polymorphism means a parent reference can hold child objects—the actual type determines which method runs at runtime.',
         prerequisites: ['3-1'],
@@ -681,6 +727,14 @@ Animal[] zoo = { new Dog(), new Cat() };
 for (Animal animal : zoo) animal.speak();  // each speaks its own way` }
         ],
         summary: 'You can extend classes, use super(), override methods, and leverage polymorphism. This enables code reuse and flexible designs.',
+        progressiveLevels: [
+          'Level 1: extends, override method with @Override',
+          'Level 2: super() in subclass constructor',
+          'Level 3: Polymorphism—parent ref holding child object'
+        ],
+        recallPrompt: 'What does private mean for a field? Who can access it?',
+        reviewCheckpoint: 'Can you explain why super() must be the first line in a subclass constructor?',
+        relatedLessons: ['3-1', '4-1'],
         pitfalls: [
           'super() must be the first statement in a subclass constructor.',
           'Java supports single inheritance only—a class extends one parent.',
@@ -749,6 +803,7 @@ public class Car extends Vehicle {
         duration: '25 min',
         type: 'tutorial',
         difficulty: 'intermediate',
+        scenario: 'You need to store a list of user names, product IDs, or scores. Arrays work when the size is fixed; ArrayList when you add and remove items dynamically. Choosing the right structure affects performance and code clarity.',
         description: 'Working with collections',
         descriptionLong: 'Arrays hold fixed-size sequences; ArrayList grows dynamically. You\'ll create, access, and iterate over both. Use arrays for known sizes and primitives; ArrayList for dynamic data and when you need add/remove.',
         prerequisites: ['3-1'],
@@ -815,6 +870,14 @@ list.add(200);
 // list grows as needed` }
         ],
         summary: 'You can use arrays and ArrayList, iterate with for-each and indexed loops, and choose the right structure for your use case.',
+        progressiveLevels: [
+          'Level 1: Create array, access by index',
+          'Level 2: ArrayList add/get/remove, for-each',
+          'Level 3: When to use array vs ArrayList'
+        ],
+        recallPrompt: 'What does @Override ensure when overriding a method?',
+        reviewCheckpoint: 'Can you explain the difference between array length and ArrayList size?',
+        relatedLessons: ['3-2', '4-2'],
         pitfalls: [
           'Array index out of bounds: valid indices are 0 to length-1.',
           'ArrayList uses Integer, not int—autoboxing handles conversion.',
@@ -874,6 +937,7 @@ public class SumList {
         duration: '25 min',
         type: 'tutorial',
         difficulty: 'intermediate',
+        scenario: 'Your program reads user input or connects to a database. What if the file is missing or the network fails? Exceptions let you handle errors gracefully instead of crashing—try-catch, finally, and proper cleanup.',
         description: 'try-catch and custom exceptions',
         descriptionLong: 'Exceptions represent errors or unexpected conditions. Use try-catch to handle them, finally for cleanup, and throws to declare that a method may throw. You can create custom exceptions for domain-specific errors. Proper handling keeps applications stable and debuggable.',
         prerequisites: ['4-1'],
@@ -940,6 +1004,14 @@ public void withdraw(double amount) throws InsufficientFundsException {
 }` }
         ],
         summary: 'You can catch exceptions, use try-with-resources, declare throws, and create custom exceptions. Your code can recover gracefully from errors.',
+        progressiveLevels: [
+          'Level 1: try-catch for basic exception handling',
+          'Level 2: finally for cleanup, throws declaration',
+          'Level 3: Custom exceptions for domain errors'
+        ],
+        recallPrompt: 'From Arrays/ArrayList: What causes ConcurrentModificationException?',
+        reviewCheckpoint: 'Can you explain the order of execution: try → catch → finally?',
+        relatedLessons: ['4-1', '5-2'],
         pitfalls: [
           'Catching Exception broadly hides bugs—catch specific types when possible.',
           'Empty catch blocks are dangerous—at least log the error.',
@@ -1014,6 +1086,7 @@ public void withdraw(double amount) throws InsufficientFundsException {
         duration: '20 min',
         type: 'tutorial',
         difficulty: 'beginner',
+        scenario: 'Your app needs to persist data—users, products, orders. SQL is the language of relational databases. You\'ll define tables, insert/query/update data, and filter with WHERE—essential before connecting Java with JDBC.',
         description: 'SQL fundamentals',
         descriptionLong: 'SQL (Structured Query Language) lets you define tables, insert data, query with SELECT, update, and delete. You\'ll use data types, constraints (PRIMARY KEY, NOT NULL), and WHERE clauses to filter results. Understanding SQL is essential before connecting from Java.',
         prerequisites: ['4-1'],
@@ -1070,6 +1143,14 @@ CREATE TABLE orders (
 );` }
         ],
         summary: 'You can create tables, run CRUD operations, filter with WHERE, and design simple schemas. SQL is the language of data persistence.',
+        progressiveLevels: [
+          'Level 1: CREATE TABLE, INSERT, SELECT',
+          'Level 2: UPDATE, DELETE, WHERE clause',
+          'Level 3: Foreign keys, simple schema design'
+        ],
+        recallPrompt: 'From Exception Handling: When does finally run?',
+        reviewCheckpoint: 'Can you write the logical order of SELECT: FROM, WHERE, then which columns?',
+        relatedLessons: ['4-1', '5-2'],
         pitfalls: [
           'Forgetting COMMIT in some clients—changes may not persist.',
           'SQL strings in Java need escaping for quotes.',
@@ -1113,6 +1194,7 @@ SELECT * FROM products WHERE `,
         duration: '30 min',
         type: 'tutorial',
         difficulty: 'intermediate',
+        scenario: 'You have SQL and Java. Now connect them: JDBC is the bridge. Your Java app will execute SELECT, INSERT, and process ResultSet rows—the foundation for Spring Data JPA and every data-driven app.',
         description: 'Connect Java to MySQL',
         descriptionLong: 'JDBC (Java Database Connectivity) is the standard API for connecting Java to databases. You use DriverManager to get a Connection, create Statement objects to run queries, and process ResultSet to read rows. Always close resources (try-with-resources) and handle SQLException.',
         prerequisites: ['5-1', '4-2'],
@@ -1159,6 +1241,14 @@ while (rs.next()) {
 }` }
         ],
         summary: 'You can connect to a database via JDBC, execute queries, process ResultSets, and close resources safely. This bridges Java and SQL for data-driven apps.',
+        progressiveLevels: [
+          'Level 1: Connection, Statement, basic SELECT',
+          'Level 2: ResultSet iteration, try-with-resources',
+          'Level 3: PreparedStatement to prevent SQL injection'
+        ],
+        recallPrompt: 'From SQL: What is the logical order of SELECT (FROM, WHERE, columns)?',
+        reviewCheckpoint: 'Can you list the JDBC flow: DriverManager → Connection → Statement → ResultSet?',
+        relatedLessons: ['5-1', '4-2', '6-1'],
         pitfalls: [
           'Always use try-with-resources to avoid connection leaks.',
           'SQL injection: never concatenate user input into SQL—use PreparedStatement.',

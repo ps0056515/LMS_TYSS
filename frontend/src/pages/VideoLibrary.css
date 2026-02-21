@@ -1,0 +1,135 @@
+.video-library {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.video-library-header {
+  padding: 1.5rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.video-library-back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.video-library-back:hover {
+  text-decoration: underline;
+}
+
+.video-library-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.video-library-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.video-library-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.video-library-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+
+.video-library-empty a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.video-library-empty a:hover {
+  text-decoration: underline;
+}
+
+.video-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.video-library-card {
+  display: block;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.video-library-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.15);
+}
+
+.video-library-card.completed {
+  border-left: 4px solid var(--success);
+}
+
+.video-library-thumb {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.video-library-play {
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.video-library-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.video-library-info {
+  padding: 1rem;
+}
+
+.video-library-track {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.video-library-info h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.video-library-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.video-library-done {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--success);
+  font-weight: 500;
+}

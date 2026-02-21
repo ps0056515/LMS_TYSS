@@ -28,4 +28,14 @@ function requireAdmin(req, res, next) {
   });
 }
 
-module.exports = { requireAuth, requireAdmin, JWT_SECRET };
+function requireTrainer(req, res, next) {
+  requireAuth(req, res, () => {
+    const row = db.prepare('SELECT is_admin, is_trainer FROM users WHERE id = ?').get(req.userId);
+    if (!row || (!row.is_trainer && !row.is_admin)) {
+      return res.status(403).json({ success: false, error: 'Trainer access required' });
+    }
+    next();
+  });
+}
+
+module.exports = { requireAuth, requireAdmin, requireTrainer, JWT_SECRET };

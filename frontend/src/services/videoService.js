@@ -2,7 +2,7 @@ import axios from 'axios';
 
 class VideoService {
   constructor() {
-    this.API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+    this.API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
   }
 
   async generateVideo(script, voice = 'en-US-JennyNeural') {
