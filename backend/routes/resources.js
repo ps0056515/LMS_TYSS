@@ -59,6 +59,7 @@ router.get('/resources', (req, res) => {
       success: true,
       topics: mapping.topics || {},
       skillPathToTopics: mapping.skillPathToTopics || {},
+      domainToTopics: mapping.domainToTopics || {},
       resourceIndex: index
     });
   } catch (e) {

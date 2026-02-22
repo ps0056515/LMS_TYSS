@@ -28,26 +28,18 @@
   color: var(--accent);
 }
 
-.practice-list {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-}
-
-.practice-list h1 {
-  font-size: 1.75rem;
-  margin: 0 0 0.5rem;
-}
-
-.practice-desc {
-  color: var(--text-secondary);
-  margin: 0 0 2rem;
-}
+/* List view layout handled by PageLayout */
 
 .practice-sets {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--section-gap, 1rem);
+}
+
+.practice-sets-enhanced {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
 }
 
 .practice-set-row {
@@ -80,10 +72,10 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1.25rem;
+  padding: var(--card-padding);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   text-decoration: none;
   color: inherit;
   transition: all var(--transition-fast);
@@ -92,6 +84,51 @@
 .practice-set-card:hover {
   border-color: var(--accent);
   box-shadow: var(--shadow-md);
+}
+
+/* Enhanced card with thumbnail */
+.practice-set-card-enhanced {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.practice-set-card-enhanced:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.practice-card-thumb {
+  height: var(--card-thumb-height);
+  background: linear-gradient(135deg, var(--card-accent, var(--primary)) 0%, color-mix(in srgb, var(--card-accent, var(--primary)) 80%, black) 100%);
+  opacity: 0.85;
+}
+
+.practice-card-body {
+  padding: var(--card-padding);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.practice-set-card-enhanced h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.practice-card-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.practice-set-card-enhanced .practice-set-cta {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .practice-set-card h3 {
@@ -111,10 +148,10 @@
 }
 
 .practice-cta {
-  margin-top: 2rem;
-  padding: 1.5rem;
+  margin-top: var(--section-gap, 1.5rem);
+  padding: var(--card-padding);
   background: var(--surface);
-  border-radius: 10px;
+  border-radius: var(--card-radius);
   text-align: center;
 }
 
@@ -129,9 +166,9 @@
 }
 
 .practice-main {
-  max-width: 640px;
+  max-width: var(--content-narrow);
   margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+  padding: var(--page-padding-y) var(--page-padding-x) var(--page-padding-bottom);
 }
 
 .practice-loading {
@@ -166,8 +203,8 @@
 .practice-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
 }
 
 .practice-question {
@@ -188,8 +225,8 @@
 }
 
 .practice-option.correct {
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid #22c55e;
+  background: var(--success-bg);
+  border: 1px solid var(--success);
 }
 
 .practice-option.selected {
@@ -204,14 +241,14 @@
 }
 
 .practice-timer.low {
-  color: #dc2626;
+  color: var(--error);
 }
 
 .practice-score-card {
   text-align: center;
   padding: 2rem;
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
 }
 
 .practice-score-pct {
@@ -299,7 +336,7 @@
 }
 
 .practice-domain-row.weak {
-  color: #dc2626;
+  color: var(--error);
 }
 
 .practice-weak-hint {
@@ -316,10 +353,10 @@
 }
 
 .practice-history {
-  margin-top: 2rem;
-  padding: 1.5rem;
+  margin-top: var(--section-gap, 1.5rem);
+  padding: var(--card-padding);
   background: var(--surface);
-  border-radius: 10px;
+  border-radius: var(--card-radius);
   border: 1px solid var(--border);
 }
 

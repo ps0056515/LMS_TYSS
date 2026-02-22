@@ -26,11 +26,18 @@ export async function login(email, password) {
   return data;
 }
 
-export async function register(email, password, displayName) {
+export async function getCenters() {
+  const res = await fetch(`${API}/auth/centers`);
+  const data = await res.json();
+  if (!data.success) return [];
+  return data.centers || [];
+}
+
+export async function register(email, password, displayName, center) {
   const res = await fetch(`${API}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password, displayName })
+    body: JSON.stringify({ email, password, displayName, center })
   });
   const data = await res.json();
   if (!data.success) throw new Error(data.error || 'Registration failed');
@@ -51,12 +58,14 @@ export async function getMe() {
   return data.user || null;
 }
 
-export async function updateProfile({ displayName, password }) {
+export async function updateProfile({ displayName, password, center, openToOpportunities }) {
   const token = getToken();
   if (!token) throw new Error('Not authenticated');
   const body = {};
   if (displayName != null) body.displayName = displayName;
   if (password != null) body.password = password;
+  if (center != null) body.center = center;
+  if (openToOpportunities != null) body.openToOpportunities = openToOpportunities;
   const res = await fetch(`${API}/auth/me`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },

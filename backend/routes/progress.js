@@ -49,6 +49,44 @@ router.post('/', (req, res) => {
   }
 });
 
+router.post('/last-visited', (req, res) => {
+  const userId = req.userId;
+  const { skillPath, day, lessonIndex } = req.body;
+  if (!skillPath || day == null || lessonIndex == null) {
+    return res.status(400).json({ success: false, error: 'skillPath, day, lessonIndex required' });
+  }
+  try {
+    db.prepare(`
+      INSERT INTO user_last_visited (user_id, skill_path, day, lesson_index, updated_at)
+      VALUES (?, ?, ?, ?, datetime('now'))
+      ON CONFLICT(user_id) DO UPDATE SET
+        skill_path = excluded.skill_path,
+        day = excluded.day,
+        lesson_index = excluded.lesson_index,
+        updated_at = datetime('now')
+    `).run(userId, skillPath, day, lessonIndex);
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+router.get('/last-visited', (req, res) => {
+  const userId = req.userId;
+  const row = db.prepare(
+    'SELECT skill_path, day, lesson_index FROM user_last_visited WHERE user_id = ?'
+  ).get(userId);
+  if (!row) return res.json({ success: true, lastVisited: null });
+  res.json({
+    success: true,
+    lastVisited: {
+      skillPath: row.skill_path,
+      day: row.day,
+      lessonIndex: row.lesson_index
+    }
+  });
+});
+
 router.get('/achievements', (req, res) => {
   const userId = req.userId;
   const earned = db.prepare(

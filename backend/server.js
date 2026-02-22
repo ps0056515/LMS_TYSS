@@ -7,9 +7,13 @@ const Anthropic = require('@anthropic-ai/sdk');
 require('./db/database');
 require('./db/migrate-auth').run();
 require('./db/migrate-admin').run();
+require('./db/migrate-centers').run();
 require('./db/migrate-feedback').run();
 require('./db/migrate-trainer').run();
 require('./db/migrate-practice').run();
+require('./db/migrate-last-visited').run();
+require('./db/migrate-ai-interview').run();
+require('./db/migrate-employer').run();
 
 const chatRoutes = require('./routes/chat');
 const videoRoutes = require('./routes/video');
@@ -26,6 +30,7 @@ const feedbackRoutes = require('./routes/feedback');
 const trainerRoutes = require('./routes/trainer');
 const leaderboardRoutes = require('./routes/leaderboard');
 const practiceRoutes = require('./routes/practice');
+const codingRoutes = require('./routes/coding');
 const flashcardsRoutes = require('./routes/flashcards');
 const resourcesRoutes = require('./routes/resources');
 const externalCoursesRoutes = require('./routes/externalCourses');
@@ -63,6 +68,8 @@ const { authLimiter, chatLimiter, codeExecLimiter } = require('./middleware/rate
 // Mount high-traffic routes first (avoid chat rate limiter - 60/min)
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/employer', require('./routes/employer'));
+app.use('/api/learner', require('./routes/learner'));
 app.use('/api/progress', progressRoutes);
 app.use('/api/recommendations', recommendationsRoutes);
 app.use('/api/review', reviewRoutes);
@@ -73,14 +80,18 @@ app.use('/api/projects', projectsRoutes);
 app.use('/api/trainer', trainerRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/lessons', lessonsRoutes);
+app.use('/api/paths', require('./routes/paths'));
+app.use('/api', flashcardsRoutes);
+app.use('/api', resourcesRoutes);
+app.use('/api', externalCoursesRoutes);
 app.use('/api', chatRoutes);
 app.use('/api', videoRoutes);
 app.use('/api', codeExecutionRoutes);
 app.use('/api', feedbackRoutes);
 app.use('/api', practiceRoutes);
-app.use('/api', flashcardsRoutes);
-app.use('/api', resourcesRoutes);
-app.use('/api', externalCoursesRoutes);
+app.use('/api/coding', codingRoutes);
+app.use('/api', require('./routes/systemDesign'));
+app.use('/api', require('./routes/behavioral'));
 
 // Serve frontend build for public sharing (single URL)
 const frontendBuild = path.join(__dirname, '..', 'frontend', 'build');

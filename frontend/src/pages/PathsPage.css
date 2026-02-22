@@ -1,0 +1,264 @@
+.paths-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  animation: pageFadeIn 0.4s ease-out;
+}
+
+.paths-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.paths-hero {
+  margin-bottom: 2.5rem;
+}
+
+.paths-hero-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.paths-hero-sub {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.paths-section {
+  margin-bottom: 3rem;
+}
+
+.paths-section-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  color: var(--text);
+}
+
+.paths-section-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Career Paths grid */
+.paths-career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.paths-career-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.paths-career-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.paths-career-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.paths-career-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.paths-career-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.paths-career-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 1rem;
+  flex: 1;
+  line-height: 1.45;
+}
+
+.paths-career-cta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: center;
+  transition: opacity 0.2s, background 0.2s;
+  align-self: flex-start;
+}
+
+.paths-career-card:hover .paths-career-cta {
+  opacity: 0.95;
+  background: var(--accent-dark, #0d9488);
+}
+
+/* Browse by Technology */
+.paths-tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.paths-tech-category {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.paths-tech-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.paths-tech-category-header:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.paths-tech-category-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.paths-tech-icon {
+  font-size: 1.5rem;
+}
+
+.paths-tech-label {
+  font-weight: 600;
+}
+
+.paths-tech-badge {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.2rem 0.5rem;
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.paths-tech-chevron {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.paths-tech-category-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.paths-tech-category.expanded .paths-tech-category-body {
+  max-height: 1200px;
+}
+
+.paths-tech-category-body {
+  border-top: 1px solid var(--border);
+}
+
+.paths-track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.paths-track-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.paths-track-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim, rgba(13, 148, 136, 0.06));
+}
+
+.paths-track-name {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.paths-track-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.paths-track-cta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.paths-track-card:hover .paths-track-cta {
+  text-decoration: underline;
+}
+
+/* Loading & Error */
+.paths-loading,
+.paths-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.paths-error-detail {
+  font-size: 0.9rem;
+  color: var(--error, #dc2626);
+  margin-top: 0.5rem;
+}
+
+.paths-empty {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  padding: 1rem 0;
+}

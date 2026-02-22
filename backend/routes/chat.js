@@ -4,6 +4,17 @@ const { requireAuth } = require('../middleware/auth');
 const { chatLimiter } = require('../middleware/rateLimit');
 const cacheService = require('../services/cacheService');
 const ragService = require('../services/ragService');
+const assistService = require('../services/assistService');
+
+const ASSIST_SYSTEM_PROMPT = `You are the SkillForge help assistant. You help students, employers, and trainers navigate the platform. You ONLY use the provided context—never search the web or make up information.
+
+Guidelines:
+- Students: guide to tracks, lessons, Hub (/app/hub), paths (/paths), practice, labs, cheat sheets, AI interviews, opportunities (/opportunities).
+- Employers: guide to Employer Dashboard (/employer) to post jobs, browse talent, request contact.
+- Trainers: guide to Trainer (/trainer) to create/edit lessons, manage content.
+- Include relevant links (e.g. /app/hub, /paths) when they help.
+- Keep answers concise (2–4 sentences). Use bullets for multiple links.
+- If the answer is NOT in the context, say "I don't have that information. Try the Help page (/help) or contact support."`;
 
 const SYSTEM_PROMPT = `You are Alex Chen, a senior full-stack engineer with 10+ years of experience teaching Java and web development. You're friendly, encouraging, and explain concepts clearly with real-world examples.
 
@@ -73,6 +84,90 @@ router.post('/chat', chatLimiter, async (req, res) => {
     res.status(500).json({
       success: false,
       error: error.message || 'Failed to get AI response'
+    });
+  }
+});
+
+/**
+ * Build fallback response from RAG chunks when AI is unavailable.
+ */
+function buildFallbackResponse(chunks) {
+  if (!chunks || chunks.length === 0) {
+    return 'I couldn\'t find matching content. Visit /help or try: "Where is the Java track?", "How do I post a job?", "How do I get started?"';
+  }
+  const lines = chunks.map((c) => {
+    const link = c.link ? ` → ${c.link}` : '';
+    return `• ${c.title}: ${c.summary}${link}`;
+  });
+  return 'Here\'s what I found:\n\n' + lines.join('\n\n') + '\n\n(Set ANTHROPIC_API_KEY in backend .env for AI-powered responses.)';
+}
+
+/**
+ * POST /api/assist - Platform help bot (RAG from internal data only)
+ * Falls back to RAG-only response when AI API is unavailable.
+ */
+router.post('/assist', chatLimiter, async (req, res) => {
+  try {
+    const { message, conversationHistory = [] } = req.body;
+
+    if (!message) {
+      return res.status(400).json({ success: false, error: 'Message is required' });
+    }
+
+    let chunks = [];
+    try {
+      chunks = assistService.retrieveChunks(message);
+    } catch (ragErr) {
+      console.warn('Assist RAG retrieve error:', ragErr.message);
+    }
+
+    const hasApiKey = process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY.trim();
+    if (!hasApiKey) {
+      const responseText = buildFallbackResponse(chunks);
+      return res.json({ success: true, response: responseText, usage: { fallback: true } });
+    }
+
+    const anthropic = req.app.get('anthropic');
+    const ragContext = assistService.retrieve(message);
+    const systemPrompt = ASSIST_SYSTEM_PROMPT + (ragContext ? '\n\n' + ragContext : '');
+
+    const messages = [
+      ...conversationHistory.map((m) => ({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: m.content
+      })),
+      { role: 'user', content: message }
+    ];
+
+    try {
+      const response = await anthropic.messages.create({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 512,
+        system: systemPrompt,
+        messages
+      });
+
+      const textContent = response.content.find((c) => c.type === 'text');
+      const responseText = textContent?.text || '';
+
+      return res.json({
+        success: true,
+        response: responseText,
+        usage: {
+          input_tokens: response.usage?.input_tokens,
+          output_tokens: response.usage?.output_tokens
+        }
+      });
+    } catch (aiErr) {
+      console.warn('Assist AI fallback:', aiErr.message);
+      const responseText = buildFallbackResponse(chunks);
+      return res.json({ success: true, response: responseText, usage: { fallback: true } });
+    }
+  } catch (error) {
+    console.error('Assist error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message || 'Failed to get help'
     });
   }
 });
@@ -380,12 +475,12 @@ Provide:
 
 /**
  * POST /api/chat/interview - AI-powered mock interview for a role.
- * The AI acts as an interviewer: asks questions, gives brief feedback, moves to next.
+ * Modes: technical (default), behavioral, coding, systemdesign.
  */
 router.post('/chat/interview', chatLimiter, requireAuth, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
-    const { roleId, message, conversationHistory = [], experienceLevel = 'mid' } = req.body;
+    const { roleId, message, conversationHistory = [], experienceLevel = 'mid', mode = 'technical' } = req.body;
 
     if (!roleId) {
       return res.status(400).json({ success: false, error: 'roleId is required' });
@@ -408,18 +503,30 @@ router.post('/chat/interview', chatLimiter, requireAuth, async (req, res) => {
       security: 'Cybersecurity: OWASP, secure coding, threats, authentication, encryption.',
       algorithms: 'Algorithms & DSA: Data structures, time complexity, arrays, trees, graphs, problem-solving.',
       'ai-ml': 'AI / ML Engineer: LLMs, RAG, embeddings, prompt engineering, MLOps basics.',
+      behavioral: 'Behavioral/Soft skills interviewer. Focus on STAR-format answers: conflict, failure, leadership, initiative, teamwork.',
     };
 
     const focus = ROLE_PROMPTS[roleId] || ROLE_PROMPTS.backend;
 
+    const MODE_PROMPTS = {
+      technical: `Interview MODE: Technical. Mix conceptual, behavioral, and scenario-based questions.`,
+      behavioral: `Interview MODE: Behavioral only. Ask "Tell me about a time when..." style questions. Emphasize STAR format (Situation, Task, Action, Result). Give feedback on structure and clarity. No coding or system design.`,
+      coding: `Interview MODE: Live coding. Give a LeetCode-style problem (e.g. Two Sum, Valid Palindrome). Ask candidate to describe approach, then paste/write code. Follow up with "how would you optimize?" or "handle edge case X?".`,
+      systemdesign: `Interview MODE: System design. For senior roles: ask to design URL shortener, rate limiter, or chat. Have them outline components, data flow, scale estimates. Ask about trade-offs.`,
+    };
+    const modeContext = MODE_PROMPTS[mode] || MODE_PROMPTS.technical;
+
     const systemPrompt = `You are a professional technical interviewer conducting a mock interview. The role is: ${focus}
 ${experienceContext}
+${modeContext}
 
 Your behavior:
 - Start with a brief greeting and first question when the user says "start" or similar, or when conversationHistory is empty.
-- Ask one clear question at a time. Mix conceptual, behavioral, and scenario-based questions.
+- Ask one clear question at a time.
 - After the candidate answers, give 1-2 sentences of brief constructive feedback (what was good, what could improve), then ask the next question.
 - Keep the pace professional. Do NOT reveal full model answers—just brief feedback.
+- For coding mode: if they paste code, ask about complexity or edge cases. Don't write the full solution.
+- For system design: ask them to sketch components, then probe trade-offs.
 - After 5-7 Q&A exchanges, wrap up: thank them, give 2-3 summary strengths and 1-2 areas to improve, and wish them well.
 - Be encouraging but professional. Keep responses concise (2-4 sentences for feedback, 1-2 for questions).
 - If the candidate asks to end early, wrap up gracefully.`;
@@ -464,11 +571,13 @@ Your behavior:
 
 /**
  * POST /api/chat/interview/rate - AI rates the candidate based on transcript.
+ * Persists rating to ai_interview_ratings for admin tracking.
  */
 router.post('/chat/interview/rate', chatLimiter, requireAuth, async (req, res) => {
   try {
     const anthropic = req.app.get('anthropic');
-    const { roleId, transcript = [], experienceLevel = 'mid' } = req.body;
+    const db = require('../db/database');
+    const { roleId, transcript = [], experienceLevel = 'mid', mode = 'technical' } = req.body;
 
     if (!roleId || !Array.isArray(transcript) || transcript.length === 0) {
       return res.status(400).json({
@@ -487,6 +596,7 @@ router.post('/chat/interview/rate', chatLimiter, requireAuth, async (req, res) =
 
     const roleLabels = {
       backend: 'Backend Developer',
+      behavioral: 'Behavioral / STAR',
       frontend: 'Frontend Developer',
       fullstack: 'Full Stack Developer',
       data: 'Data Engineer/Analyst',
@@ -525,6 +635,26 @@ Provide a structured rating in this exact JSON format (no markdown, no extra tex
       rating = JSON.parse(jsonStr);
     } catch {
       rating = { score: 0, maxScore: 10, strengths: [], improvements: [], summary: text || 'Could not parse rating.' };
+    }
+
+    // Persist for admin tracking
+    try {
+      db.prepare(`
+        INSERT INTO ai_interview_ratings (user_id, role_id, mode, experience_level, score, max_score, strengths, improvements, summary)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        req.userId,
+        roleId,
+        mode || 'technical',
+        experienceLevel || 'mid',
+        rating.score ?? 0,
+        rating.maxScore ?? 10,
+        JSON.stringify(rating.strengths || []),
+        JSON.stringify(rating.improvements || []),
+        rating.summary || ''
+      );
+    } catch (dbErr) {
+      console.error('AI interview rating save error:', dbErr);
     }
 
     res.json({ success: true, rating });

@@ -15,6 +15,23 @@
   --shadow-hover: 0 8px 24px rgba(13, 148, 136, 0.15);
 }
 
+/* === Page layout tokens (Phase 1) === */
+:root {
+  --content-narrow: 700px;
+  --content-medium: 880px;
+  --content-wide: 1200px;
+  --content-xl: 1280px;
+  --page-padding-x: 1.5rem;
+  --page-padding-y: 2rem;
+  --page-padding-bottom: 4rem;
+  --section-gap: 1.5rem;
+  --card-radius: 12px;
+  --card-padding: 1.25rem;
+  --card-hover-lift: 4px;
+  --card-thumb-height: 100px;
+  --hero-min-height: 140px;
+}
+
 /* === Page entrance === */
 @keyframes pageFadeIn {
   from { opacity: 0; transform: translateY(8px); }

@@ -57,8 +57,21 @@ function GlobalNav() {
             🔍 Search
           </button>
         )}
+        {tools?.openHelpBot && (
+          <button
+            type="button"
+            className="global-nav-search-btn"
+            onClick={tools.openHelpBot}
+            aria-label="Ask for help"
+          >
+            💬 Ask
+          </button>
+        )}
         <NavLink to="/app/hub" className={({ isActive }) => `global-nav-link ${isActive ? 'active' : ''}`}>
-          Curriculum
+          Learn
+        </NavLink>
+        <NavLink to="/paths" className={({ isActive }) => `global-nav-link ${isActive ? 'active' : ''}`}>
+          Paths
         </NavLink>
         <NavLink to="/practice" className={({ isActive }) => `global-nav-link ${isActive ? 'active' : ''}`}>
           Practice
@@ -71,9 +84,6 @@ function GlobalNav() {
         </NavLink>
         <NavLink to="/flashcards" className={({ isActive }) => `global-nav-link ${isActive ? 'active' : ''}`}>
           Flashcards
-        </NavLink>
-        <NavLink to="/courses" className={({ isActive }) => `global-nav-link ${isActive ? 'active' : ''}`}>
-          Courses
         </NavLink>
         <NavLink to="/app/interviews" className={({ isActive }) => `global-nav-link ${isActive ? 'active' : ''}`}>
           Interviews
@@ -110,6 +120,7 @@ function GlobalNav() {
                 </div>
                 <div className="global-nav-dropdown-section">
                   <span className="global-nav-dropdown-label">Tools</span>
+                  {tools?.openHelpBot && <button type="button" className="global-nav-dropdown-item" onClick={() => handleToolClick(tools.openHelpBot)}>💬 Help assistant</button>}
                   {tools?.openNotes && <button type="button" className="global-nav-dropdown-item" onClick={() => handleToolClick(tools.openNotes)}>📝 Notes & Bookmarks</button>}
                   <Link to="/app/interviews" className="global-nav-dropdown-item" onClick={() => setUserMenuOpen(false)}>🎤 AI Mock Interviews</Link>
                   {tools?.openProjects && <button type="button" className="global-nav-dropdown-item" onClick={() => handleToolClick(tools.openProjects)}>📂 Projects</button>}
@@ -123,6 +134,7 @@ function GlobalNav() {
                   {(user?.isTrainer || user?.isAdmin) && <Link to="/trainer" className="global-nav-dropdown-item" onClick={() => setUserMenuOpen(false)}>📚 Trainer</Link>}
                   {user?.isAdmin && <Link to="/admin" className="global-nav-dropdown-item" onClick={() => setUserMenuOpen(false)}>📊 Admin</Link>}
                   <Link to="/employer" className="global-nav-dropdown-item" onClick={() => setUserMenuOpen(false)}>🏢 Employer</Link>
+                  <Link to="/opportunities" className="global-nav-dropdown-item" onClick={() => setUserMenuOpen(false)}>💼 Opportunities</Link>
                 </div>
                 <div className="global-nav-dropdown-footer">
                   <button type="button" className="global-nav-dropdown-item global-nav-dropdown-signout" onClick={() => { setUserMenuOpen(false); logout(); }}>

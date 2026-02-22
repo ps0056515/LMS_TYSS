@@ -250,3 +250,11 @@
   font-size: 13px;
   color: #2563eb;
 }
+
+.document-content-view .doc-block-video-link {
+  margin: 1em 0;
+}
+
+.document-content-view .doc-block-video-link .doc-video-link {
+  margin-top: 0;
+}

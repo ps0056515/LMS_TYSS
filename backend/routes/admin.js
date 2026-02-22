@@ -55,7 +55,7 @@ function getSubmittedProjectCount(userId) {
 router.get('/eligible', (req, res) => {
   const totalLessons = getTotalLessons();
   const totalProjects = PROJECTS.length;
-  const users = db.prepare('SELECT id, email, display_name, created_at, last_login_at FROM users').all();
+  const users = db.prepare('SELECT id, email, display_name, center, created_at, last_login_at FROM users').all();
   const progressRows = db.prepare(
     'SELECT user_id, day, lesson_index, quiz_score, completed_at FROM progress'
   ).all();
@@ -98,6 +98,7 @@ router.get('/eligible', (req, res) => {
       id: u.id,
       name: u.display_name,
       email: u.email,
+      center: u.center,
       completionPct,
       placementScore,
       avgQuizScore: avgQuiz,
@@ -113,7 +114,7 @@ router.get('/eligible', (req, res) => {
   res.json({ success: true, eligible: results, totalLessons, totalProjects });
 });
 
-/** GET /api/admin/analytics - KPIs and analytics */
+/** GET /api/admin/analytics - KPIs, charts, activity, practice, AI interview */
 router.get('/analytics', (req, res) => {
   const totalLessons = getTotalLessons();
   const users = db.prepare('SELECT id, created_at FROM users').all();
@@ -168,6 +169,72 @@ router.get('/analytics', (req, res) => {
     return totalLessons > 0 && c >= totalLessons;
   }).length;
 
+  // Activity by day (last 14 days)
+  const activityByDay = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const dayStr = d.toISOString().slice(0, 10);
+    const count = progressRows.filter((r) => r.completed_at && r.completed_at.slice(0, 10) === dayStr).length;
+    activityByDay.push({ date: dayStr, label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), completions: count });
+  }
+
+  // Practice attempts
+  let practiceAttempts = [];
+  let practiceTotal = 0;
+  let practiceSumScore = 0;
+  try {
+    practiceAttempts = db.prepare(
+      'SELECT track, COUNT(*) as count, AVG(score_pct) as avg_pct FROM practice_attempts GROUP BY track'
+    ).all();
+    const allAttempts = db.prepare('SELECT score_pct FROM practice_attempts').all();
+    practiceTotal = allAttempts.length;
+    practiceSumScore = allAttempts.reduce((s, r) => s + (r.score_pct || 0), 0);
+  } catch (e) {
+    if (!e.message?.includes('no such table')) throw e;
+  }
+
+  // AI interview ratings
+  let interviewTotal = 0;
+  let interviewSumScore = 0;
+  let interviewByRole = [];
+  let interviewByMode = [];
+  try {
+    const interviewRows = db.prepare(
+      'SELECT role_id, mode, score, max_score FROM ai_interview_ratings'
+    ).all();
+    interviewTotal = interviewRows.length;
+    interviewSumScore = interviewRows.reduce((s, r) => s + (r.score || 0), 0);
+    const byRole = {};
+    const byMode = {};
+    interviewRows.forEach((r) => {
+      byRole[r.role_id] = (byRole[r.role_id] || { count: 0, sum: 0 });
+      byRole[r.role_id].count++;
+      byRole[r.role_id].sum += r.score || 0;
+      const m = r.mode || 'technical';
+      byMode[m] = (byMode[m] || { count: 0, sum: 0 });
+      byMode[m].count++;
+      byMode[m].sum += r.score || 0;
+    });
+    interviewByRole = Object.entries(byRole).map(([role, v]) => ({
+      role,
+      count: v.count,
+      avgScore: v.count ? Math.round((v.sum / v.count) * 10) / 10 : 0
+    })).sort((a, b) => b.count - a.count);
+    interviewByMode = Object.entries(byMode).map(([mode, v]) => ({
+      mode,
+      count: v.count,
+      avgScore: v.count ? Math.round((v.sum / v.count) * 10) / 10 : 0
+    })).sort((a, b) => b.count - a.count);
+  } catch (e) {
+    if (!e.message?.includes('no such table')) throw e;
+  }
+
+  const projectSubmissions = db.prepare(
+    "SELECT COUNT(*) as c FROM project_submissions WHERE status = 'submitted'"
+  ).get();
+  const projectsSubmitted = projectSubmissions?.c ?? 0;
+
   res.json({
     success: true,
     kpis: {
@@ -175,16 +242,25 @@ router.get('/analytics', (req, res) => {
       activeLearners,
       eligibleCount,
       avgPlacementScore: avgPlacement,
-      curriculumCompleted
+      curriculumCompleted,
+      practiceAttempts: practiceTotal,
+      practiceAvgScore: practiceTotal ? Math.round((practiceSumScore / practiceTotal) * 10) / 10 : null,
+      interviewRatings: interviewTotal,
+      interviewAvgScore: interviewTotal ? Math.round((interviewSumScore / interviewTotal) * 10) / 10 : null,
+      projectsSubmitted
     },
-    placementDistribution: placementBuckets
+    placementDistribution: placementBuckets,
+    activityByDay,
+    practiceByTrack: practiceAttempts,
+    interviewByRole,
+    interviewByMode
   });
 });
 
 /** GET /api/admin/learners - All learners with summary */
 router.get('/learners', (req, res) => {
   const totalLessons = getTotalLessons();
-  const users = db.prepare('SELECT id, email, display_name, created_at FROM users WHERE is_admin = 0 OR is_admin IS NULL').all();
+  const users = db.prepare('SELECT id, email, display_name, center, created_at FROM users WHERE is_admin = 0 OR is_admin IS NULL').all();
   const progressRows = db.prepare('SELECT user_id, day, lesson_index, quiz_score, completed_at FROM progress').all();
   const assessmentRows = db.prepare('SELECT user_id, assessment_score, recommended_start_day FROM assessments ORDER BY id DESC').all();
 
@@ -222,6 +298,7 @@ router.get('/learners', (req, res) => {
       id: u.id,
       name: u.display_name,
       email: u.email,
+      center: u.center,
       createdAt: u.created_at,
       completionPct,
       placementScore,
@@ -309,6 +386,73 @@ router.get('/feedback-summary', (req, res) => {
       FROM lesson_events GROUP BY day, lesson_index, event_type
     `).all();
     res.json({ success: true, ratings, events });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/** GET /api/admin/interview-stats - AI interview ratings & usage for admin tracking */
+router.get('/interview-stats', (req, res) => {
+  try {
+    let ratings = [];
+    try {
+      ratings = db.prepare(`
+        SELECT r.id, r.user_id, u.display_name, u.email, r.role_id, r.mode, r.experience_level,
+               r.score, r.max_score, r.summary, r.created_at
+        FROM ai_interview_ratings r
+        JOIN users u ON u.id = r.user_id
+        ORDER BY r.created_at DESC
+        LIMIT 500
+      `).all();
+    } catch (e) {
+      if (!e.message?.includes('no such table')) throw e;
+    }
+
+    const byRole = {};
+    const byMode = {};
+    const byExperience = {};
+    let totalRatings = 0;
+    let sumScore = 0;
+
+    ratings.forEach((r) => {
+      totalRatings++;
+      sumScore += r.score;
+      byRole[r.role_id] = (byRole[r.role_id] || { count: 0, sum: 0 });
+      byRole[r.role_id].count++;
+      byRole[r.role_id].sum += r.score;
+      byMode[r.mode || 'technical'] = (byMode[r.mode || 'technical'] || { count: 0, sum: 0 });
+      byMode[r.mode || 'technical'].count++;
+      byMode[r.mode || 'technical'].sum += r.score;
+      byExperience[r.experience_level || 'mid'] = (byExperience[r.experience_level || 'mid'] || { count: 0, sum: 0 });
+      byExperience[r.experience_level || 'mid'].count++;
+      byExperience[r.experience_level || 'mid'].sum += r.score;
+    });
+
+    const avgByRole = Object.entries(byRole).map(([role, v]) => ({
+      role,
+      count: v.count,
+      avgScore: v.count ? Math.round((v.sum / v.count) * 10) / 10 : 0
+    }));
+    const avgByMode = Object.entries(byMode).map(([mode, v]) => ({
+      mode,
+      count: v.count,
+      avgScore: v.count ? Math.round((v.sum / v.count) * 10) / 10 : 0
+    }));
+    const avgByExperience = Object.entries(byExperience).map(([level, v]) => ({
+      experienceLevel: level,
+      count: v.count,
+      avgScore: v.count ? Math.round((v.sum / v.count) * 10) / 10 : 0
+    }));
+
+    res.json({
+      success: true,
+      totalRatings,
+      overallAvgScore: totalRatings ? Math.round((sumScore / totalRatings) * 10) / 10 : 0,
+      byRole: avgByRole,
+      byMode: avgByMode,
+      byExperience: avgByExperience,
+      recentRatings: ratings.slice(0, 50)
+    });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -410,7 +554,7 @@ router.get('/learners/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
   if (isNaN(userId)) return res.status(400).json({ success: false, error: 'Invalid user id' });
 
-  const user = db.prepare('SELECT id, email, display_name, created_at, last_login_at FROM users WHERE id = ?').get(userId);
+  const user = db.prepare('SELECT id, email, display_name, center, created_at, last_login_at FROM users WHERE id = ?').get(userId);
   if (!user) return res.status(404).json({ success: false, error: 'User not found' });
 
   const progressRows = db.prepare(
@@ -436,6 +580,7 @@ router.get('/learners/:id', (req, res) => {
       id: user.id,
       email: user.email,
       displayName: user.display_name,
+      center: user.center,
       createdAt: user.created_at,
       lastLoginAt: user.last_login_at,
       completionPct,

@@ -58,3 +58,223 @@
   font-size: 0.9rem;
   color: var(--text-muted, #64748b);
 }
+
+.employer-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.employer-main {
+  max-width: 1000px;
+}
+
+.employer-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.employer-tab {
+  padding: 0.5rem 1rem;
+  background: var(--surface, #1e293b);
+  border: 1px solid var(--border, #334155);
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.employer-tab:hover {
+  border-color: var(--accent, #0d9488);
+}
+
+.employer-tab.active {
+  background: var(--accent, #0d9488);
+  border-color: var(--accent);
+  color: white;
+}
+
+.employer-section {
+  background: var(--surface, #1e293b);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--border, #334155);
+}
+
+.employer-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.employer-section h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.employer-hint {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.employer-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.employer-filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.employer-filters select {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border, #334155);
+  background: var(--bg, #0f172a);
+  color: inherit;
+}
+
+.employer-export-btn,
+.employer-request-btn,
+.employer-submit-btn {
+  padding: 0.5rem 1rem;
+  background: var(--accent, #0d9488);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.employer-export-btn:hover:not(:disabled),
+.employer-request-btn:hover:not(:disabled),
+.employer-submit-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.employer-export-btn:disabled,
+.employer-request-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.employer-talent-table-wrap {
+  overflow-x: auto;
+}
+
+.employer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.employer-table th,
+.employer-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #334155);
+}
+
+.employer-table th {
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+}
+
+.employer-empty {
+  color: var(--text-muted, #94a3b8);
+  font-style: italic;
+}
+
+.employer-error {
+  padding: 1rem;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  color: #fca5a5;
+}
+
+.employer-post-form .employer-field {
+  margin-bottom: 1rem;
+}
+
+.employer-post-form label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.employer-post-form input,
+.employer-post-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--border, #334155);
+  border-radius: 6px;
+  background: var(--bg, #0f172a);
+  color: inherit;
+}
+
+.employer-submit-btn {
+  margin-top: 0.5rem;
+}
+
+.employer-jobs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.employer-job-item {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border, #334155);
+}
+
+.employer-job-item:last-child {
+  border-bottom: none;
+}
+
+.employer-job-item p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.employer-job-status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+  background: var(--bg, #0f172a);
+  border-radius: 4px;
+  color: var(--text-muted, #94a3b8);
+}
+
+.employer-status {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.employer-status-pending {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.employer-status-approved {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.employer-status-declined {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}

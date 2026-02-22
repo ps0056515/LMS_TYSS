@@ -101,6 +101,13 @@ export async function getJobAlignment() {
   return data;
 }
 
+export async function getInterviewStats() {
+  const res = await fetch(`${API}/admin/interview-stats`, { headers: headers() });
+  const data = await parseJsonResponse(res, 'getInterviewStats');
+  if (!res.ok) throw new Error(data.error || 'Failed to fetch AI interview stats');
+  return data;
+}
+
 export async function getSchedule() {
   const res = await fetch(`${API}/admin/schedule`, { headers: headers() });
   const data = await parseJsonResponse(res, 'getSchedule');
@@ -116,6 +123,5 @@ export async function updateSchedule(date, lessons) {
   });
   const data = await parseJsonResponse(res, 'updateSchedule');
   if (!res.ok) throw new Error(data.error || 'Failed to update schedule');
-  return data;
   return data;
 }

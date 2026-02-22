@@ -75,4 +75,13 @@ export const INTERVIEW_ROLES = [
     duration: '~20 min',
     color: '#14b8a6',
   },
+  {
+    id: 'behavioral',
+    label: 'Behavioral / STAR',
+    icon: '💬',
+    description: 'Soft skills, conflict, leadership, STAR format',
+    focus: 'Conflict resolution, failure, initiative, teamwork',
+    duration: '~15 min',
+    color: '#a855f7',
+  },
 ];

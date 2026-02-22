@@ -53,6 +53,30 @@
   border-top: 1px solid #e5e7eb;
 }
 
+.lesson-hero-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lesson-hero-title-row h1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-duration-badge {
+  flex-shrink: 0;
+  padding: 0.4rem 0.75rem;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  color: #1d4ed8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
 .lesson-hero h1 {
   font-size: 1.75rem;
   color: #1f2937;

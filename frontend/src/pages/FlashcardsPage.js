@@ -3,7 +3,8 @@
  */
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Footer from '../components/Footer';
+import PageLayout from '../components/PageLayout';
+import PageHero from '../components/PageHero';
 import { getFlashcardTracks, getFlashcards } from '../services/flashcardsService';
 import './FlashcardsPage.css';
 
@@ -34,11 +35,11 @@ function FlashcardsPage() {
   if (trackId && cards.length > 0) {
     const card = cards[index];
     return (
-      <div className="flashcards-page">
-        <div className="flashcards-sheet-header">
-          <Link to="/flashcards" className="flashcards-back">← All decks</Link>
-        </div>
-        <main className="flashcards-session">
+      <PageLayout
+        breadcrumb={<Link to="/flashcards" className="flashcards-back">← All decks</Link>}
+        maxWidth="narrow"
+      >
+        <div className="flashcards-session">
           <span className="flashcards-progress">{index + 1} / {cards.length}</span>
           <div
             className={`flashcard ${flipped ? 'flipped' : ''}`}
@@ -68,47 +69,68 @@ function FlashcardsPage() {
               Next →
             </button>
           </div>
-        </main>
-        <Footer />
-      </div>
+        </div>
+      </PageLayout>
     );
   }
 
   if (trackId && cards.length === 0) {
     return (
-      <div className="flashcards-page">
-        <div className="flashcards-sheet-header">
-          <Link to="/flashcards" className="flashcards-back">← All decks</Link>
-        </div>
-        <main className="flashcards-empty">
+      <PageLayout
+        breadcrumb={<Link to="/flashcards" className="flashcards-back">← All decks</Link>}
+        maxWidth="narrow"
+      >
+        <div className="flashcards-empty">
           <p>No flashcards for this track.</p>
           <Link to="/flashcards">Back to decks</Link>
-        </main>
-        <Footer />
-      </div>
+        </div>
+      </PageLayout>
     );
   }
 
+  const totalCards = tracks.reduce((s, t) => s + (t.count || 0), 0);
+  const sidebar = (
+    <>
+      <div className="sidebar-block">
+        <h3>Quick links</h3>
+        <ul>
+          <li><Link to="/practice">Practice Exams</Link></li>
+          <li><Link to="/coding">Coding Problems</Link></li>
+          <li><Link to="/app/hub">Learning Hub</Link></li>
+        </ul>
+      </div>
+    </>
+  );
+
   return (
-    <div className="flashcards-page">
-      <main className="flashcards-list">
-        <h1>Flashcards</h1>
-        <p className="flashcards-desc">Key points from the curriculum. Click a deck to study.</p>
-        <div className="flashcards-decks">
-          {tracks.map((t) => (
+    <PageLayout maxWidth="wide" withSidebar sidebar={sidebar}>
+        <PageHero
+          icon="📖"
+          title="Flashcards"
+          description="Key points from the curriculum. Flip to reveal—great for spaced repetition and exam prep."
+          stats={[
+            { label: 'Decks', value: tracks.length },
+            { label: 'Cards', value: totalCards }
+          ]}
+        />
+        <div className="flashcards-decks flashcards-decks-enhanced">
+          {tracks.map((t, i) => (
             <Link
               key={t.track}
               to={`/flashcards/${encodeURIComponent(t.track)}`}
-              className="flashcard-deck"
+              className="flashcard-deck flashcard-deck-enhanced"
+              style={{ '--card-accent': `hsl(${(i * 67 + 180) % 360}, 55%, 42%)` }}
             >
-              <h3>{t.track}</h3>
-              <span>{t.count} cards</span>
+              <div className="flashcard-deck-thumb" />
+              <div className="flashcard-deck-body">
+                <h3>{t.track}</h3>
+                <span className="flashcard-deck-meta">{t.count} cards</span>
+                <span className="flashcard-deck-cta">Study →</span>
+              </div>
             </Link>
           ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+    </PageLayout>
   );
 }
 

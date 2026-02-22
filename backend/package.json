@@ -15,7 +15,11 @@
     "validate-curriculum": "node scripts/validate-curriculum.js",
     "check-resource-links": "node scripts/check-resource-links.js",
     "fill-missing-fields": "node scripts/fill-missing-fields.js",
-    "enrich-content": "node scripts/enrich-lesson-content.js"
+    "enrich-content": "node scripts/enrich-lesson-content.js",
+    "seed-students": "node scripts/seed-students.js",
+    "seed-employer": "node scripts/seed-employer-data.js",
+    "load-test-students": "node scripts/load-test-students.js",
+    "load-test:server": "node scripts/run-load-test-server.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.20.0",

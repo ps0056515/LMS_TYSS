@@ -15,8 +15,9 @@ const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecogni
 export default function InterviewSessionPage() {
   const { roleId } = useParams();
   const [searchParams] = useSearchParams();
-  const experienceLevel = searchParams.get('experience') || 'mid';
   const role = INTERVIEW_ROLES.find((r) => r.id === roleId);
+  const experienceLevel = searchParams.get('experience') || 'mid';
+  const interviewMode = searchParams.get('mode') || (role?.id === 'behavioral' ? 'behavioral' : 'technical');
   const expLabel = INTERVIEW_EXPERIENCE_LEVELS.find((e) => e.id === experienceLevel)?.label;
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -89,7 +90,7 @@ export default function InterviewSessionPage() {
         role: m.role,
         content: m.content,
       }));
-      const { response } = await interviewService.sendInterviewMessage(roleId, trimmed, history, experienceLevel);
+      const { response } = await interviewService.sendInterviewMessage(roleId, trimmed, history, experienceLevel, interviewMode);
       setMessages((prev) => [...prev, { role: 'assistant', content: response }]);
       speak(response);
     } catch (err) {
@@ -149,7 +150,7 @@ export default function InterviewSessionPage() {
     speechService.stop();
     try {
       const transcript = messages.map((m) => ({ role: m.role, content: m.content }));
-      const { rating: r } = await interviewService.getInterviewRating(roleId, transcript, experienceLevel);
+      const { rating: r } = await interviewService.getInterviewRating(roleId, transcript, experienceLevel, interviewMode);
       setRating(r);
     } catch (err) {
       console.error('Rating error:', err);
@@ -157,7 +158,7 @@ export default function InterviewSessionPage() {
     } finally {
       setRatingLoading(false);
     }
-  }, [messages, roleId, ratingLoading]);
+  }, [messages, roleId, experienceLevel, interviewMode, ratingLoading]);
 
   if (!role) {
     return (

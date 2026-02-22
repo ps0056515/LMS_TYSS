@@ -48,7 +48,7 @@ export default function EngagementLessonView({
 
   const hasVideo = !!lessonData?.videoUrl;
   const hasScenario = !!lessonData?.scenario;
-  const blocks = lessonToContentBlocks(lessonData, { hideScenario: hasScenario });
+  const blocks = lessonToContentBlocks(lessonData, { hideScenario: hasScenario, dayData });
   const sections = extractSections(blocks);
   const readMins = estimateReadingMinutes(blocks);
 
@@ -152,6 +152,7 @@ export default function EngagementLessonView({
             onCheckpoint={toggleCheckpoint}
             checkedSections={checkedSections}
             hideScenario={hasScenario}
+            dayData={dayData}
           />
         </div>
       </div>

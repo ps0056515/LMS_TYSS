@@ -52,3 +52,16 @@ export async function getBookmarks() {
   const { data } = await axios.get(`${API}/progress/bookmarks`, { headers: headers() });
   return data.bookmarks || [];
 }
+
+export async function saveLastVisited(skillPath, day, lessonIndex) {
+  await axios.post(
+    `${API}/progress/last-visited`,
+    { skillPath, day, lessonIndex },
+    { headers: headers() }
+  );
+}
+
+export async function getLastVisited() {
+  const { data } = await axios.get(`${API}/progress/last-visited`, { headers: headers() });
+  return data.lastVisited || null;
+}

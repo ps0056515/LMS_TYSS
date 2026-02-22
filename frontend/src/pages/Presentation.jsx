@@ -10,20 +10,23 @@ const SLIDES = [
     type: 'title',
     title: 'SkillForge',
     subtitle: 'Enterprise Learning & Upskilling Platform',
-    tagline: 'Scalable training across all centers'
+    tagline: 'Students · Employers · Trainers · Scalable across centers'
   },
   {
     id: 'value',
     type: 'value',
     title: 'What It Delivers',
     items: [
-      { icon: '📚', text: 'Structured curricula across 8 technology tracks (Module-based progress)' },
-      { icon: '🎬', text: 'In-platform courses — Scrimba-style catalog, all content hosted here' },
-      { icon: '🎤', text: 'AI Mock Interviews — role + experience selection, voice, camera, transcript, AI rating' },
-      { icon: '✅', text: 'Curriculum Quality Assurance — review, edit, approve before rollout' },
-      { icon: '🎯', text: 'Guided projects, quizzes, hands-on exercises, practice, flashcards' },
-      { icon: '🤖', text: 'AI-powered learning assistant and tutoring' },
-      { icon: '📊', text: 'Progress tracking, streaks, and analytics' }
+      { icon: '📚', text: 'Structured curricula: Java, Python, Frontend, DSA, AWS, DevOps, Cybersecurity, AI' },
+      { icon: '🗺️', text: 'Career Paths mapped to job roles (Full Stack Dev, Cloud Architect, AI/ML, etc.)' },
+      { icon: '🎬', text: 'Browse by topic — in-platform catalog, all content hosted here' },
+      { icon: '🎤', text: 'AI Mock Interviews — role, experience level, voice, webcam, transcript, AI rating' },
+      { icon: '✍️', text: 'Practice exams, coding problems (LeetCode-style), system design, flashcards, cheat sheets' },
+      { icon: '🖥️', text: 'Hands-on labs — Java, Python, SQL, JavaScript in-browser, no setup' },
+      { icon: '💬', text: 'Help Bot — RAG from internal content only, guides students/employers/trainers' },
+      { icon: '🏢', text: 'Employer Dashboard — post jobs, browse talent, contact requests' },
+      { icon: '✅', text: 'Content QA — review, edit, approve workflow; multi-center rollout' },
+      { icon: '📊', text: 'Progress, streaks, readiness score, analytics' }
     ]
   },
   {
@@ -39,14 +42,39 @@ const SLIDES = [
   {
     id: 'interviews',
     type: 'feature',
-    title: 'AI Mock Interviews',
-    subtitle: 'Practice like a real interview',
+    title: 'AI Mock Interviews & Help Bot',
+    subtitle: 'Practice + platform assistance',
     items: [
       { icon: '📋', label: 'Role selection', desc: 'Backend, Frontend, Full Stack, Data, Cloud, Security, DSA, AI/ML' },
-      { icon: '📈', label: 'Experience level', desc: 'Fresher → Junior → Mid → Senior — shapes question type & expectations' },
-      { icon: '🔊', label: 'Voice & camera', desc: 'AI speaks questions (TTS), you respond by voice (STT) or typing, webcam on' },
-      { icon: '📝', label: 'Live transcript', desc: 'Full conversation captured for review' },
-      { icon: '⭐', label: 'AI rating', desc: 'Score, strengths, improvements based on Q&A — tailored to experience level' }
+      { icon: '📈', label: 'Experience level', desc: 'Fresher → Junior → Mid → Senior' },
+      { icon: '🔊', label: 'Voice & camera', desc: 'TTS questions, voice/typing response, webcam, live transcript' },
+      { icon: '⭐', label: 'AI rating', desc: 'Score, strengths, improvements tailored to level' },
+      { icon: '💬', label: 'Help Bot', desc: 'RAG from curriculum, paths, employer/trainer docs—no external search' }
+    ]
+  },
+  {
+    id: 'practice',
+    type: 'feature',
+    title: 'Practice & Tools',
+    subtitle: 'Full interview-prep toolkit',
+    items: [
+      { icon: '📝', label: 'Practice exams', desc: 'Review or timed mode, per-track, explanations' },
+      { icon: '🧩', label: 'Coding problems', desc: 'LeetCode-style, arrays, trees, graphs—run in-browser' },
+      { icon: '🏗️', label: 'System design', desc: 'URL shortener, rate limiter, chat—requirements & scale' },
+      { icon: '🃏', label: 'Flashcards', desc: 'Spaced repetition from curriculum' },
+      { icon: '💬', label: 'Behavioral / STAR', desc: 'Conflict, failure, leadership + AI mock' }
+    ]
+  },
+  {
+    id: 'employer',
+    type: 'feature',
+    title: 'Employer & Opportunities',
+    subtitle: 'Connect talent with jobs',
+    items: [
+      { icon: '💼', label: 'Post jobs', desc: 'Employers post opportunities to the platform' },
+      { icon: '👥', label: 'Browse talent', desc: 'Filter by center, skills; view open-to-opportunities learners' },
+      { icon: '✉️', label: 'Contact requests', desc: 'Request contact; learners accept/decline' },
+      { icon: '📋', label: 'Learner profile', desc: '"Open to opportunities" toggle in profile' }
     ]
   },
   {
@@ -56,7 +84,9 @@ const SLIDES = [
     items: [
       { label: 'Multi-Center Ready', desc: 'Approve curriculum once, deploy to all centers' },
       { label: 'Content Review Workflow', desc: 'Draft → Review → Approved pipeline' },
-      { label: 'Executive Sign-Off', desc: 'Approve for All Centers — one-click rollout' }
+      { label: 'Executive Sign-Off', desc: 'Approve for All Centers — one-click rollout' },
+      { label: 'Trainer Portal', desc: 'Create, edit, manage lessons; content ownership' },
+      { label: 'Unified Hub', desc: 'Goal chips, resume, pinned tracks, explore, readiness, practice tools' }
     ]
   },
   {

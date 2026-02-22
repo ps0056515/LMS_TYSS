@@ -4,12 +4,6 @@
   color: var(--text);
 }
 
-.flashcards-sheet-header {
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-}
-
 .flashcards-header {
   display: flex;
   justify-content: space-between;
@@ -45,33 +39,24 @@
   padding: 3rem;
 }
 
-.flashcards-list {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-}
-
-.flashcards-list h1 {
-  font-size: 1.75rem;
-  margin: 0 0 0.5rem;
-}
-
-.flashcards-desc {
-  color: var(--text-secondary);
-  margin: 0 0 2rem;
-}
-
+/* List view layout handled by PageLayout */
 .flashcards-decks {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--section-gap, 1rem);
+}
+
+.flashcards-decks-enhanced {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
 }
 
 .flashcard-deck {
-  padding: 1.25rem;
+  padding: var(--card-padding);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   text-decoration: none;
   color: inherit;
   transition: all var(--transition-fast);
@@ -80,6 +65,50 @@
 .flashcard-deck:hover {
   border-color: var(--accent);
   box-shadow: var(--shadow-md);
+}
+
+.flashcard-deck-enhanced {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.flashcard-deck-enhanced:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.flashcard-deck-thumb {
+  height: var(--card-thumb-height);
+  background: linear-gradient(135deg, var(--card-accent, var(--primary)) 0%, color-mix(in srgb, var(--card-accent, var(--primary)) 75%, black) 100%);
+  opacity: 0.88;
+}
+
+.flashcard-deck-body {
+  padding: var(--card-padding);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.flashcard-deck-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.flashcard-deck-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.flashcard-deck-cta {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .flashcard-deck h3 {
@@ -95,7 +124,6 @@
 .flashcards-session {
   max-width: 480px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -141,7 +169,7 @@
   padding: 1.5rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   box-shadow: var(--shadow-md);
 }
 

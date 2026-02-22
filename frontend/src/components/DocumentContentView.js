@@ -4,6 +4,7 @@
  * and legacy lesson fields (mapped to blocks).
  */
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Diagram from './Diagram';
 import CodeBlock from './CodeBlock';
 import MarkdownTable from './MarkdownTable';
@@ -33,9 +34,27 @@ export function lessonToContentBlocks(lessonData, options = {}) {
   const blocks = [];
   const { hideScenario } = options;
 
-  // Use contentBlocks if present (new parser output)
+  // Use contentBlocks if present (new parser output), then append video section
   if (lessonData.contentBlocks?.length) {
-    return lessonData.contentBlocks;
+    const base = [...lessonData.contentBlocks];
+    const videoUrl = lessonData.videoUrl || options.dayData?.videoUrl || options.dayData?.lessons?.[0]?.videoUrl;
+    const skillPath = options.dayData?.skillPath || options.dayData?.technology;
+    base.push({ type: 'heading', level: 3, text: '🎬 Video' });
+    if (videoUrl) {
+      base.push({
+        type: 'video',
+        url: videoUrl,
+        playlistIndex: lessonData.videoPlaylistIndex ?? options.dayData?.lessons?.[0]?.videoPlaylistIndex,
+        startSeconds: lessonData.videoStartSeconds
+      });
+    } else {
+      base.push({
+        type: 'videoLink',
+        url: skillPath ? `/app/videos?track=${encodeURIComponent(skillPath)}` : '/app/videos',
+        label: 'Browse videos for this course'
+      });
+    }
+    return base;
   }
 
   // Map legacy fields to blocks
@@ -101,6 +120,25 @@ export function lessonToContentBlocks(lessonData, options = {}) {
     });
   }
 
+  // Video section — under whiteboard, available for all courses/subtopics
+  const videoUrl = lessonData.videoUrl || options.dayData?.videoUrl || options.dayData?.lessons?.[0]?.videoUrl;
+  const skillPath = options.dayData?.skillPath || options.dayData?.technology;
+  blocks.push({ type: 'heading', level: 3, text: '🎬 Video' });
+  if (videoUrl) {
+    blocks.push({
+      type: 'video',
+      url: videoUrl,
+      playlistIndex: lessonData.videoPlaylistIndex ?? options.dayData?.lessons?.[0]?.videoPlaylistIndex,
+      startSeconds: lessonData.videoStartSeconds
+    });
+  } else {
+    blocks.push({
+      type: 'videoLink',
+      url: skillPath ? `/app/videos?track=${encodeURIComponent(skillPath)}` : '/app/videos',
+      label: 'Browse videos for this course'
+    });
+  }
+
   if (lessonData.codeExamples?.length) {
     lessonData.codeExamples.forEach((ex) => {
       if (ex.lang === 'table' || (ex.title && ex.title.toLowerCase().includes('table'))) {
@@ -135,17 +173,6 @@ export function lessonToContentBlocks(lessonData, options = {}) {
   if (lessonData.canYouExplain) {
     blocks.push({ type: 'heading', level: 3, text: '💬 Can You Explain?' });
     blocks.push({ type: 'paragraph', text: lessonData.canYouExplain });
-  }
-
-  const videoBlocks = [];
-  if (lessonData.videoUrl) {
-    videoBlocks.push({ type: 'heading', level: 3, text: '🎬 Video' });
-    videoBlocks.push({
-      type: 'video',
-      url: lessonData.videoUrl,
-      playlistIndex: lessonData.videoPlaylistIndex,
-      startSeconds: lessonData.videoStartSeconds
-    });
   }
 
   if (lessonData.recallPrompt) {
@@ -184,9 +211,6 @@ export function lessonToContentBlocks(lessonData, options = {}) {
     });
   }
 
-  if (videoBlocks.length) {
-    return [...videoBlocks, ...blocks];
-  }
   return blocks;
 }
 
@@ -386,6 +410,21 @@ function BlockRenderer({ block, index, copyToEditor, sectionId, objectiveTargetI
           </a>
         </div>
       );
+    case 'videoLink':
+      const isInternal = block.url?.startsWith('/');
+      return (
+        <div key={index} className="doc-block-video-link">
+          {isInternal ? (
+            <Link to={block.url} className="doc-video-link">
+              📹 {block.label || 'Watch video'} ↗
+            </Link>
+          ) : (
+            <a href={block.url} target="_blank" rel="noopener noreferrer" className="doc-video-link">
+              📹 {block.label || 'Watch video'} ↗
+            </a>
+          )}
+        </div>
+      );
     default:
       return null;
   }
@@ -397,9 +436,10 @@ export default function DocumentContentView({
   sections,
   onCheckpoint,
   checkedSections,
-  hideScenario
+  hideScenario,
+  dayData
 }) {
-  let blocks = lessonToContentBlocks(lessonData, { hideScenario });
+  let blocks = lessonToContentBlocks(lessonData, { hideScenario, dayData });
   const { objectivesIndex, targetBlockIndices } = getObjectiveTargetIndices(blocks);
   const blockToObjectiveId = new Map();
   targetBlockIndices.forEach((blockIdx, objIdx) => blockToObjectiveId.set(blockIdx, `objective-target-${objIdx}`));

@@ -331,6 +331,76 @@
   font-weight: 500;
 }
 
+.admin-kpis-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.admin-kpi-highlight {
+  border-color: #ec4899;
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+}
+
+.admin-kpi-highlight .admin-kpi-value {
+  color: #db2777;
+}
+
+/* Chart sections */
+.admin-chart-section {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+}
+
+.admin-chart-section h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.admin-chart-section h4 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.admin-chart {
+  min-height: 200px;
+  margin-top: 16px;
+}
+
+.admin-interview-section {
+  border-left: 4px solid #ec4899;
+}
+
+.admin-interview-stats {
+  margin-top: 16px;
+}
+
+.admin-interview-kpis {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.admin-chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .admin-chart-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-chart-half {
+  min-height: 180px;
+}
+
 /* Buttons */
 .admin-export-btn {
   padding: 10px 20px;

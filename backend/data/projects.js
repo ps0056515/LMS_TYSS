@@ -158,6 +158,47 @@ const PROJECTS = [
     tier: 2,
     requirements: ['fetch("/api/products") or mock URL', 'Handle loading and error states', 'Display product names in a list'],
     starterHints: ['fetch(url).then(r => r.json()).then(data => ...)', 'useState for products, loading, error']
+  },
+  // === Capstone Projects (Tier 3: Portfolio-ready) ===
+  {
+    id: 'cap1',
+    title: 'Task Manager: Full Stack CRUD',
+    desc: 'End-to-end app: REST API (Spring Boot or FastAPI) + database + React UI. Create, read, update, delete tasks.',
+    skillPath: 'Java Full Stack',
+    difficulty: 'intermediate',
+    tier: 3,
+    requirements: ['Backend: Task entity, JPA/Hibernate, REST CRUD endpoints', 'Frontend: Form to add/edit, list with delete', 'Database: MySQL/Postgres or H2 for dev'],
+    starterHints: ['Task: id, title, completed, dueDate', 'CORS enabled for frontend', 'Connect React fetch to your API base URL']
+  },
+  {
+    id: 'cap2',
+    title: 'Book Library API + UI',
+    desc: 'REST API for books (title, author, ISBN) with React dashboard. Search and filter. Portfolio-ready showcase.',
+    skillPath: 'Java Full Stack',
+    difficulty: 'intermediate',
+    tier: 3,
+    requirements: ['Backend: Book entity, repository, GET/POST with optional search param', 'Frontend: Table/cards, search input, add form'],
+    starterHints: ['@RequestParam(required=false) String search', 'BookRepository.findByTitleContaining(search)', 'React: filter client-side or call /api/books?search=...']
+  },
+  {
+    id: 'cap3',
+    title: 'URL Shortener (API + Redirect)',
+    desc: 'Design a mini bit.ly: POST long URL → get short code, GET short URL → redirect to original.',
+    skillPath: 'Java Full Stack',
+    difficulty: 'intermediate',
+    tier: 3,
+    requirements: ['POST /shorten: { url } → { shortCode }', 'GET /{shortCode} → 302 redirect to long URL', 'In-memory map or DB for storage'],
+    starterHints: ['Map<String, String> or UrlMapping entity', 'Short code: UUID.substring(0,6) or base62', 'Redirect: ResponseEntity.status(302).location(uri).build()']
+  },
+  {
+    id: 'cap4',
+    title: 'Todo App with FastAPI + React',
+    desc: 'Python backend + React frontend. Full CRUD for todos. Deploy-ready structure.',
+    skillPath: 'Python Full Stack',
+    difficulty: 'intermediate',
+    tier: 3,
+    requirements: ['FastAPI: Todo model, SQLite/SQLAlchemy, CRUD endpoints', 'React: list, add, toggle complete, delete', 'CORS configured'],
+    starterHints: ['from sqlalchemy.orm import Session', '@router.get("/todos"), @router.post("/todos")', 'React: fetch from http://localhost:8000']
   }
 ];
 

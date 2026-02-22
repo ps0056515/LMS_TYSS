@@ -27,21 +27,23 @@ export async function resetInterview() {
 
 /**
  * AI mock interview - send message and get AI interviewer response.
+ * mode: technical | behavioral | coding | systemdesign
  */
-export async function sendInterviewMessage(roleId, message, conversationHistory = [], experienceLevel = 'mid') {
+export async function sendInterviewMessage(roleId, message, conversationHistory = [], experienceLevel = 'mid', mode = 'technical') {
   const { data } = await axios.post(`${API}/chat/interview`, {
     roleId,
     message: message || 'start',
     conversationHistory,
     experienceLevel,
+    mode,
   }, { headers: headers() });
   return data;
 }
 
-export async function getInterviewRating(roleId, transcript, experienceLevel = 'mid') {
+export async function getInterviewRating(roleId, transcript, experienceLevel = 'mid', mode = 'technical') {
   const { data } = await axios.post(
     `${API}/chat/interview/rate`,
-    { roleId, transcript, experienceLevel },
+    { roleId, transcript, experienceLevel, mode },
     { headers: headers() }
   );
   return data;

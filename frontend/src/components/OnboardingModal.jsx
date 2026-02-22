@@ -1,10 +1,16 @@
 /**
  * First-time onboarding modal for new users.
  * Explains the Hub, learning flow, and key actions.
+ * Funnels to recommended track based on interests.
  */
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ROLE_TRACKS } from '../data/roleTracks';
 import './OnboardingModal.css';
+
+function encodeTrackId(name) {
+  return encodeURIComponent(name || '');
+}
 
 const STORAGE_KEY = 'skillforge_onboarding_seen';
 const INTERESTS_KEY = 'skillforge_interests';
@@ -64,16 +70,24 @@ const STEPS = [
   },
   {
     title: 'You\'re all set',
-    body: 'Choose a track below to start. Need help? Check the Help link in the footer or reach out to support.',
+    body: 'Choose a track below to start, or start with our recommended path based on your interests.',
     icon: '✨',
+    startTrack: true,
   },
 ];
 
 export default function OnboardingModal({ onClose }) {
   const [step, setStep] = useState(0);
   const [interests, setInterests] = useState(getSavedInterests);
+  const navigate = useNavigate();
   const current = STEPS[step];
   const isLast = step === STEPS.length - 1;
+
+  const recommendedTrack = useMemo(() => {
+    if (!interests?.length) return ROLE_TRACKS[0]?.tracks?.[0] || 'Java Full Stack';
+    const role = ROLE_TRACKS.find((r) => interests.includes(r.id));
+    return role?.tracks?.[0] || ROLE_TRACKS[0]?.tracks?.[0] || 'Java Full Stack';
+  }, [interests]);
 
   const toggleInterest = (id) => {
     setInterests((prev) =>
@@ -93,6 +107,12 @@ export default function OnboardingModal({ onClose }) {
     } else {
       setStep((s) => s + 1);
     }
+  };
+
+  const handleStartTrack = () => {
+    markOnboardingSeen();
+    onClose?.();
+    navigate(`/app/learn/${encodeTrackId(recommendedTrack)}`);
   };
 
   const handleSkip = () => {
@@ -142,9 +162,16 @@ export default function OnboardingModal({ onClose }) {
               />
             ))}
           </div>
-          <button type="button" className="onboarding-next" onClick={handleNext}>
-            {isLast ? "Let's go" : 'Next'}
-          </button>
+          <div className="onboarding-footer-actions">
+            {current.startTrack && recommendedTrack && (
+              <button type="button" className="onboarding-start-track" onClick={handleStartTrack}>
+                Start with {recommendedTrack} →
+              </button>
+            )}
+            <button type="button" className="onboarding-next" onClick={handleNext}>
+              {isLast ? (current.startTrack ? 'Browse all tracks' : "Let's go") : 'Next'}
+            </button>
+          </div>
         </div>
       </div>
     </div>

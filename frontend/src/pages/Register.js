@@ -1,16 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getCenters } from '../services/authService';
 import './Auth.css';
 
 function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [center, setCenter] = useState('');
+  const [centers, setCenters] = useState([]);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const { user, register } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    getCenters().then(setCenters);
+  }, []);
 
   useEffect(() => {
     if (user) navigate('/app', { replace: true });
@@ -21,7 +28,7 @@ function Register() {
     setError('');
     setSubmitting(true);
     try {
-      await register(email, password, displayName);
+      await register(email, password, displayName, center || undefined);
       navigate('/app', { replace: true });
     } catch (err) {
       setError(err.message || 'Registration failed');
@@ -63,6 +70,19 @@ function Register() {
             autoComplete="new-password"
             className="auth-input"
           />
+          {centers.length > 0 && (
+            <select
+              value={center}
+              onChange={(e) => setCenter(e.target.value)}
+              className="auth-input"
+              style={{ appearance: 'menulist', cursor: 'pointer' }}
+            >
+              <option value="">Training center (optional)</option>
+              {centers.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          )}
           {error && <p className="auth-error">{error}</p>}
           <button type="submit" disabled={submitting} className="auth-btn">
             {submitting ? 'Creating account…' : 'Register'}

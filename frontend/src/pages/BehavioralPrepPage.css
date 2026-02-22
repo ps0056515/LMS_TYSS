@@ -1,0 +1,127 @@
+.behavioral-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.behavioral-main {
+  max-width: var(--content-medium);
+  margin: 0 auto;
+  padding: var(--page-padding-y) var(--page-padding-x) var(--page-padding-bottom);
+}
+
+.behavioral-main h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.behavioral-intro {
+  color: var(--text-muted);
+  margin: 0 0 2rem;
+}
+
+.behavioral-intro a {
+  color: var(--accent);
+}
+
+.behavioral-star {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border);
+}
+
+.behavioral-star h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.behavioral-star-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.behavioral-star-card {
+  padding: 1rem;
+  background: var(--primary-light);
+  border-radius: 8px;
+}
+
+.behavioral-star-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.behavioral-star-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.behavioral-questions h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.behavioral-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.behavioral-question-card {
+  padding: var(--card-padding);
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border);
+}
+
+.behavioral-cat {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.behavioral-q-text {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+
+.behavioral-hints {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.behavioral-cta {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.behavioral-cta-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.behavioral-cta-btn:hover {
+  opacity: 0.9;
+}
+
+.behavioral-loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}

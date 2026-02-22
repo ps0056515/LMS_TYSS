@@ -3,7 +3,7 @@ const router = express.Router();
 const { codeExecLimiter } = require('../middleware/rateLimit');
 const { exec } = require('child_process');
 
-router.use(codeExecLimiter);
+// Apply limiter only to execute routes, not to other /api requests that may reach this router
 const { promisify } = require('util');
 const fs = require('fs').promises;
 const path = require('path');
@@ -32,7 +32,7 @@ function truncate(str) {
 /**
  * POST /api/execute/java - Execute Java code
  */
-router.post('/execute/java', async (req, res) => {
+router.post('/execute/java', codeExecLimiter, async (req, res) => {
   const sessionId = `java-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
   const sessionDir = path.join(TEMP_DIR, sessionId);
 
@@ -104,7 +104,7 @@ router.post('/execute/java', async (req, res) => {
 /**
  * POST /api/execute/sql - Execute SQL against in-memory SQLite (sql.js)
  */
-router.post('/execute/sql', async (req, res) => {
+router.post('/execute/sql', codeExecLimiter, async (req, res) => {
   const start = Date.now();
 
   try {
@@ -175,7 +175,7 @@ router.post('/execute/sql', async (req, res) => {
 /**
  * POST /api/execute/javascript - Execute JavaScript in VM sandbox
  */
-router.post('/execute/javascript', async (req, res) => {
+router.post('/execute/javascript', codeExecLimiter, async (req, res) => {
   const start = Date.now();
 
   try {
@@ -252,7 +252,7 @@ router.post('/execute/javascript', async (req, res) => {
 /**
  * POST /api/execute/python - Execute Python code
  */
-router.post('/execute/python', async (req, res) => {
+router.post('/execute/python', codeExecLimiter, async (req, res) => {
   const sessionId = `py-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
   const sessionDir = path.join(TEMP_DIR, sessionId);
   const start = Date.now();
@@ -303,7 +303,7 @@ router.post('/execute/python', async (req, res) => {
 /**
  * POST /api/execute/grade - Run code and compare to test cases
  */
-router.post('/execute/grade', async (req, res) => {
+router.post('/execute/grade', codeExecLimiter, async (req, res) => {
   const { code, language = 'java', testCases = [] } = req.body;
   if (!code || !Array.isArray(testCases) || testCases.length === 0) {
     return res.status(400).json({ success: false, passed: false, passedCount: 0, totalCount: 0, results: [] });

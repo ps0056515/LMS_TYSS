@@ -9,6 +9,7 @@ const AppToolsContext = createContext(null);
 export function AppToolsProvider({ children }) {
   const [showNotes, setShowNotes] = useState(false);
   const [showGlobalSearch, setShowGlobalSearch] = useState(false);
+  const [showHelpBot, setShowHelpBot] = useState(false);
   const [showInterview, setShowInterview] = useState(false);
   const [showProjects, setShowProjects] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
@@ -21,6 +22,7 @@ export function AppToolsProvider({ children }) {
 
   const openNotes = useCallback(() => setShowNotes(true), []);
   const openGlobalSearch = useCallback(() => setShowGlobalSearch(true), []);
+  const openHelpBot = useCallback(() => setShowHelpBot(true), []);
   const openInterview = useCallback(() => setShowInterview(true), []);
   const openProjects = useCallback(() => setShowProjects(true), []);
   const openLeaderboard = useCallback(() => setShowLeaderboard(true), []);
@@ -30,6 +32,7 @@ export function AppToolsProvider({ children }) {
   const value = {
     showNotes, setShowNotes, openNotes,
     showGlobalSearch, setShowGlobalSearch, openGlobalSearch,
+    showHelpBot, setShowHelpBot, openHelpBot,
     showInterview, setShowInterview, openInterview,
     showProjects, setShowProjects, openProjects,
     showLeaderboard, setShowLeaderboard, openLeaderboard,

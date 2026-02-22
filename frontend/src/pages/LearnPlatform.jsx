@@ -100,6 +100,9 @@ export default function LearnPlatform() {
           if (hasDay) {
             setCurrentDay(initDay);
             setCurrentLesson(initLesson);
+            if (trackName) {
+              progressService.saveLastVisited(trackName, initDay, initLesson).catch(() => {});
+            }
           } else {
             setCurrentDay(curriculum[0].day);
             setCurrentLesson(0);
@@ -128,7 +131,10 @@ export default function LearnPlatform() {
   const navigateToLesson = useCallback((day, lesson) => {
     setCurrentDay(day);
     setCurrentLesson(lesson);
-  }, []);
+    if (trackName) {
+      progressService.saveLastVisited(trackName, day, lesson).catch(() => {});
+    }
+  }, [trackName]);
 
   useEffect(() => {
     if (tools) {

@@ -1,0 +1,12 @@
+{
+  "_comment": "Training centers. Edit to add/change centers. Used for registration and profile.",
+  "centers": [
+    "Bangalore Center",
+    "Chennai Center",
+    "Delhi Center",
+    "Hyderabad Center",
+    "Mumbai Center",
+    "Pune Center",
+    "Other"
+  ]
+}

@@ -3,6 +3,8 @@
  */
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import PageLayout from '../components/PageLayout';
+import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { getPracticeSets, getPracticeQuestions, saveAttempt, getAttemptHistory } from '../services/practiceService';
@@ -309,21 +311,54 @@ function PracticePage() {
     );
   }
 
-  return (
-    <div className="practice-page">
-      <main className="practice-list">
-        <h1>Practice Exams</h1>
-        <p className="practice-desc">Review or Timed mode. Pick a track to start.</p>
+  const totalQuestions = sets.reduce((s, x) => s + (x.count || 0), 0);
+  const sidebar = (
+    <>
+      <div className="sidebar-block">
+        <h3>Quick links</h3>
+        <ul>
+          <li><Link to="/coding">Coding Problems</Link></li>
+          <li><Link to="/system-design">System Design</Link></li>
+          <li><Link to="/behavioral">Behavioral Prep</Link></li>
+          <li><Link to="/flashcards">Flashcards</Link></li>
+        </ul>
+      </div>
+      <div className="sidebar-block">
+        <h3>Tips</h3>
+        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+          Use <strong>Review</strong> to see answers as you go. Use <strong>Timed (10 min)</strong> to simulate the real exam.
+        </p>
+      </div>
+    </>
+  );
 
-        <div className="practice-sets">
-          {sets.map((s) => (
-            <div key={s.track} className="practice-set-row">
-              <Link to={`/practice/${encodeURIComponent(s.track)}`} className="practice-set-card">
+  return (
+    <PageLayout maxWidth="wide" withSidebar sidebar={sidebar}>
+        <PageHero
+          icon="✍️"
+          title="Practice Exams"
+          description="Review or Timed mode. Build exam confidence with track-specific MCQs and detailed explanations."
+          stats={[
+            { label: 'Tracks', value: sets.length },
+            { label: 'Questions', value: totalQuestions },
+            { label: 'Modes', value: '2' }
+          ]}
+        />
+        <div className="practice-sets practice-sets-enhanced">
+          {sets.map((s, i) => (
+            <Link
+              key={s.track}
+              to={`/practice/${encodeURIComponent(s.track)}`}
+              className="practice-set-card practice-set-card-enhanced"
+              style={{ '--card-accent': `hsl(${(i * 47) % 360}, 60%, 45%)` }}
+            >
+              <div className="practice-card-thumb" />
+              <div className="practice-card-body">
                 <h3>{s.track}</h3>
-                <span>{s.count} questions</span>
+                <span className="practice-card-meta">{s.count} questions</span>
                 <span className="practice-set-cta">Start →</span>
-              </Link>
-            </div>
+              </div>
+            </Link>
           ))}
         </div>
 
@@ -344,13 +379,10 @@ function PracticePage() {
         )}
 
         <section className="practice-cta">
-          <p>Need interview-style open-ended practice?</p>
-          <Link to="/app">Sign in and use Interview Prep</Link>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+        <p>Need interview-style open-ended practice?</p>
+        <Link to="/app">Sign in and use Interview Prep</Link>
+      </section>
+    </PageLayout>
   );
 }
 

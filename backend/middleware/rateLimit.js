@@ -1,11 +1,15 @@
 /**
  * Rate limiting middleware for scalability and abuse prevention.
  * Tuned for ~500 concurrent users across centers (shared IPs possible).
+ * Set SKIP_RATE_LIMIT=1 to bypass (for local load testing only).
  */
 const rateLimit = require('express-rate-limit');
 
+const skipLimit = process.env.SKIP_RATE_LIMIT === '1';
+const noop = (req, res, next) => next();
+
 // Auth: 50 login/register per 15 min per IP (centers may share IP)
-const authLimiter = rateLimit({
+const authLimiter = skipLimit ? noop : rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 50,
   message: { success: false, error: 'Too many attempts. Please try again later.' },

@@ -159,9 +159,9 @@ function LessonContent({
   const dayIndex = curriculum?.findIndex((d) => d.day === currentDay) ?? 0;
   const dayData = curriculum?.[dayIndex];
   const relatedCheatsheet = useMemo(() => {
-    const sheets = getCheatsheetsForLesson(dayData?.technology, lessonData?.title);
+    const sheets = getCheatsheetsForLesson(dayData?.technology || dayData?.skillPath, lessonData?.title);
     return sheets[0] || null;
-  }, [dayData?.technology, lessonData?.title]);
+  }, [dayData?.technology, dayData?.skillPath, lessonData?.title]);
 
   if (!lessonData) return null;
   const isFirstLesson = dayIndex === 0 && currentLesson === 0;
@@ -223,10 +223,19 @@ function LessonContent({
 
   const quizItems = drawnQuizItems || [];
 
+  const skillPath = dayData?.skillPath || curriculum?.[0]?.skillPath;
+
   return (
     <div className={`lesson-content ${compact ? 'lesson-content-compact' : ''}`}>
       <div className="lesson-hero">
-        <h1>{lessonData.title}</h1>
+        <div className="lesson-hero-title-row">
+          <h1>{lessonData.title}</h1>
+          {(lessonData.duration || lessonData.estimatedMinutes) && (
+            <span className="lesson-duration-badge" title="Estimated time">
+              ⏱ {lessonData.estimatedMinutes ? `${lessonData.estimatedMinutes} min` : lessonData.duration}
+            </span>
+          )}
+        </div>
         <div className="lesson-meta">
           {showReadAloud && textToRead.trim() && (
             <button
@@ -238,7 +247,9 @@ function LessonContent({
               {isSpeaking ? '⏹ Stop' : '🔊 Read aloud'}
             </button>
           )}
-          <span>⏱️ {lessonData.estimatedMinutes ? `${lessonData.estimatedMinutes} min` : lessonData.duration}</span>
+          {(lessonData.duration || lessonData.estimatedMinutes) && (
+            <span>⏱️ {lessonData.estimatedMinutes ? `${lessonData.estimatedMinutes} min` : lessonData.duration}</span>
+          )}
           <span>📊 {lessonData.type}</span>
           {lessonData.difficulty && (
             <span className={`difficulty-badge difficulty-${lessonData.difficulty}`}>
@@ -252,11 +263,6 @@ function LessonContent({
             </span>
           )}
           {dayData?.technology && <span>🔧 {dayData.technology}</span>}
-          {relatedCheatsheet && (
-            <Link to={`/cheatsheets/${relatedCheatsheet}`} className="lesson-cheatsheet-link" title="View cheat sheet">
-              📋 Cheat Sheet
-            </Link>
-          )}
           <button type="button" onClick={toggleBookmark} className={`bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`} title={isBookmarked ? 'Remove bookmark' : 'Bookmark'}>
             {isBookmarked ? '🔖' : '📑'}
           </button>
@@ -272,6 +278,16 @@ function LessonContent({
           >
             📋 Module Overview
           </a>
+        )}
+        {skillPath && (
+          <Link to={`/practice/${encodeURIComponent(skillPath)}`} className="lesson-quick-link">
+            📝 Practice this topic
+          </Link>
+        )}
+        {relatedCheatsheet && (
+          <Link to={`/cheatsheets/${relatedCheatsheet}`} className="lesson-quick-link">
+            📋 Cheat sheet
+          </Link>
         )}
         {(hasExamples || hasExercise) && (
           <Link to="/labs" className="lesson-quick-link">

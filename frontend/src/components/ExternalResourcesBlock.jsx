@@ -56,9 +56,44 @@ function getSlugForResource(resource, resourceIndex) {
   return found ? found[0] : null;
 }
 
-/** Full Resource Library — all topics with links to internal detail pages */
-export function ResourceLibrary() {
-  const [data, setData] = useState({ topics: {}, resourceIndex: {} });
+/** Render a topic card */
+function TopicCard({ topicKey, topic, resourceIndex, badge }) {
+  const resources = topic?.resources || [];
+  if (resources.length === 0) return null;
+  return (
+    <div className="resource-library-card">
+      {badge && <span className={`resource-library-badge resource-library-badge-${badge}`}>{badge === 'track' ? 'Your track' : 'Focus area'}</span>}
+      <div className="resource-library-card-header">
+        <span className="resource-library-card-icon" aria-hidden>{topic.icon || '📂'}</span>
+        <h3 className="resource-library-card-title">{topic.label}</h3>
+      </div>
+      <ul className="resource-library-links">
+        {resources.map((r, i) => {
+          const slug = getSlugForResource(r, resourceIndex);
+          return (
+            <li key={i}>
+              {slug ? (
+                <Link to={`/resources/${slug}`} className="resource-library-link">
+                  <span className="resource-library-link-text">{r.name}</span>
+                  {r.type && <span className="resource-library-type">{r.type}</span>}
+                </Link>
+              ) : (
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="resource-library-link">
+                  <span className="resource-library-link-text">{r.name}</span>
+                  {r.type && <span className="resource-library-type">{r.type}</span>}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Full Resource Library — context-aware: current track + weak areas, then all topics. Single unified grid. */
+export function ResourceLibrary({ currentTrack, weakAreas = [] }) {
+  const [data, setData] = useState({ topics: {}, skillPathToTopics: {}, domainToTopics: {}, resourceIndex: {} });
 
   useEffect(() => {
     fetchExternalResources().then(setData);
@@ -66,42 +101,44 @@ export function ResourceLibrary() {
 
   const topics = data.topics || {};
   const resourceIndex = data.resourceIndex || {};
-  const entries = Object.entries(topics).filter(([, t]) => t?.resources?.length > 0);
+  const skillPathToTopics = data.skillPathToTopics || {};
+  const domainToTopics = data.domainToTopics || {};
 
-  if (entries.length === 0) return null;
+  const allEntries = Object.entries(topics).filter(([, t]) => t?.resources?.length > 0);
+  if (allEntries.length === 0) return null;
+
+  const trackTopicKeys = new Set((currentTrack && skillPathToTopics[currentTrack]) || []);
+  const weakTopicKeys = new Set(
+    weakAreas
+      .flatMap((w) => {
+        const v = domainToTopics[w.domain] || domainToTopics[w.domain?.trim()];
+        return v != null ? [].concat(v) : [];
+      })
+  );
+
+  const trackFirst = allEntries.filter(([key]) => trackTopicKeys.has(key));
+  const focusOnly = allEntries.filter(([key]) => weakTopicKeys.has(key) && !trackTopicKeys.has(key));
+  const rest = allEntries.filter(([key]) => !trackTopicKeys.has(key) && !weakTopicKeys.has(key));
+  const ordered = [
+    ...trackFirst.map(([key, topic]) => ({ key, topic, badge: 'track' })),
+    ...focusOnly.map(([key, topic]) => ({ key, topic, badge: 'focus' })),
+    ...rest.map(([key, topic]) => ({ key, topic, badge: null })),
+  ];
 
   return (
     <section className="resource-library">
-      <h2 className="resource-library-title">📚 Resource Library</h2>
-      <p className="resource-library-intro">Curated external sites to deepen your learning. Click to view in portal.</p>
+      <p className="resource-library-intro">
+        Curated resources for your track and focus areas. Links open in the portal or externally.
+      </p>
       <div className="resource-library-grid">
-        {entries.map(([key, topic]) => (
-          <div key={key} className="resource-library-card">
-            <h3 className="resource-library-card-title">
-              <span className="resource-library-card-icon">{topic.icon || '📂'}</span>
-              {topic.label}
-            </h3>
-            <ul className="resource-library-links">
-              {(topic.resources || []).map((r, i) => {
-                const slug = getSlugForResource(r, resourceIndex);
-                return (
-                  <li key={i}>
-                    {slug ? (
-                      <Link to={`/resources/${slug}`} className="resource-library-link">
-                        {r.name}
-                        {r.type && <span className="resource-library-type">({r.type})</span>}
-                      </Link>
-                    ) : (
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="resource-library-link">
-                        {r.name}
-                        {r.type && <span className="resource-library-type">({r.type})</span>}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+        {ordered.map(({ key, topic, badge }) => (
+          <TopicCard
+            key={key}
+            topicKey={key}
+            topic={topic}
+            resourceIndex={resourceIndex}
+            badge={badge}
+          />
         ))}
       </div>
     </section>

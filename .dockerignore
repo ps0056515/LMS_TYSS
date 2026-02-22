@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+frontend/node_modules
+backend/node_modules
+
+# Environment and secrets
+.env
+.env.*
+*.env
+
+# Git and IDE
+.git
+.gitignore
+.idea
+.vscode
+
+# Build artifacts (we build in container)
+frontend/build
+backend/build
+
+# Test and dev
+**/__tests__
+**/*.test.js
+**/*.test.jsx
+**/jest.config.js
+*.log
+
+# Content inbox (optional: exclude to reduce image size)
+# content-inbox
+
+# Documentation (optional)
+*.md
+!README.md
+
+# Other
+.DS_Store
+*.db-shm
+*.db-wal

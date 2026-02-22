@@ -7,39 +7,55 @@ const VALUE_CARDS = [
   {
     icon: '📚',
     title: 'Structured Curriculum',
-    desc: 'Java Full Stack, Python, AWS, DSA, DevOps & more. Pass exams and land jobs on your first try.',
-    cta: 'Browse Curriculum',
+    desc: 'Java Full Stack, Python, AWS, DSA, DevOps, Cybersecurity & more. Module-based progress with today\'s class and resume tracking.',
+    cta: 'Start Learning',
     to: '/register',
   },
   {
+    icon: '🗺️',
+    title: 'Career Paths',
+    desc: 'Map your journey to job roles. Java Full Stack Dev, Python, Frontend, DevOps, Cloud Architect, AI/ML Engineer.',
+    cta: 'Explore Paths',
+    to: '/paths',
+  },
+  {
     icon: '✍️',
-    title: 'Practice Exams',
-    desc: 'Review or Timed mode. Per-track questions with detailed explanations and curriculum quiz merge.',
-    cta: 'View Practice Exams',
+    title: 'Practice & Prep',
+    desc: 'Practice exams, coding problems (LeetCode-style), system design, flashcards, and cheat sheets—all in-platform.',
+    cta: 'Practice Now',
     to: '/practice',
   },
   {
     icon: '🖥️',
     title: 'Hands-On Labs',
-    desc: 'Learn by doing in our in-browser Labs. Java, Python, SQL, JavaScript—no setup needed.',
+    desc: 'In-browser coding. Java, Python, SQL, JavaScript playgrounds—no setup. Learn by doing.',
     cta: 'Open Labs',
     to: '/labs',
   },
   {
-    icon: '📖',
-    title: 'Cheat Sheets',
-    desc: 'Quick, essential one-page references. Java, Spring, SQL, React, AWS, Git and more.',
-    cta: 'Cheat Sheets',
-    to: '/cheatsheets',
+    icon: '🎤',
+    title: 'AI Mock Interviews',
+    desc: 'Role-based practice with voice, webcam, and AI feedback. Technical, coding, system design, behavioral—Fresher to Senior.',
+    cta: 'Try AI Interviews',
+    to: '/register',
+  },
+  {
+    icon: '💬',
+    title: 'Help Bot',
+    desc: 'Platform assistant powered by internal content. Ask about tracks, paths, employer tools—guided answers, no external search.',
+    cta: 'Get Help',
+    to: '/register',
   },
 ];
 
 const FEATURED_TRACKS = [
   { name: 'Java Full Stack', icon: '☕', lessons: '80+', rating: '4.9', learners: '10,000+' },
   { name: 'Python Full Stack', icon: '🐍', lessons: '90+', rating: '4.9', learners: '12,000+' },
-  { name: 'AWS Cloud Practitioner', icon: '☁️', lessons: '50+', rating: '5.0', learners: '8,000+' },
   { name: 'Frontend Technologies', icon: '⚛️', lessons: '60+', rating: '4.8', learners: '15,000+' },
+  { name: 'DSA', icon: '🧩', lessons: '40+', rating: '5.0', learners: '8,000+' },
+  { name: 'AWS Cloud Practitioner', icon: '☁️', lessons: '50+', rating: '5.0', learners: '8,000+' },
   { name: 'DevOps', icon: '⚙️', lessons: '45+', rating: '5.0', learners: '6,000+' },
+  { name: 'Cybersecurity', icon: '🔐', lessons: '35+', rating: '5.0', learners: '4,000+' },
   { name: 'AI - Data', icon: '🧠', lessons: '55+', rating: '4.9', learners: '5,000+' },
 ];
 
@@ -50,9 +66,10 @@ const LAB_BENEFITS = [
 ];
 
 const FREE_RESOURCES = [
-  { title: 'Structured Curriculum', desc: 'Full tracks for Java, Python, AWS, DevOps, and more.', to: '/register', label: 'Start Learning' },
-  { title: 'Practice Exam Samplers', desc: 'Try sample questions across tracks before committing.', to: '/practice', label: 'Try Free Sampler' },
-  { title: 'Cheat Sheets', desc: 'One-page references to verify answers and understand concepts.', to: '/cheatsheets', label: 'Browse Cheat Sheets' },
+  { title: 'Structured Curriculum', desc: 'Full tracks for Java, Python, AWS, DevOps, Cybersecurity, DSA, and more.', to: '/register', label: 'Start Learning' },
+  { title: 'Practice & Coding', desc: 'Exams, LeetCode-style problems, system design, flashcards.', to: '/practice', label: 'Practice' },
+  { title: 'Cheat Sheets', desc: 'One-page references: Java, Spring, SQL, React, AWS, Git.', to: '/cheatsheets', label: 'Cheat Sheets' },
+  { title: 'Resource Library', desc: 'Context-aware curated links for your track and focus areas.', to: '/register', label: 'Explore' },
 ];
 
 const TESTIMONIALS = [
@@ -65,9 +82,9 @@ function Landing() {
     <div className="landing-page">
       {/* Hero */}
       <section className="landing-hero">
-        <h1>Your One-Stop Learning Portal for Tech & Cloud Certifications</h1>
+        <h1>Enterprise Learning & Upskilling Platform</h1>
         <p className="landing-hero-subtitle">
-          Pass your certification exam on your first try with our exam prep resources, hands-on labs, cheat sheets, and structured curriculum.
+          Structured curriculum, AI mock interviews, practice exams, labs, career paths, employer opportunities—all in one place. Students, employers, and trainers.
         </p>
         <div className="landing-hero-ctas">
           <Link to="/register" className="landing-cta-primary">Start Learning</Link>
@@ -152,13 +169,23 @@ function Landing() {
         </div>
       </section>
 
-      {/* AI Mock Interviews - bonus feature highlight */}
+      {/* Employers & Opportunities */}
       <section className="landing-interviews">
         <div className="landing-interviews-inner">
-          <span className="landing-badge">New</span>
-          <h2>AI Mock Interviews</h2>
-          <p>Practice role-based interviews with voice, webcam, and AI-powered feedback. Choose your experience level—Fresher to Senior.</p>
-          <Link to="/register" className="landing-cta-secondary">Try AI Interviews</Link>
+          <span className="landing-badge">Employers</span>
+          <h2>Hire from SkillForge Talent</h2>
+          <p>Post jobs, browse eligible learners, and request contact. Learners can opt in to opportunities from their profile.</p>
+          <Link to="/register" className="landing-cta-secondary">Employer Dashboard</Link>
+        </div>
+      </section>
+
+      {/* AI & Help Bot */}
+      <section className="landing-interviews landing-ai-features">
+        <div className="landing-interviews-inner">
+          <span className="landing-badge">AI</span>
+          <h2>AI Mock Interviews & Help Bot</h2>
+          <p>Practice interviews with voice, webcam, and AI feedback. Platform help bot answers from internal content—tracks, paths, employer tools.</p>
+          <Link to="/register" className="landing-cta-secondary">Try Now</Link>
         </div>
       </section>
 
